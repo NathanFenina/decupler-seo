@@ -9,6 +9,12 @@ description: >
 
 # Title et meta description — le levier le moins cher du SEO
 
+## Critère de réussite
+
+- **Ce qui doit sortir** : pour chaque page, 3 titles et 2 metas mesurés en pixels, le choix argumenté et l'aperçu SERP.
+- **C'est fini quand** : le title tient sous la limite en pixels avec le mot-clé en tête, aucune page n'est en mesure (`journal.py en-mesure`), le type « title » ou « meta » ne « nuit » pas sur ce site (`memoire/apprentissages.md`, sinon exception écrite), et chaque changement est journalisé.
+- **Avant de rendre** : je vérifie moi-même chaque point ci-dessus ; un point non tenu, je le corrige ou je le signale en tête de ma réponse, je ne le tais pas.
+
 Une réécriture de title prend dix minutes et produit un effet mesurable en
 deux semaines. Sur une page en position 6 avec 5 000 impressions, passer de
 2 % à 4 % de CTR, c'est 100 clics par mois pour dix minutes de travail.
@@ -141,3 +147,10 @@ suffisamment. Avant, le bruit domine.
 - `METAS.md` — variantes, aperçus, recommandations
 - `metas.csv` — pour un traitement en lot
 - `baseline-ctr.json` — pour mesurer dans trois semaines
+
+## Règles apprises
+
+Règles nées des retours humains, des relectures et des mesures à J+28, datées. Elles priment sur le reste du skill quand elles le contredisent.
+
+- 2026-11-29 · Sur un projet, lire d'abord les « Règles par skill » de `memoire/apprentissages.md` et les « Règles apprises » des skills `projet-*` : une règle tirée des mesures du site prime sur ce skill (socle des 10 réglages)
+- 2026-11-29 · Aucune conclusion sur une page avant J+28 et aucune retouche d'une page en mesure (`journal.py en-mesure --url …` rend 1) (socle des 10 réglages)

@@ -11,6 +11,12 @@ description: >
 
 # Design de pages SEO — la page qui se lit, se cite et convertit
 
+## Critère de réussite
+
+- **Ce qui doit sortir** : le plan de page typé, le plan de CTA et la liste des images avec leur matière réelle.
+- **C'est fini quand** : au moins trois éléments de matière réelle, chaque image a alt, width et height, la note design de `scores_page.py` atteint son seuil, et la page a été vue au rendu réel.
+- **Avant de rendre** : je vérifie moi-même chaque point ci-dessus ; un point non tenu, je le corrige ou je le signale en tête de ma réponse, je ne le tais pas.
+
 Une page SEO bien écrite mais mal construite perd sur les trois tableaux :
 le lecteur ne trouve pas la réponse, le moteur n'extrait rien de propre, et
 personne ne clique. Le design n'est pas une couche de décoration posée après

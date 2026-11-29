@@ -14,7 +14,8 @@ court : le détail vit dans `memoire/`.
 
 ## Comment travailler sur ce projet
 
-1. **Toujours lire d'abord** : `decupler-seo.config.yml` (règles et seuils),
+1. **Toujours lire d'abord** : `memoire/etat.md` (l'état court, remplacé à chaque
+   fin de session par `etat_court.py ecrire`), `decupler-seo.config.yml` (règles et seuils),
    puis `memoire/marque.md` (voix et interdits) ; avant d'écrire,
    `memoire/style.md` (le style mesuré sur les pages du client).
 2. **Méthode** : les skills de `.claude/skills/` (synchronisés depuis
@@ -57,7 +58,13 @@ on ajoute la règle qui l'aurait évité — avec la date et ce qui s'est passé
 2. **Avant d'écrire, vérifier que le site ne couvre pas déjà l'intention**
    (passe anti-cannibalisation de `seo-redaction`).
 3. **Rien ne part sans contrôle** : `controle_contenu.py`, puis les commandes
-   de `controle.commandes` dans la config.
+   de `controle.commandes` dans la config, puis la relecture notée
+   (`seo-relecteur`, seuil 85, 3 tours au plus, `relecture.py verifier` rend 0).
+4. **Chaque correction humaine s'écrit le jour même** : `retours.py ajouter … --injecter`
+   (skill `projet-*` pour ce client ; remontée si elle vaut pour tous). Un retour vu
+   deux fois devient une règle (`retours.py repetes --ecrire`).
+5. **Mesurer avant de conclure** : rien ne se conclut sur une page avant J+28
+   (`journal.py en-mesure`). Rien ne vit que dans le chat : tout dans un fichier versionné.
 
 ## Niveaux d'autonomie
 

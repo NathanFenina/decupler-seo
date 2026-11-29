@@ -12,6 +12,12 @@ description: >
 
 # Rédaction — écrire quelque chose qui mérite d'exister
 
+## Critère de réussite
+
+- **Ce qui doit sortir** : le texte prêt à intégrer (H1 en première ligne, réponse directe, corps, FAQ, CTA), ses sources et son JSON-LD.
+- **C'est fini quand** : `controle_contenu.py` passe, `humanisation.py` sous 25 avec les mêmes chiffres avant et après, et `relecture.py verifier --page <page>` rend 0 (`seo-relecteur`, note ≥ seuil, 3 tours au plus, sinon remontée à l'humain).
+- **Avant de rendre** : je vérifie moi-même chaque point ci-dessus ; un point non tenu, je le corrige ou je le signale en tête de ma réponse, je ne le tais pas.
+
 La question n'est pas « comment produire 1 500 mots optimisés ». C'est
 « qu'est-ce que ce texte apporte que les dix premiers résultats n'apportent
 pas ». Si vous n'avez pas de réponse, ne l'écrivez pas.
@@ -249,55 +255,9 @@ SERP comme repère de registre — jamais comme voix.
 
 ## Le style — ne pas écrire comme une IA
 
-### Les 10 règles anti-détection
-
-1. **Varier la structure des phrases** : pas trois phrases sujet-verbe-
-   complément d'affilée.
-2. **Injecter du vécu** : une micro-anecdote, un cas daté, une erreur
-   constatée sur le terrain.
-3. **Alterner très court et long** : une phrase de 5 à 8 mots après une
-   phrase développée. Ça casse le rythme mécanique.
-4. **Bannir les tournures de notice** : « elle permet de… », « cette méthode
-   propose de… », « il est important de… ». Dites ce que la chose fait.
-5. **Des tournures orales, dosées** : « Concrètement ? », « Et c'est là que
-   ça coince. » Une ou deux par section, pas plus.
-6. **Des mots simples pour les émotions** : « inquiet », « soulagé », pas
-   « en proie à une appréhension ».
-7. **Remplacer l'énumération didactique** par une image ou un exemple
-   quand trois puces abstraites disent moins qu'un cas concret. Le texte
-   prévoit sa **matière réelle** (au moins trois éléments : un avant /
-   après rédigé pour la page, une capture d'un résultat sourcé, les logos
-   des outils qu'il cite, un schéma tiré d'un chiffre de la source des
-   faits) : `seo-design-pages`, `references/matiere-reelle.md`.
-8. **Poser des questions ouvertes au lecteur** : « Combien de devis avez-vous
-   comparés ? »
-9. **Accepter la phrase incomplète** : « Résultat : deux semaines perdues. »
-10. **La reformulation en écho** : reprendre une idée clé avec d'autres
-    mots (« Autrement dit : … ») pour l'ancrer.
-
-Les scores des détecteurs d'IA sont **indicatifs seulement** : ces outils
-se trompent dans les deux sens. On vise un texte qu'un lecteur du métier
-signerait, pas un score.
-
-### Interdits éditoriaux
-
-| ❌ À proscrire | ✅ À la place |
-|----------------|---------------|
-| Conditionnel de distance : « cela pourrait permettre » | L'indicatif : « cela permet », ou la condition explicite |
-| Tournure impersonnelle : « on peut considérer que » | Une position assumée, avec sa raison |
-| « Il est important de noter que » | Notez-le, sans l'annoncer |
-| Introduction théorique, définition de dictionnaire | Une situation concrète du lecteur |
-| « Dans le monde d'aujourd'hui » | Entrez dans le sujet |
-| « Que vous soyez X ou Y, … » | Parlez à une personne précise |
-| « [Marque] vous propose… » en ouverture | Le problème du lecteur d'abord |
-| Conclusion moralisatrice, « En conclusion, il apparaît que » | La prochaine action |
-| Anglicisme gratuit (« process », « insights ») | Le mot français, sauf terme métier établi |
-| « plonger », « exploiter tout le potentiel », « révolutionner » | Des verbes ordinaires |
-| Trois adjectifs par nom | Un, ou aucun |
-| Une liste à puces toutes les 200 mots | Des listes quand il y a une liste |
-
-`controle_contenu.py` bloque déjà les tics les plus fréquents ; les
-expressions propres au projet vont dans `regles.interdits`.
+Les 10 règles anti-détection (structure variée, vécu, rythme court et long, pas de tournures
+de notice, matière réelle…) et le tableau des interdits éditoriaux : `references/style-anti-ia.md`,
+à relire avant chaque texte. `controle_contenu.py` bloque déjà les tics les plus fréquents.
 
 ### Tirets et remarques méta : à zéro par défaut (détail : `seo-humanisation`)
 
@@ -497,3 +457,10 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/humanisation.py" --avant brouillon.md --a
 - Le schema JSON-LD correspondant (`/seo schema`)
 
 Enchaînez : `/seo publish` pour la mise en ligne en brouillon.
+
+## Règles apprises
+
+Règles nées des retours humains, des relectures et des mesures à J+28, datées. Elles priment sur le reste du skill quand elles le contredisent.
+
+- 2026-11-29 · Sur un projet, lire d'abord les « Règles par skill » de `memoire/apprentissages.md` et les « Règles apprises » des skills `projet-*` : une règle tirée des mesures du site prime sur ce skill (socle des 10 réglages)
+- 2026-11-29 · Rien ne part sans relecture notée au-dessus du seuil : `seo-relecteur`, boucle de 3 tours au plus, `relecture.py verifier` rend 0 (SOP 18) (socle des 10 réglages)

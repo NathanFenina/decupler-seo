@@ -10,6 +10,12 @@ description: >
 
 # SEO local — être choisi dans un rayon de dix kilomètres
 
+## Critère de réussite
+
+- **Ce qui doit sortir** : le plan local : fiche Google, avis, NAP et citations, pages ville justifiées.
+- **C'est fini quand** : le NAP est identique partout, aucune page ville sans contenu propre, aucune action interdite par les niveaux d'autonomie n'est faite sans validation, et chaque page ville passe la relecture.
+- **Avant de rendre** : je vérifie moi-même chaque point ci-dessus ; un point non tenu, je le corrige ou je le signale en tête de ma réponse, je ne le tais pas.
+
 Le SEO local a ses propres règles : la proximité, la pertinence et la
 notoriété locale priment. Un site parfaitement optimisé sans fiche Google
 Business ne sortira jamais dans le pack local — qui capte la majorité des

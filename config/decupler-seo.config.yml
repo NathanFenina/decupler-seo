@@ -25,6 +25,13 @@ mode: autonomous
 # ─── GARDE-FOUS DURS ──────────────────────────────────────────────
 # Non désactivables, même en mode autonomous. Ils existent parce que
 # chacun correspond à une façon connue de se faire mal.
+relecture:
+  seuil: 85
+  tours_max: 3
+
+apprentissage:
+  skill_projet: ""
+
 garde_fous:
   # Ne jamais supprimer de contenu publié. Dépublier ou mettre en
   # brouillon, oui. Supprimer, jamais.

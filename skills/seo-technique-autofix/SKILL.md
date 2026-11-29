@@ -10,6 +10,12 @@ description: >
 
 # Technique + correction automatique
 
+## Critère de réussite
+
+- **Ce qui doit sortir** : la liste des problèmes par catégorie, le correctif appliqué ou proposé selon le niveau d'autonomie, et la preuve après.
+- **C'est fini quand** : chaque correctif appliqué est vérifié sur le site réel (code HTTP, balise, en-tête), sauvegardé et journalisé ; ce qui est interdit reste à l'état de proposition.
+- **Avant de rendre** : je vérifie moi-même chaque point ci-dessus ; un point non tenu, je le corrige ou je le signale en tête de ma réponse, je ne le tais pas.
+
 La plupart des audits techniques finissent dans un PDF que personne
 n'applique. Celui-ci applique. C'est toute la différence.
 
@@ -155,3 +161,10 @@ manuel.
 - `CORRECTIFS-APPLIQUES.md` — le journal de ce qui a été touché
 - `patches/` — les diffs, si non appliqués
 - `ROLLBACK.md` — comment tout annuler
+
+## Règles apprises
+
+Règles nées des retours humains, des relectures et des mesures à J+28, datées. Elles priment sur le reste du skill quand elles le contredisent.
+
+- 2026-11-29 · Sur un projet, lire d'abord les « Règles par skill » de `memoire/apprentissages.md` et les « Règles apprises » des skills `projet-*` : une règle tirée des mesures du site prime sur ce skill (socle des 10 réglages)
+

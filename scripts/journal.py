@@ -7,7 +7,15 @@
     python3 journal.py echeances
     python3 journal.py mesurer --id 7 --clics 96 --impressions 3350 --position 7.2 --ctr 2.9 --temoin 4
     python3 journal.py a-annuler
-    python3 journal.py bilan
+    python3 journal.py bilan [--ecrire]
+    python3 journal.py en-mesure --url https://exemple.com/page   # 1 si la page est en mesure
+
+Mesurer avant de conclure : tant qu'une page a une modification non mesurée de
+moins de 28 jours, aucune conclusion ne se tire sur elle et rien d'autre n'y touche
+(`en-mesure` le dit, code retour 1). Le bilan transforme les types qui marchent ou
+nuisent (au moins 3 mesures jugeables) en règles rattachées au skill concerné :
+bloc automatique de `memoire/apprentissages.md`, et section « Règles apprises » du
+skill projet indiqué par `apprentissage.skill_projet` dans la config.
 
 Avec --auto, les chiffres viennent directement de Search Console (gsc.py) :
     python3 journal.py ajouter --url … --type title --avant … --apres … --auto
@@ -46,6 +54,13 @@ TYPES = ["title", "meta", "faq", "schema", "maillage", "contenu", "reecriture-se
 NIVEAUX = {"title": "automatique", "meta": "automatique", "faq": "automatique",
            "schema": "automatique", "maillage": "automatique", "technique": "automatique",
            "contenu": "validation", "reecriture-section": "validation", "page-neuve": "validation"}
+
+# Le skill de méthode qui décide de chaque type de modification : c'est lui qui doit
+# lire la règle tirée des mesures avant de reproposer ce type sur le site.
+SKILL_PAR_TYPE = {"title": "seo-meta-serp", "meta": "seo-meta-serp", "faq": "seo-faq-paa",
+                  "schema": "seo-schema-jsonld", "maillage": "seo-maillage-interne",
+                  "contenu": "seo-optimisation-onpage", "reecriture-section": "seo-optimisation-onpage",
+                  "page-neuve": "seo-redaction", "technique": "seo-technique-autofix"}
 
 # En dessous de ce volume de clics, une variation en pourcentage ne veut rien
 # dire (passer de 2 à 4 clics fait +100 %) : on juge alors sur la position.
@@ -305,6 +320,16 @@ DEBUT_AUTO = "<!-- journal.py bilan : début (bloc réécrit à chaque bilan, ne
 FIN_AUTO = "<!-- journal.py bilan : fin -->"
 
 
+def regle_de(sens: str, type_: str, c: Counter, j: int) -> str:
+    skill = SKILL_PAR_TYPE.get(type_, "seo-cycle")
+    if sens == "marche":
+        action = "à proposer en priorité sur ce site"
+    else:
+        action = ("ne plus le proposer par défaut sur ce site ; une exception se justifie dans "
+                  "memoire/decisions.md, et on préfère ajouter (section, FAQ, lien) que réécrire")
+    return f"- `{skill}` · « {type_} » : {action} ({c['gain']} gains, {c['perte']} pertes sur {j} mesures)"
+
+
 def ecrire_apprentissages(chemin: Path, apprentissages: list, nb_mesurees: int) -> None:
     """Écrit les apprentissages du bilan dans memoire/apprentissages.md.
 
@@ -331,6 +356,9 @@ def ecrire_apprentissages(chemin: Path, apprentissages: list, nb_mesurees: int) 
     bloc += [ligne(*x) for x in marche] or ["_(aucun type de modification ne passe le seuil pour l'instant)_"]
     bloc += ["", "## Ce qui ne marche pas ici", ""]
     bloc += [ligne(*x) for x in echoue] or ["_(aucun type de modification ne passe le seuil pour l'instant)_"]
+    bloc += ["", "## Règles par skill", "",
+             "Lues par le skill concerné avant de proposer ce type de modification sur ce site.", ""]
+    bloc += [regle_de(*x) for x in apprentissages] or ["_(aucune règle tirée des mesures pour l'instant)_"]
     bloc += ["", FIN_AUTO]
     texte_bloc = "\n".join(bloc)
 
@@ -378,6 +406,13 @@ def cmd_bilan(a) -> int:
         if not memoire.is_absolute():
             memoire = racine_projet() / memoire
         ecrire_apprentissages(memoire, apprentissages, len(mesurees))
+        skill_projet = lire_valeur("apprentissage.skill_projet")
+        if skill_projet:
+            from retours import injecter_regle
+            for x in apprentissages:
+                statut = injecter_regle(skill_projet, regle_de(*x)[2:], f"mesure J+28, bilan du "
+                                        f"{dt.date.today().isoformat()}", cle=f"mesure-{x[1]}")
+                print(f"  · {x[1]} → {statut}")
 
     if a.json:
         print(json.dumps({"par_type": {t: dict(c) for t, c in par_type.items()},
@@ -398,6 +433,27 @@ def cmd_bilan(a) -> int:
         for sens, type_, c, j in apprentissages:
             libelle = "fonctionne" if sens == "marche" else "nuit souvent"
             print(f"   · « {type_} » {libelle} sur ce site ({c['gain']} gains, {c['perte']} pertes sur {j})")
+    return 0
+
+
+def cmd_en_mesure(a) -> int:
+    """Code 1 si l'URL a une modification non mesurée de moins de `delai_jours` jours."""
+    delai = int(reglages()["delai_jours"])
+    cle = a.url.strip().rstrip("/").lower()
+    aujourd_hui = dt.date.today()
+    for l in reversed(lire()):
+        if l["url"].strip().rstrip("/").lower() != cle or l["verdict"]:
+            continue
+        try:
+            jour = dt.date.fromisoformat(l["date"])
+        except ValueError:
+            continue
+        fin = jour + dt.timedelta(days=delai)
+        if fin > aujourd_hui:
+            print(f"  {a.url} est en mesure jusqu'au {fin.isoformat()} (#{l['id']}, {l['type']}) : "
+                  "aucune conclusion sur cette page, aucune autre modification avant.")
+            return 1
+    print(f"  {a.url} : aucune mesure en cours.")
     return 0
 
 
@@ -440,10 +496,13 @@ def main() -> int:
                    help="écrire les apprentissages dans memoire/apprentissages.md (bloc automatique)")
     b.add_argument("--memoire", default="memoire/apprentissages.md")
 
+    em = sp.add_parser("en-mesure")
+    em.add_argument("--url", required=True)
+
     charger_env()
     a = p.parse_args()
     return {"ajouter": cmd_ajouter, "echeances": cmd_echeances, "mesurer": cmd_mesurer,
-            "mesurer-tout": cmd_mesurer_tout,
+            "mesurer-tout": cmd_mesurer_tout, "en-mesure": cmd_en_mesure,
             "a-annuler": cmd_a_annuler, "bilan": cmd_bilan}[a.commande](a)
 
 

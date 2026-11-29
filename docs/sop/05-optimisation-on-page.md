@@ -2,6 +2,12 @@
 
 # SOP 5 · Optimisation on-page
 
+## Critère de réussite
+
+- **Ce qui doit sortir** : le rapport noté sur 100 et la version réécrite, avec title et meta.
+- **C'est fini quand** : la page n'était pas en mesure (`journal.py en-mesure`), la note après atteint le seuil, la modification est journalisée avec sa situation de départ, et `relecture.py verifier --page <page>` rend 0 (note de `seo-relecteur` au-dessus du seuil, 3 tours au plus).
+- **Avant de rendre** : l'agent vérifie lui-même chaque point ci-dessus et signale en tête de sa réponse ce qui n'est pas tenu.
+
 **Skills** : `seo-optimisation-onpage`, `seo-meta-serp`, `seo-quick-wins` · **Commande** : `/seo onpage <url> <mot-clé>`
 
 **Objectif** : Noter une page existante sur 100 face à son mot-clé, puis la réécrire.

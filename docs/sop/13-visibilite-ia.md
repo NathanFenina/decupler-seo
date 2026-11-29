@@ -2,6 +2,12 @@
 
 # SOP 13 · Visibilité IA
 
+## Critère de réussite
+
+- **Ce qui doit sortir** : `donnees/ia-<mois>.csv` et le tableau de part de voix, par moteur et face aux concurrents.
+- **C'est fini quand** : chaque prompt est posé à chaque moteur avec la même méthode, les relevés sont datés et versionnés dans `donnees/`, et la part de voix est comparée au mois précédent.
+- **Avant de rendre** : l'agent vérifie lui-même chaque point ci-dessus et signale en tête de sa réponse ce qui n'est pas tenu.
+
 **Skills** : `geo-share-of-model`, `geo-visibilite-ia`, `geo-citation-tracker` · **Commande** : `/seo geo <url>, ou /seo share-of-model`
 
 **Objectif** : Savoir si ChatGPT, Gemini, Claude et Perplexity te citent, qui ils citent à ta place, et pourquoi.

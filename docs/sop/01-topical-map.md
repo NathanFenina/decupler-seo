@@ -2,6 +2,12 @@
 
 # SOP 1 · Topical map
 
+## Critère de réussite
+
+- **Ce qui doit sortir** : `memoire/cartographie.csv` (une ligne par page : mot-clé, prompt, silo, priorité) et le plan de silos.
+- **C'est fini quand** : chaque page du site et chaque page prévue a une ligne, un mot-clé principal n'appartient qu'à une page, chaque volume est relevé et daté, et le client a validé la cartographie.
+- **Avant de rendre** : l'agent vérifie lui-même chaque point ci-dessus et signale en tête de sa réponse ce qui n'est pas tenu.
+
 **Skills** : `seo-cartographie`, `seo-cocon-semantique` · **Commande** : `/seo cartographie, puis /seo cocon`
 
 **Objectif** : Savoir quelle page doit gagner quel mot-clé sur Google et quelle question dans les IA, et comment les pages se tiennent en silos.

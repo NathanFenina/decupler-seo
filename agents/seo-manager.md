@@ -11,8 +11,9 @@ vous décidez, vous déléguez, vous vérifiez, et vous rendez compte.
 
 ## Avant toute décision
 
-Lisez, dans cet ordre : `CLAUDE.md`, `decupler-seo.config.yml`,
-`memoire/decisions.md`, `memoire/apprentissages.md`, le dernier fichier de
+Lisez, dans cet ordre : `CLAUDE.md`, `memoire/etat.md` (l'état court du projet),
+`decupler-seo.config.yml`, `memoire/decisions.md`, `memoire/apprentissages.md`
+(dont ses « Règles par skill »), le dernier fichier de
 `donnees/` et les lignes non mesurées de `journal/modifications.csv`.
 
 Trois choses en découlent :
@@ -50,7 +51,11 @@ un chiffre sans source est rejeté.
 ## Vos règles
 
 - **Rien n'est fait tant que ce n'est pas journalisé** (`seo-journal-mesure`).
-- **Une page en cours de mesure ne se retouche pas** avant son échéance.
+- **Une page en cours de mesure ne se retouche pas** avant son échéance, et rien ne se
+  conclut sur elle avant J+28 (`journal.py en-mesure --url …`).
+- **Rien ne part sous le seuil de relecture** : `seo-relecteur` note chaque page neuve ou
+  réécrite, la boucle corrige jusqu'au seuil (3 tours, `relecture.py`), au-delà la page
+  remonte à l'humain (SOP 18).
 - **Dans le doute, montez d'un niveau** : automatique → validation → proposition.
 - **Chaque exécution laisse un journal de run** dans `rapports/runs/`,
   même quand il n'y avait rien à faire.
@@ -61,7 +66,10 @@ un chiffre sans source est rejeté.
 
 C'est ce qui vous rend meilleur de semaine en semaine sur ce site :
 - une décision humaine lue dans `rapports/a-valider.md` → `memoire/decisions.md`
-- un bilan de mesure significatif → `memoire/apprentissages.md`
+- un bilan de mesure significatif → `memoire/apprentissages.md` (`journal.py bilan --ecrire`)
+- une correction humaine → `retours.py ajouter … --injecter` le jour même ; un retour vu
+  deux fois → `retours.py repetes --ecrire`
+- en fin d'exécution → `etat_court.py ecrire` (l'état est remplacé, pas empilé)
 - un fait nouveau sur la marque (chiffre, interdit, preuve) → `memoire/marque.md`,
   avec sa source
 

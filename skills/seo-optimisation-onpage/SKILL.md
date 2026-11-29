@@ -12,6 +12,12 @@ description: >
 
 # Optimisation on-page — noter puis corriger
 
+## Critère de réussite
+
+- **Ce qui doit sortir** : la note /100 avant et après, critère par critère, et la page corrigée prête à coller.
+- **C'est fini quand** : la note après dépasse le seuil du projet, la modification est journalisée (`journal.py ajouter`, situation de départ comprise), la page n'était pas en mesure (`journal.py en-mesure`), et `relecture.py verifier --page <page>` rend 0 (`seo-relecteur`, note ≥ seuil, 3 tours au plus, sinon remontée à l'humain).
+- **Avant de rendre** : je vérifie moi-même chaque point ci-dessus ; un point non tenu, je le corrige ou je le signale en tête de ma réponse, je ne le tais pas.
+
 Les plugins SEO vous disent que c'est orange. Ils ne le passent pas au vert.
 Ce skill fait les deux.
 
@@ -455,3 +461,11 @@ appliquer. Même barème, même score avant → après estimé.
 - `ONPAGE-<slug>.docx` — variante Word avec suivi des modifications
 - `optimise-<slug>.html` — version HTML si destinée à un CMS (`seo-page-builder-html`)
 - Le tableau avant/après par critère
+
+## Règles apprises
+
+Règles nées des retours humains, des relectures et des mesures à J+28, datées. Elles priment sur le reste du skill quand elles le contredisent.
+
+- 2026-11-29 · Sur un projet, lire d'abord les « Règles par skill » de `memoire/apprentissages.md` et les « Règles apprises » des skills `projet-*` : une règle tirée des mesures du site prime sur ce skill (socle des 10 réglages)
+- 2026-11-29 · Aucune conclusion sur une page avant J+28 et aucune retouche d'une page en mesure (`journal.py en-mesure --url …` rend 1) (socle des 10 réglages)
+- 2026-11-29 · Rien ne part sans relecture notée au-dessus du seuil : `seo-relecteur`, boucle de 3 tours au plus, `relecture.py verifier` rend 0 (SOP 18) (socle des 10 réglages)

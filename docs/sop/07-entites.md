@@ -2,6 +2,12 @@
 
 # SOP 7 · Entités
 
+## Critère de réussite
+
+- **Ce qui doit sortir** : le registre des faits, le JSON-LD de l'entité et `llms.txt`.
+- **C'est fini quand** : chaque fait n'a qu'une valeur sur tout le site (`triplets.py verifier`), chaque entité a son identifiant (QID ou sameAs), et le JSON-LD de l'entité est valide.
+- **Avant de rendre** : l'agent vérifie lui-même chaque point ci-dessus et signale en tête de sa réponse ce qui n'est pas tenu.
+
 **Skills** : `seo-entites-triplets`, `geo-llms-txt` · **Commande** : `/seo entités`
 
 **Objectif** : Que Google et les IA comprennent qui tu es et ce que tu fais, et retrouvent les mêmes faits sur toutes tes pages.

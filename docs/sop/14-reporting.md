@@ -2,6 +2,12 @@
 
 # SOP 14 · Reporting
 
+## Critère de réussite
+
+- **Ce qui doit sortir** : `rapports/<mois>.md`, le tableau de bord et la page de suivi à jour.
+- **C'est fini quand** : chaque chiffre vient d'un script ou d'un outil cité, chaque variation a sa cause (ou « cause à vérifier »), aucune page n'est jugée avant J+28, et la page de suivi est à jour.
+- **Avant de rendre** : l'agent vérifie lui-même chaque point ci-dessus et signale en tête de sa réponse ce qui n'est pas tenu.
+
 **Skills** : `seo-reporting`, `seo-dashboard`, `seo-pilotage` · **Commande** : `/seo rapport, puis /seo dashboard`
 
 **Objectif** : Un bilan mensuel où chaque chiffre vient d'un script et chaque courbe a sa cause.

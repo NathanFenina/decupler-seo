@@ -2,6 +2,12 @@
 
 # SOP 4 · Rédaction
 
+## Critère de réussite
+
+- **Ce qui doit sortir** : la page en HTML ou en Markdown, ses sources, son schema, et le verdict E-E-A-T (publier, réviser ou réécrire).
+- **C'est fini quand** : `controle_contenu.py` passe, `humanisation.py` est sous 25, et `relecture.py verifier --page <page>` rend 0 (note de `seo-relecteur` au-dessus du seuil, 3 tours au plus).
+- **Avant de rendre** : l'agent vérifie lui-même chaque point ci-dessus et signale en tête de sa réponse ce qui n'est pas tenu.
+
 **Skills** : `seo-redaction`, `seo-eeat`, `seo-humanisation`, `seo-copywriting` (page commerciale) · **Commande** : `/seo article`
 
 **Objectif** : Un texte qui se lit comme le tien, sourcé, sans remplissage, prêt à être cité.
@@ -19,6 +25,7 @@
 5. Test anti-remplissage sur chaque paragraphe, puis note E-E-A-T sur 40 et correctifs localisés.
 6. Passe d'humanisation (`seo-humanisation`) : `humanisation.py` repère les tics d'écriture générée, Claude réécrit les paragraphes signalés dans ton style, sans changer le fond ; score sous 25 et mêmes chiffres avant et après. Si le client l'exige, une mesure Pangram (`pangram.py --seuil 0.2`) en plus.
 7. `controle_contenu.py` bloque toute promesse ou tout chiffre sans source avant publication.
+8. Relecture notée par l'agent `seo-relecteur` (et `seo-challenger-serp` pour une page neuve), corrigée jusqu'au seuil, 3 tours au plus, chaque tour inscrit par `relecture.py noter` (SOP 18).
 
 **MCP nécessaires** : DataForSEO ou Firecrawl pour la recherche. WordPress pour le brouillon.
 

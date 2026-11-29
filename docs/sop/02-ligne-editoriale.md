@@ -2,6 +2,12 @@
 
 # SOP 2 · Ligne éditoriale
 
+## Critère de réussite
+
+- **Ce qui doit sortir** : `rapports/opportunites-<date>.md`, `rapports/calendrier-<date>.md`, `memoire/style.md` et `memoire/marque.md`.
+- **C'est fini quand** : chaque sujet proposé a son volume, sa difficulté et son intention relevés et datés, aucun ne cannibalise une page existante, et les refus de `memoire/decisions.md` ne reviennent pas.
+- **Avant de rendre** : l'agent vérifie lui-même chaque point ci-dessus et signale en tête de sa réponse ce qui n'est pas tenu.
+
 **Skills** : `seo-opportunites`, `seo-keyword-research` · **Commande** : `/seo opportunites`
 
 **Objectif** : Décider quoi écrire, dans quel ordre et sur quel ton, à partir de ce qui rapporte.

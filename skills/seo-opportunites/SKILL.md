@@ -168,3 +168,10 @@ saupoudre pas : on choisit.
 - Une requête hors lexique qui revient souvent en tête est un thème oublié :
   ajoutez-le au lexique plutôt que de la traiter au cas par cas.
 - Ne jamais présenter un gain estimé comme un engagement.
+
+## Règles apprises
+
+Règles nées des retours humains, des relectures et des mesures à J+28, datées. Elles priment sur le reste du skill quand elles le contredisent.
+
+- 2026-11-29 · Sur un projet, lire d'abord les « Règles par skill » de `memoire/apprentissages.md` et les « Règles apprises » des skills `projet-*` : une règle tirée des mesures du site prime sur ce skill (socle des 10 réglages)
+

@@ -9,6 +9,12 @@ description: >
 
 # Pages comparatives — l'intention la plus proche de l'achat
 
+## Critère de réussite
+
+- **Ce qui doit sortir** : la page « X vs Y » ou « alternative à » : tableau, verdict par profil de lecteur, sources datées.
+- **C'est fini quand** : chaque affirmation sur un concurrent est sourcée et datée, le cadre juridique est respecté (comparaison objective, vérifiable), et `relecture.py verifier --page <page>` rend 0 (`seo-relecteur`, note ≥ seuil, 3 tours au plus, sinon remontée à l'humain).
+- **Avant de rendre** : je vérifie moi-même chaque point ci-dessus ; un point non tenu, je le corrige ou je le signale en tête de ma réponse, je ne le tais pas.
+
 « X vs Y » et « alternative à X » sont les requêtes les plus rentables du
 SEO : celui qui les tape a un budget, un besoin identifié, et il compare
 avant de signer. Le volume est faible, la conversion est élevée.
@@ -145,3 +151,10 @@ jour.
 - `tableau-comparatif.csv` — les données, à maintenir
 - Le schema JSON-LD
 - `SOURCES.md` — d'où vient chaque affirmation, et à quelle date
+
+## Règles apprises
+
+Règles nées des retours humains, des relectures et des mesures à J+28, datées. Elles priment sur le reste du skill quand elles le contredisent.
+
+- 2026-11-29 · Rien ne part sans relecture notée au-dessus du seuil : `seo-relecteur`, boucle de 3 tours au plus, `relecture.py verifier` rend 0 (SOP 18) (socle des 10 réglages)
+

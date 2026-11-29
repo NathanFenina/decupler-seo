@@ -8,7 +8,7 @@ Une méthode qui audite, corrige, rédige, publie — puis **mesure si ça a mar
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-yellow)](LICENSE)
 [![Français](https://img.shields.io/badge/langue-fran%C3%A7ais-blue)](#)
 
-57 skills · 15 agents · 46 scripts Python (le cœur sans aucune dépendance) · 15 MCP préconfigurés · 17 SOP · 531 tests · 59 évaluations
+57 skills · 17 agents · 52 scripts Python (le cœur sans aucune dépendance) · 15 MCP préconfigurés · 18 SOP · 560 tests · 63 évaluations
 
 > **Par où commencer ?** [Prise en main pas à pas](docs/PRISE-EN-MAIN.md) : le plugin en
 > 15 minutes, votre premier projet en 1 heure, ou rejoindre un projet comme prestataire, avec ce que
@@ -267,7 +267,8 @@ Console. Seuls le crawler et l'analyse de pages utilisent `requests` et
 | [Brancher les outils](docs/MCP.md) | Search Console, GA4, et les 11 autres |
 | [Les skills](docs/SKILLS.md) · [Les agents](docs/AGENTS.md) | ce que fait chacun |
 | [Les workflows](docs/WORKFLOWS.md) | les chaînes de bout en bout |
-| [Les 17 SOP](docs/sop/README.md) | une procédure par action, la semaine type, les arbitrages, le travail avec un prestataire |
+| [Les 18 SOP](docs/sop/README.md) | une procédure par action, la semaine type, les arbitrages, le travail avec un prestataire, la relecture et l'apprentissage |
+| [La carte des skills](docs/CARTE-SKILLS.md) | quand se servir de chaque skill, ses frontières, qui le cite, doublons et skills inutilisés |
 | [Sécurité](docs/SECURITE.md) · [Dépannage](docs/DEPANNAGE.md) | |
 | [Contribuer](CONTRIBUTING.md) | |
 

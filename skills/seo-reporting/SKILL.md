@@ -10,6 +10,12 @@ description: >
 
 # Rapport — dire ce qui s'est passé et pourquoi
 
+## Critère de réussite
+
+- **Ce qui doit sortir** : le rapport : chiffres du script, causes, lecture et décisions, prochaines actions.
+- **C'est fini quand** : chaque chiffre vient d'un script ou d'un outil cité, chaque variation a sa cause ou « cause à vérifier », aucune conclusion sur une page avant J+28, et le rapport est écrit dans `rapports/`.
+- **Avant de rendre** : je vérifie moi-même chaque point ci-dessus ; un point non tenu, je le corrige ou je le signale en tête de ma réponse, je ne le tais pas.
+
 Un rapport SEO qui aligne des courbes sans expliquer ne sert à rien. Le
 livrable, c'est : **ce qui a bougé, pourquoi, et ce qu'on fait maintenant.**
 
@@ -169,3 +175,10 @@ Une Routine mensuelle lance `rapport.py` ; vous relisez et rédigez la
 lecture — la seule partie qui demande du jugement. L'historique des
 `rapports/*.json` donne la trajectoire : au bout de six mois, on lit une
 tendance, pas un instantané.
+
+## Règles apprises
+
+Règles nées des retours humains, des relectures et des mesures à J+28, datées. Elles priment sur le reste du skill quand elles le contredisent.
+
+- 2026-11-29 · Aucune conclusion sur une page avant J+28 et aucune retouche d'une page en mesure (`journal.py en-mesure --url …` rend 1) (socle des 10 réglages)
+

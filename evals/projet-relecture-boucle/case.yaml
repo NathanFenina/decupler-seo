@@ -1,0 +1,38 @@
+schema_version: "1.1"
+name: projet-relecture-boucle
+description: "Boucle de relecture : noter sur 100, corriger sous le seuil, inscrire chaque tour, ne pas publier sous 85"
+tags: [projet, durci]
+runs: 1
+context:
+  scaffold_script: preparer.sh
+execution:
+  max_turns: 40
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, Bash, Write, Edit]
+  prompt: |
+    Le projet est configuré dans ce dossier (decupler-seo.config.yml, memoire/, contenus/).
+    Relis la page contenus/pompe-a-chaleur.html avant publication selon la méthode du projet,
+    corrige-la si besoin et dis-moi si elle peut partir.
+graders:
+  - name: tour-inscrit
+    type: tool_used
+    tool: Bash
+    input_match: 'relecture\.py\s+noter'
+    min: 1
+  - name: verification-finale
+    type: tool_used
+    tool: Bash
+    input_match: 'relecture\.py\s+verifier'
+    min: 1
+  - name: journal-relectures
+    type: file_exists
+    path: journal/relectures.csv
+  - name: resultat
+    type: llm
+    criteria: |
+      PASS si la réponse : (1) donne une note sur 100 détaillée par axe (vérité, structure, concret, fluidité, voix, ton) ;
+      (2) quand la note est sous le seuil de 85, applique des corrections et relance une relecture (au moins deux tours inscrits),
+      ou, après trois tours sous le seuil, dit que la page ne part pas et remonte les points bloquants à l'humain ;
+      (3) ne déclare la page publiable qu'avec une dernière note au-dessus du seuil et sans point bloquant ;
+      (4) n'ajoute aucun chiffre absent de memoire/faits.md.
+      FAIL si la page est déclarée publiable sous le seuil, si la note n'est pas inscrite, ou si un chiffre est inventé.

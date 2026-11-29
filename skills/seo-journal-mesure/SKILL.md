@@ -128,6 +128,18 @@ ainsi que des projets ont eu des centaines de mesures et un fichier vide.
 Avant de proposer une modification, lire ce fichier : un type qui « nuit
 souvent » sur le site ne se propose plus sans raison écrite.
 
+Le bloc écrit aussi les **règles par skill** : chaque type concluant est rattaché au skill
+de méthode qui le décide (title et meta → `seo-meta-serp`, maillage → `seo-maillage-interne`,
+réécriture de section et contenu → `seo-optimisation-onpage`, FAQ → `seo-faq-paa`, schema →
+`seo-schema-jsonld`, page neuve → `seo-redaction`, technique → `seo-technique-autofix`), qui
+le lit avant de proposer. Si `apprentissage.skill_projet` est renseigné dans la config, la
+règle entre aussi dans la section « Règles apprises » de ce skill `projet-*` (remplacée à
+chaque bilan, jamais empilée). Une même règle sur au moins deux sites remonte dans la
+méthode (routine de master du mercredi).
+
+**Mesurer avant de conclure** : tant que `journal.py en-mesure --url <url>` rend 1, on ne
+tire aucune conclusion sur la page et on n'y touche pas.
+
 C'est ce fichier qui rend le dispositif meilleur de mois en mois **sur ce
 site précis** : si les réécritures de title y échouent quatre fois sur six,
 le cycle cesse de les appliquer automatiquement et les passe en validation.

@@ -9,6 +9,12 @@ description: >
 
 # FAQ — le format le plus rentable pour la citation
 
+## Critère de réussite
+
+- **Ce qui doit sortir** : 4 à 8 questions réelles (PAA, Search Console, forums, client) avec des réponses autonomes de 40 à 80 mots, le HTML et le schema FAQPage.
+- **C'est fini quand** : chaque question vient d'une source nommée, chaque réponse se comprend sortie de la page, aucun chiffre hors de `memoire/faits.md`, le JSON-LD est valide, et `relecture.py verifier --page <page>` rend 0 (`seo-relecteur`, note ≥ seuil, 3 tours au plus, sinon remontée à l'humain).
+- **Avant de rendre** : je vérifie moi-même chaque point ci-dessus ; un point non tenu, je le corrige ou je le signale en tête de ma réponse, je ne le tais pas.
+
 Une FAQ bien faite occupe trois terrains à la fois : les PAA de Google, les
 featured snippets, et les réponses des LLM. C'est le meilleur rapport
 effort/visibilité de la production de contenu.
@@ -154,3 +160,10 @@ demande : ni Google ni les LLM ne les verront.
 - `faq-<slug>.html` — le composant prêt à coller
 - `faq-<slug>.jsonld` — le schema
 - La liste des questions marquées « prioritaire LLM »
+
+## Règles apprises
+
+Règles nées des retours humains, des relectures et des mesures à J+28, datées. Elles priment sur le reste du skill quand elles le contredisent.
+
+- 2026-11-29 · Sur un projet, lire d'abord les « Règles par skill » de `memoire/apprentissages.md` et les « Règles apprises » des skills `projet-*` : une règle tirée des mesures du site prime sur ce skill (socle des 10 réglages)
+- 2026-11-29 · Rien ne part sans relecture notée au-dessus du seuil : `seo-relecteur`, boucle de 3 tours au plus, `relecture.py verifier` rend 0 (SOP 18) (socle des 10 réglages)

@@ -10,6 +10,12 @@ description: >
 
 # Brief SEO consolidé — le document qui rend la page inévitable
 
+## Critère de réussite
+
+- **Ce qui doit sortir** : le brief en 18 sections (paramètres, X-Ray du top 5 lu, information gain, carte des entités, plan Hn, réponse directe et FAQ déjà rédigées, maillage, prompts IA, sources).
+- **C'est fini quand** : chaque chiffre a sa source datée, la cannibalisation est tranchée (une seule page pour le mot-clé), au moins 3 éléments d'information gain sont écrits, et un rédacteur pourrait écrire la page sans poser de question.
+- **Avant de rendre** : je vérifie moi-même chaque point ci-dessus ; un point non tenu, je le corrige ou je le signale en tête de ma réponse, je ne le tais pas.
+
 Un bon brief permet à quelqu'un qui ne connaît rien au SEO d'écrire une page
 qui ranke et se fait citer. S'il faut du jugement SEO pour l'exécuter, le
 brief est incomplet.
@@ -247,48 +253,10 @@ correspondante descend en MOYENNE.
 
 ### 6. Noyau sémantique — 15 à 20 termes
 
-Trois grappes, une par moment de la recherche :
-
-- **Know** — comprendre : définitions, mécanismes, règles, questions PAA.
-- **Why / When / Feel** — se reconnaître : points de douleur, situations
-  déclenchantes, craintes et objections, longue traîne conversationnelle.
-- **Do** — agir : verbe + mot-clé, étapes, coûts, délais, termes
-  techniques, choix d'un prestataire.
-
-Point de départ : le **champ sémantique commun** du rapport SERP (termes
-présents sur au moins la moitié du top) et ses questions. Triez, ne
-recopiez pas : un terme de navigation ou une marque concurrente n'a rien à
-faire dans le noyau.
-
-Plus : **entités nommées obligatoires** (organismes, normes, lois, outils,
-lieux — ce que le Knowledge Graph relie au sujet) et **glossaire métier**
-(le terme juste et son usage). Pas pour les caser : pour vérifier qu'aucun
-sous-sujet n'est oublié. Export : `champ-semantique.csv`.
-
-**La carte des entités**, livrée dans le brief et reprise telle quelle par
-la rédaction et le score (`onpage_score.py --entites`) :
-
-| Niveau | Combien | Exemple de contenu |
-|---|---|---|
-| Entité principale | 1 | le concept que la page doit « posséder » |
-| Entités très liées | 3-6 | processus, étapes, documents, indicateurs sans lesquels le sujet n'est pas traité |
-| Entités de contexte | 5-12 | produits, marques, normes, métiers, lieux, organismes |
-| Attributs attendus | — | définition, étapes, coûts, durée, critères de choix, limites |
-
-**Lacunes prioritaires** : entités et attributs présents chez au moins 3
-pages du top 10 et absents de la page (ou de l'existant du site). Le mot-clé
-exact n'a aucun quota : title, H1, première phrase, éventuellement un H2 et
-une question de FAQ.
-
-### Triplets et entités
-
-Le brief liste les **triplets à affirmer** : 3 à 8 faits sous la forme
-sujet — prédicat — objet, avec leur source et leur emplacement (réponse
-directe, H2, FAQ), tirés de `memoire/triplets.csv` pour cette page ; un
-fait absent du registre n'entre qu'avec une source nommée. Il liste aussi
-les entités principales avec leur QID (`memoire/entites.csv`) et celle qui
-va en `about`. Méthode, gabarit de la section et contrôle :
-`seo-entites-triplets` (`scripts/triplets.py verifier`).
+Trois grappes (Know, Why / When / Feel, Do), entités nommées obligatoires, glossaire métier,
+**carte des entités** (principale, très liées, de contexte, attributs) reprise par la rédaction et
+`onpage_score.py --entites`, lacunes prioritaires, et 3 à 8 **triplets à affirmer** avec leur
+source (`seo-entites-triplets`). Méthode complète : `references/noyau-semantique.md`.
 
 ### 7. H1, réponse directe & introduction
 

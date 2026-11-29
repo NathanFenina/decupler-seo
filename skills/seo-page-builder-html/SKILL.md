@@ -10,6 +10,12 @@ description: >
 
 # Génération de pages HTML
 
+## Critère de réussite
+
+- **Ce qui doit sortir** : le fichier HTML autonome (ou le fragment pour le CMS), son CSS, ses images et son JSON-LD.
+- **C'est fini quand** : un seul H1, aucune dépendance au constructeur, rendu vérifié à 360 px et sur ordinateur, JSON-LD valide (`schema_validate.py`), et `relecture.py verifier --page <page>` rend 0 (`seo-relecteur`, note ≥ seuil, 3 tours au plus, sinon remontée à l'humain).
+- **Avant de rendre** : je vérifie moi-même chaque point ci-dessus ; un point non tenu, je le corrige ou je le signale en tête de ma réponse, je ne le tais pas.
+
 Le livrable est un fichier HTML qu'on copie, qu'on colle, et qui est beau
 immédiatement. Pas un squelette à styliser.
 
@@ -265,3 +271,10 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/controle_contenu.py" page-<slug>.html
 puis la checklist de `seo-design-pages` (`references/checklist-design.md`)
 et le rendu réel via le MCP Chrome DevTools, à 390 et 1 440 px, servi en
 HTTP. Une page qui casse en mobile ne se voit pas dans le code.
+
+## Règles apprises
+
+Règles nées des retours humains, des relectures et des mesures à J+28, datées. Elles priment sur le reste du skill quand elles le contredisent.
+
+- 2026-11-29 · Rien ne part sans relecture notée au-dessus du seuil : `seo-relecteur`, boucle de 3 tours au plus, `relecture.py verifier` rend 0 (SOP 18) (socle des 10 réglages)
+

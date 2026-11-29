@@ -2,6 +2,12 @@
 
 # SOP 10 · Intégration CMS
 
+## Critère de réussite
+
+- **Ce qui doit sortir** : le brouillon, son lien d'aperçu, la sauvegarde et la ligne du journal.
+- **C'est fini quand** : le brouillon existe, la sauvegarde est faite, la ligne du journal est écrite, le rendu en ligne est vérifié après publication, et `relecture.py verifier --page <page>` rend 0 (note de `seo-relecteur` au-dessus du seuil, 3 tours au plus).
+- **Avant de rendre** : l'agent vérifie lui-même chaque point ci-dessus et signale en tête de sa réponse ce qui n'est pas tenu.
+
 **Skills** : `seo-publication-cms` · **Commande** : `/seo publish`
 
 **Objectif** : Publier sans copier-coller, sans jamais casser la page en ligne.
@@ -14,7 +20,7 @@
 
 1. Crée un mot de passe d'application WordPress (Utilisateurs → Profil). Jamais ton mot de passe de connexion.
 2. `wp.py verifier` contrôle les droits, l'extension SEO et les champs ouverts à l'API.
-3. Le garde-fou (`guard.py`) répond : autorisé, à valider, ou bloqué.
+3. Le garde-fou (`guard.py`) répond : autorisé, à valider, ou bloqué. Pour une page neuve ou réécrite, `relecture.py verifier --page <page>` doit d'abord rendre 0 : une page sous le seuil de relecture ne part pas (SOP 18).
 4. `wp.py publier` : brouillon par défaut, sauvegarde avant écriture, contrôle du contenu, puis lien d'aperçu. Une page déjà en ligne est modifiée en révision : la version publique ne bouge pas.
 5. Vérification sur la page réelle après publication, puis la modification entre au journal, pour être mesurée à J+28.
 

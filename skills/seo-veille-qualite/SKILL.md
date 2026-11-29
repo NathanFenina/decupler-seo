@@ -78,3 +78,10 @@ Sans SERP en direct ni relevé IA : noter A, B, C et D sur la dernière SERP
 enregistrée (`recherche/serp-*.md`) en le signalant (« SERP du JJ/MM »), et
 noter E normalement. Une page sans aucune SERP enregistrée n'est pas notée sur
 A à D : on la liste « à relever ».
+
+## Règles apprises
+
+Règles nées des retours humains, des relectures et des mesures à J+28, datées. Elles priment sur le reste du skill quand elles le contredisent.
+
+- 2026-11-29 · Aucune conclusion sur une page avant J+28 et aucune retouche d'une page en mesure (`journal.py en-mesure --url …` rend 1) (socle des 10 réglages)
+

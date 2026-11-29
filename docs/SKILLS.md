@@ -103,6 +103,12 @@ aussi l'appeler par son nom.
 
 ---
 
+## Carte et frontières
+
+`docs/CARTE-SKILLS.md` (générée par `scripts/carte_skills.py`) : quand se servir de chaque
+skill, sa frontière « Pas pour … », qui le cite, les doublons possibles et les skills cités
+nulle part. Pour un projet : `carte_skills.py --projet <dossier>`.
+
 ## Les règles communes
 
 Tous les skills appliquent les mêmes principes :

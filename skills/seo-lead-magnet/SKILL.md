@@ -10,6 +10,12 @@ description: >
 
 # Lead magnet — une page qui donne tout, ranke, et capture l'email
 
+## Critère de réussite
+
+- **Ce qui doit sortir** : la page ressource complète, la capture d'e-mail et le fichier livré après l'e-mail.
+- **C'est fini quand** : le texte reste lisible par Google sans e-mail, le fichier ne part qu'après l'e-mail, la page est vérifiée au rendu réel, et `relecture.py verifier --page <page>` rend 0 (`seo-relecteur`, note ≥ seuil, 3 tours au plus, sinon remontée à l'humain).
+- **Avant de rendre** : je vérifie moi-même chaque point ci-dessus ; un point non tenu, je le corrige ou je le signale en tête de ma réponse, je ne le tais pas.
+
 Un lead magnet échoue de deux façons. Soit il cache tout derrière un
 formulaire : Google ne lit rien, la page ne ranke pas, et le visiteur part.
 Soit il ne donne rien de concret : on promet un « guide complet » et on livre
@@ -148,3 +154,10 @@ départ à zéro.
 - `<slug>-kit.zip` (ou PDF) — le livrable, sources versionnées
 - `faq-<slug>.json` — la FAQ, reprise mot pour mot dans le `FAQPage`
 - `VERIFICATION-<slug>.md` — captures aux deux largeurs, parcours de capture testés
+
+## Règles apprises
+
+Règles nées des retours humains, des relectures et des mesures à J+28, datées. Elles priment sur le reste du skill quand elles le contredisent.
+
+- 2026-11-29 · Rien ne part sans relecture notée au-dessus du seuil : `seo-relecteur`, boucle de 3 tours au plus, `relecture.py verifier` rend 0 (SOP 18) (socle des 10 réglages)
+

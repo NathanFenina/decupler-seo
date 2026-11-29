@@ -49,8 +49,11 @@ partie. Une règle nouvelle entre ici par une remontée (`projet.py remonter`), 
     et difficulté relevés et datés, intention lue, aucune cannibalisation), au moins 3 éléments
     d'information gain, et 6 notes sur 100 (`scores_page.py` : SEO 85, AI Search, rédaction,
     conversion, UX, design 80).
-16. **Relecture avant publication** par l'agent `seo-relecteur`, et face à la SERP par
-    `seo-challenger-serp` pour une page neuve ou une refonte.
+16. **Relecture notée avant publication** par l'agent `seo-relecteur` (barème sur 100), et face à
+    la SERP par `seo-challenger-serp` pour une page neuve ou une refonte. Sous le seuil (85 par
+    défaut), on corrige et on relit, 3 tours au plus ; au-delà, la page remonte à l'humain avec ses
+    points bloquants. Chaque tour est inscrit (`relecture.py noter`), et rien ne part tant que
+    `relecture.py verifier` ne rend pas 0.
 17. **Ressources contre e-mail** : le fichier (ZIP, PDF) ne part qu'après l'e-mail ; le texte de
     la page reste lisible par Google, aucune adresse de fichier en clair.
 
@@ -58,9 +61,25 @@ partie. Une règle nouvelle entre ici par une remontée (`projet.py remonter`), 
 
 18. **Une seule validation par semaine** : le lot de la page de suivi ; rien de neuf ne part sans
     validation, le niveau automatique part seul et se journalise.
-19. **Chaque retour humain s'écrit le jour même** (décision, skill `projet-*`, carnet de
-    rédaction ou contrôle automatique) ; s'il vaut pour tous les projets, il remonte ici.
+19. **Chaque retour humain s'écrit le jour même** dans `memoire/retours.md` (`retours.py
+    ajouter`), puis dans le skill concerné, section « Règles apprises » datée : skill `projet-*`
+    s'il ne vaut que pour ce client, remontée ici (`projet.py remonter`) s'il vaut pour tous.
 20. **Indexation** : IndexNow, sitemaps et maillage ; ne jamais demander à l'humain des demandes
     d'indexation manuelles.
 21. **Réponses de fin de tâche** : une seule liste numérotée, pour qu'on puisse répondre point par
     point.
+
+## Apprendre et garder la mémoire courte
+
+22. **Mesurer avant de conclure** : aucune conclusion sur une page avant J+28 (`journal.py
+    en-mesure`), et aucune autre retouche sur elle d'ici là. Un type de modification devient une
+    règle du site après 3 mesures jugeables du même type (`journal.py bilan --ecrire`) ; une
+    règle de méthode, quand elle se vérifie sur au moins deux sites.
+23. **Un retour vu deux fois est une règle** : la même correction relevée deux fois (retours,
+    relectures, carnet) s'écrit dans le skill (`retours.py repetes --ecrire`) et ne se redemande
+    plus. Trois fois la même tâche à la main : un script ou un agent la prend.
+24. **Rien ne vit que dans le chat** : tout ce qui est produit (note, retour, décision, brief,
+    page) va dans un fichier versionné du projet. L'état du projet tient dans `memoire/etat.md`,
+    réécrit en fin de session (`etat_court.py ecrire`) : on remplace l'état, on n'empile pas.
+    Un chiffre sans source n'est ni écrit ni publié ; dans `memoire/faits.md`, il porte « à
+    confirmer ».

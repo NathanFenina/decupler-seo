@@ -2,6 +2,12 @@
 
 # SOP 6 · Maillage interne
 
+## Critère de réussite
+
+- **Ce qui doit sortir** : le plan de liens en CSV et les révisions prêtes à valider.
+- **C'est fini quand** : chaque lien a sa page source, son ancre et sa raison, aucun lien existant n'est supprimé, aucune page en mesure n'est touchée, et chaque lien posé est journalisé.
+- **Avant de rendre** : l'agent vérifie lui-même chaque point ci-dessus et signale en tête de sa réponse ce qui n'est pas tenu.
+
 **Skills** : `seo-maillage-interne` · **Commande** : `/seo maillage`
 
 **Objectif** : Faire circuler l'autorité vers les pages qui rapportent, avec un plan applicable ligne par ligne.

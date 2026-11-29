@@ -11,6 +11,12 @@ description: >
 
 # Humanisation : la dernière passe avant de rendre un texte
 
+## Critère de réussite
+
+- **Ce qui doit sortir** : le texte retravaillé dans le style mesuré du client, son score avant et après.
+- **C'est fini quand** : `humanisation.py --avant … --apres …` rend un score sous 25 et les mêmes chiffres avant et après, sans changement de fond.
+- **Avant de rendre** : je vérifie moi-même chaque point ci-dessus ; un point non tenu, je le corrige ou je le signale en tête de ma réponse, je ne le tais pas.
+
 Un texte peut être juste, sourcé, bien construit, et sonner quand même comme
 un modèle de langage : les mêmes mots, la même cadence, les mêmes
 conclusions. Le lecteur décroche, le client ne s'y reconnaît pas. Cette passe

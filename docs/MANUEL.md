@@ -194,6 +194,17 @@ ce qui est à synchroniser.
 
 Tout en une commande, depuis un projet : `/seo-maj`.
 
+Dans chaque projet, le savoir circule aussi entre les sessions (SOP 18) :
+
+- **Relecture** : `seo-relecteur` note chaque page sur 100 ; sous 85, on corrige et on relit,
+  3 tours au plus (`relecture.py`, `journal/relectures.csv`).
+- **Retours** : une correction humaine s'écrit le jour même (`retours.py`, `memoire/retours.md`)
+  et entre dans la section « Règles apprises » du skill `projet-*` ; vue deux fois, elle devient
+  une règle sans qu'on la redemande ; valable pour tous, elle remonte.
+- **Résultats** : à J+28, `journal.py bilan --ecrire` transforme ce qui marche ou nuit en règles
+  par skill ; rien ne se conclut avant (`journal.py en-mesure`).
+- **Mémoire courte** : `memoire/etat.md`, réécrit en fin de session (`etat_court.py`).
+
 ## Les règles qui ne bougent pas
 
 1. **Aucun chiffre inventé** : un chiffre publié vient de `memoire/faits.md`,

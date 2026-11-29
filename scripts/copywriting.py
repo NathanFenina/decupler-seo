@@ -2,7 +2,7 @@
 """Mesure ce qui rend une page commerciale convaincante ou plate : la grille de `seo-copywriting`.
 
     python3 copywriting.py page.md
-    python3 copywriting.py page.md --section "Contenu" --marque "Talent Up"
+    python3 copywriting.py page.md --section "Contenu" --marque "Exemple"
     python3 copywriting.py page.html --json
 
 Ce que le script mesure (score /100, détail ligne par ligne) :

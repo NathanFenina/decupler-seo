@@ -2,6 +2,12 @@
 
 # SOP 17 · Travailler avec un prestataire
 
+## Critère de réussite
+
+- **Ce qui doit sortir** : des PR qui suivent les SOP, journalisées, relues.
+- **C'est fini quand** : chaque PR cite la SOP suivie, chaque modification est journalisée, chaque page a passé la relecture au-dessus du seuil, et les retours au prestataire sont écrits dans `memoire/retours.md`.
+- **Avant de rendre** : l'agent vérifie lui-même chaque point ci-dessus et signale en tête de sa réponse ce qui n'est pas tenu.
+
 **Skills** : tous, selon la tâche · **Commande** : `/seo doctor`, puis la SOP de la tâche
 
 **Objectif** : Qu'un rédacteur, un intégrateur ou un consultant produise au même niveau que vous, sur le même projet, sans rien casser et sans tout réexpliquer.

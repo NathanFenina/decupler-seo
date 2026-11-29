@@ -10,6 +10,12 @@ description: >
 
 # Maillage interne — le levier le plus sous-estimé
 
+## Critère de réussite
+
+- **Ce qui doit sortir** : le plan de liens exécutable ligne par ligne (page source, ancre, page cible, raison).
+- **C'est fini quand** : aucun lien existant supprimé, ancres variées et jamais deux dans la même phrase, aucune page en mesure touchée (`journal.py en-mesure`), le type « maillage » ne « nuit » pas sur ce site (`memoire/apprentissages.md`), chaque lien posé est journalisé.
+- **Avant de rendre** : je vérifie moi-même chaque point ci-dessus ; un point non tenu, je le corrige ou je le signale en tête de ma réponse, je ne le tais pas.
+
 C'est la seule variable de ranking que vous contrôlez à 100 %, qui ne coûte
 rien, et qui produit un effet en 2-4 semaines. Et c'est celle que presque
 personne ne travaille sérieusement.
@@ -203,3 +209,10 @@ complètent les liens contextuels, ils ne les remplacent pas.
 - `orphelines.csv` — priorisées par impressions
 - `autorite-interne.csv` — le PageRank interne par page
 - `baseline-positions.json` — pour mesurer à J+30
+
+## Règles apprises
+
+Règles nées des retours humains, des relectures et des mesures à J+28, datées. Elles priment sur le reste du skill quand elles le contredisent.
+
+- 2026-11-29 · Sur un projet, lire d'abord les « Règles par skill » de `memoire/apprentissages.md` et les « Règles apprises » des skills `projet-*` : une règle tirée des mesures du site prime sur ce skill (socle des 10 réglages)
+- 2026-11-29 · Aucune conclusion sur une page avant J+28 et aucune retouche d'une page en mesure (`journal.py en-mesure --url …` rend 1) (socle des 10 réglages)

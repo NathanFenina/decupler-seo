@@ -8,7 +8,7 @@ projets (elle est embarquée à chaque `projet.py sync` dans
 `.claude/decupler-seo/docs/sop/`) et pour le playbook public
 (https://decupler.com/claude-code-seo-os/), qui en reprend le contenu.
 
-Chaque fiche suit le même format : objectif, quand, la phrase à dire à Claude,
+Chaque fiche suit le même format : critère de réussite (ce qui doit sortir, comment vérifier que c'est fini), objectif, quand, la phrase à dire à Claude,
 la commande, les étapes, les MCP nécessaires, le livrable, les pièges.
 
 | SOP | Skills | Commande |
@@ -27,6 +27,7 @@ la commande, les étapes, les MCP nécessaires, le livrable, les pièges.
 | [Analyse GSC / GA4](12-analyse-gsc-ga4.md) | `seo-gsc-analyses`, `seo-quick-wins` | `/seo quickwins, ou /seo gsc` |
 | [Visibilité IA](13-visibilite-ia.md) | `geo-share-of-model`, `geo-visibilite-ia`, `geo-citation-tracker` | `/seo geo <url>, ou /seo share-of-model` |
 | [Reporting](14-reporting.md) | `seo-reporting`, `seo-dashboard`, `seo-pilotage` | `/seo rapport, puis /seo dashboard` |
+| [Relire, apprendre, mémoire courte](18-relire-et-apprendre.md) | `seo-journal-mesure`, `seo-cycle`, agents `seo-relecteur` et `seo-challenger-serp` | `relecture.py`, `retours.py`, `etat_court.py` |
 | [La semaine type](15-semaine-type.md) | `seo-cycle`, `seo-pilotage`, `seo-journal-mesure` | routine `hebdo`, puis `/seo-maj` le lundi |
 | [Arbitrer les actions](16-arbitrer-les-actions.md) | `seo-opportunites`, `seo-pilotage` | `/seo opportunites` |
 | [Travailler avec un prestataire](17-travailler-avec-un-prestataire.md) | tous, selon la tâche | `/seo doctor`, puis la SOP de la tâche |

@@ -1,6 +1,47 @@
 # Journal des versions
 
-## Non publiée — relecture premium, six notes avant publication, règles communes
+## 3.21.0 — socle de travail avec les agents : relire jusqu'au seuil, apprendre des retours et des résultats
+
+Les 10 réglages de travail avec les agents, rendus vérifiables par des scripts et des tests.
+Rien de propre à un client. Comprend aussi la remontée du 22/11 (section ci-dessous).
+
+1. **Critère de réussite** : les 18 SOP et 19 skills de production commencent par « ce qui
+   doit sortir » et « c'est fini quand », et l'agent se contrôle avant de rendre (test
+   `test_socle_qualite.py`).
+2. **Relecture notée** : `seo-relecteur` note sur 100 selon un barème fixe (vérité 20,
+   structure 15, concret 20, fluidité 15, voix 15, ton 15), points bloquants plafonnés à 60,
+   seuil 85 (`relecture.seuil`). Le verdict « en dessous » de `seo-challenger-serp` est bloquant.
+3. **Boucle jusqu'au score** : `scripts/relecture.py` (noter, verifier, etat) inscrit chaque
+   tour dans `journal/relectures.csv` ; sous le seuil on corrige et on relit, au 3e tour la page
+   remonte à l'humain (`rapports/a-valider.md`). Cas d'évaluation `projet-relecture-boucle`.
+4. **Les skills apprennent des retours** : `scripts/retours.py` consigne chaque correction
+   humaine dans `memoire/retours.md` et la réinjecte dans la section « Règles apprises » datée
+   du skill `projet-*` ; une règle pour tous part dans `memoire/a-remonter.md` (jamais écrite
+   dans un skill de méthode d'un projet).
+5. **Et des résultats** : `journal.py bilan --ecrire` écrit des « Règles par skill » (chaque type
+   mesuré 3 fois rattaché au skill qui le décide) et, avec `apprentissage.skill_projet`, dans
+   les « Règles apprises » du skill projet, remplacées à chaque bilan.
+6. **Mesurer avant de conclure** : `journal.py en-mesure --url` (code 1 avant J+28), règle
+   commune 22 et section « Règles apprises » des skills qui décident.
+7. **Un retour deux fois = une règle** : `retours.py repetes [--ecrire]` croise retours,
+   relectures (deux pages distinctes) et carnet de rédaction ; règle commune 23.
+8. **Socle commun, règles par client** : test qui interdit les noms des projets de
+   `projets.json` partout dans la méthode (un exemple corrigé dans `copywriting.py`).
+9. **Skills rangés** : `scripts/carte_skills.py` génère `docs/CARTE-SKILLS.md` (quand s'en
+   servir, frontière, qui le cite, doublons, skills cités nulle part) ; `--projet` compare les
+   skills d'un projet à la méthode (skill projet qui refait un skill de méthode sans y renvoyer).
+10. **Mémoire courte et garde-fous** : `scripts/etat_court.py` (ecrire, verifier) tient
+    `memoire/etat.md` (60 lignes, bloc automatique, section « En cours » remplacée) ; règle
+    commune 24 (rien ne vit que dans le chat, pas de chiffre sans source).
+
+Aussi : SOP 18 « Relire, apprendre, garder la mémoire courte » ; gabarit de projet
+(`memoire/etat.md`, `memoire/retours.md`, `journal/relectures.csv`, réglages `relecture` et
+`apprentissage`, étape 2 ter de la routine hebdo, CLAUDE.md) ajouté aux projets existants par
+`projet.py completer` ; `seo-manager` et `seo-cycle` lisent l'état court et contrôlent la
+qualité ; détail de `seo-redaction` (style) et de `seo-brief` (noyau sémantique) déplacé dans
+`references/`. 13 tests.
+
+## Remontée du 22/11 — relecture premium, six notes avant publication, règles communes
 
 Remontée de decupler.com (demande du 22/11/2026), avec la relecture en questions et le
 carnet de rédaction repris d'un autre projet. Rien de propre à un client.

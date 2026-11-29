@@ -105,3 +105,10 @@ Une analyse qui ne débouche sur rien n'a servi à rien. Terminez toujours par
 l'action suivante — le skill de la colonne « Pour agir » — et, dans un
 projet, inscrivez les actions retenues dans `rapports/a-valider.md` ou dans
 la roadmap.
+
+## Règles apprises
+
+Règles nées des retours humains, des relectures et des mesures à J+28, datées. Elles priment sur le reste du skill quand elles le contredisent.
+
+- 2026-11-29 · Aucune conclusion sur une page avant J+28 et aucune retouche d'une page en mesure (`journal.py en-mesure --url …` rend 1) (socle des 10 réglages)
+

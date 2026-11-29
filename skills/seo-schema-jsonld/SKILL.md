@@ -11,6 +11,12 @@ description: >
 
 # Données structurées — dire aux machines ce qu'est la page
 
+## Critère de réussite
+
+- **Ce qui doit sortir** : le graphe JSON-LD de la page relié au trio d'entités par `@id`, prêt à coller.
+- **C'est fini quand** : `schema_validate.py` ne rend aucune erreur, aucun type retiré par Google, chaque fait du balisage est dans `memoire/faits.md` ou sur la page.
+- **Avant de rendre** : je vérifie moi-même chaque point ci-dessus ; un point non tenu, je le corrige ou je le signale en tête de ma réponse, je ne le tais pas.
+
 Le schema ne fait pas ranker. Il fait **comprendre**, et il débloque des
 affichages enrichis. En 2026, il a une seconde fonction, plus importante :
 il dit aux moteurs IA qui est l'entité, ce qu'elle fait, et de quoi parle
@@ -362,3 +368,10 @@ rich result associé.
 - `memoire/entites.csv` — le registre des entités vérifiées (voir `seo-entites-triplets`)
 - `SCHEMA-RAPPORT.md` — existant, erreurs, opportunités, résultat du contrôle
 - `INSTRUCTIONS-POSE.md` — où et comment injecter selon le CMS
+
+## Règles apprises
+
+Règles nées des retours humains, des relectures et des mesures à J+28, datées. Elles priment sur le reste du skill quand elles le contredisent.
+
+- 2026-11-29 · Sur un projet, lire d'abord les « Règles par skill » de `memoire/apprentissages.md` et les « Règles apprises » des skills `projet-*` : une règle tirée des mesures du site prime sur ce skill (socle des 10 réglages)
+

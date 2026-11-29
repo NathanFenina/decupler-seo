@@ -49,6 +49,16 @@ mesure:
   seuil_gain_pct: 10
   seuil_perte_pct: -15
 
+# Relecture notée avant publication (agent seo-relecteur, scripts/relecture.py).
+relecture:
+  seuil: 85            # sous ce score, on corrige et on relit
+  tours_max: 3         # au-delà, la page remonte à l'humain
+
+# Les règles tirées des mesures J+28 entrent aussi dans ce skill projet (vide : seulement
+# memoire/apprentissages.md, bloc « Règles par skill »).
+apprentissage:
+  skill_projet: projet-marque
+
 garde_fous:
   jamais_supprimer_contenu: true
   toujours_sauvegarder_avant_ecriture: true

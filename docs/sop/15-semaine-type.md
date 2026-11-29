@@ -2,6 +2,12 @@
 
 # SOP 15 · La semaine type d'un projet
 
+## Critère de réussite
+
+- **Ce qui doit sortir** : la page de suivi à jour (fait, à décider, bloqué, wins chiffrés), le journal de run `rapports/runs/<date>-hebdo.md`, le journal des modifications.
+- **C'est fini quand** : le journal de run est écrit, les mesures J+28 sont faites et le bilan écrit (`journal.py bilan --ecrire`), chaque page publiée a sa relecture au-dessus du seuil, les retours humains de la semaine sont dans un skill (`retours.py a-reinjecter` vide), et `memoire/etat.md` est réécrit.
+- **Avant de rendre** : l'agent vérifie lui-même chaque point ci-dessus et signale en tête de sa réponse ce qui n'est pas tenu.
+
 **Skills** : `seo-cycle`, `seo-pilotage`, `seo-journal-mesure` · **Commande** : la routine `hebdo`, puis `/seo-maj` le lundi
 
 **Objectif** : Que chaque projet avance chaque semaine, au même rythme, quel que soit celui qui le tient : vous, un prestataire ou la routine.

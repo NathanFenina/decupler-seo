@@ -2,6 +2,12 @@
 
 # SOP 16 · Arbitrer : quoi faire ce mois-ci
 
+## Critère de réussite
+
+- **Ce qui doit sortir** : 3 à 5 actions chiffrées sur la page de suivi, et les actions écartées dans `memoire/decisions.md`.
+- **C'est fini quand** : 3 à 5 actions chiffrées sont sur la page de suivi, chacune liée à une page prioritaire ou une offre, et les actions écartées sont écrites avec leur raison.
+- **Avant de rendre** : l'agent vérifie lui-même chaque point ci-dessus et signale en tête de sa réponse ce qui n'est pas tenu.
+
 **Skills** : `seo-opportunites`, `seo-strategiste` (agent), `seo-pilotage` · **Commande** : `/seo opportunites`
 
 **Objectif** : Choisir les 3 à 5 actions du mois par ce qu'elles rapportent, avec les mêmes critères pour le contenu, la technique et le GEO, et dire ce qu'on ne fait pas.

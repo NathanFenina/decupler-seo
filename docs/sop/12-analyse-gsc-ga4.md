@@ -2,6 +2,12 @@
 
 # SOP 12 · Analyse GSC / GA4
 
+## Critère de réussite
+
+- **Ce qui doit sortir** : le tableau de l'analyse et la liste d'actions, 10 pages au plus pour les quick wins.
+- **C'est fini quand** : chaque action proposée est chiffrée depuis Search Console, aucune ne touche une page en mesure, et aucune conclusion n'est tirée sur une page avant J+28.
+- **Avant de rendre** : l'agent vérifie lui-même chaque point ci-dessus et signale en tête de sa réponse ce qui n'est pas tenu.
+
 **Skills** : `seo-gsc-analyses`, `seo-quick-wins` · **Commande** : `/seo quickwins, ou /seo gsc`
 
 **Objectif** : Répondre à une question précise avec tes vraies données, et en tirer une action.

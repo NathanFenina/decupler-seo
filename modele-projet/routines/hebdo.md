@@ -27,6 +27,13 @@ puis `veille_qualite.py correler` pour vérifier que la grille prédit les gains
 non. Le constat part dans `rapports/a-valider.md`, regroupé par cause : c'est un
 humain qui décide. Les URL à demander à la main vont dans le bilan.
 
+## 2 ter. Qualité et apprentissage (SOP 18)
+
+- `relecture.py etat --depuis <mercredi dernier>` : chaque page publiée a une relecture au-dessus
+  du seuil ; une page « à remonter » va dans « À décider ».
+- `retours.py a-reinjecter` puis `retours.py injecter --tout` ; `retours.py repetes --ecrire`.
+- `etat_court.py ecrire --en-cours "…"` en toute fin de routine.
+
 ## 3. Les actions validées
 Lis la page de suivi ; `pilotage.py etat --statut validee`. Exécute-les, la
 remarque du client faisant foi : `marquer --statut en-cours` et republie ;

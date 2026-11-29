@@ -10,6 +10,12 @@ description: >
 
 # Articles LinkedIn — être cité, pas dupliqué
 
+## Critère de réussite
+
+- **Ce qui doit sortir** : l'article LinkedIn (angle propre, faits de `memoire/faits.md`, liens) et sa fiche de publication.
+- **C'est fini quand** : l'article ne recopie aucune page du site, chaque chiffre est consigné, la fiche dit où et quand publier, et `relecture.py verifier --page <page>` rend 0 (`seo-relecteur`, note ≥ seuil, 3 tours au plus, sinon remontée à l'humain).
+- **Avant de rendre** : je vérifie moi-même chaque point ci-dessus ; un point non tenu, je le corrige ou je le signale en tête de ma réponse, je ne le tais pas.
+
 LinkedIn est l'un des domaines que les moteurs IA citent le plus. Une étude
 Semrush publiée en mars 2026 (325 000 prompts, 89 000 URL LinkedIn citées) le
 place 2e derrière Reddit : 11 % des citations en moyenne, dont 14 % dans
@@ -116,3 +122,10 @@ page entreprise figure dans le `sameAs` de l'Organization du site
 
 `contenus/linkedin/<date>-<slug>.md` prêt à publier (article, liens, image,
 posts d'annonce), et le prompt ajouté au suivi des citations.
+
+## Règles apprises
+
+Règles nées des retours humains, des relectures et des mesures à J+28, datées. Elles priment sur le reste du skill quand elles le contredisent.
+
+- 2026-11-29 · Rien ne part sans relecture notée au-dessus du seuil : `seo-relecteur`, boucle de 3 tours au plus, `relecture.py verifier` rend 0 (SOP 18) (socle des 10 réglages)
+

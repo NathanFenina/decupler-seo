@@ -178,3 +178,10 @@ guillemets simples : la valeur est lue telle quelle, sans échappement ; un
 - `seo-quick-wins` — le traitement des pages « à pousser »
 - `seo-indexation` — soft 404, pages exclues, budget de crawl
 - `seo-migration` — quand le nettoyage touche des dizaines d'URL
+
+## Règles apprises
+
+Règles nées des retours humains, des relectures et des mesures à J+28, datées. Elles priment sur le reste du skill quand elles le contredisent.
+
+- 2026-11-29 · Aucune conclusion sur une page avant J+28 et aucune retouche d'une page en mesure (`journal.py en-mesure --url …` rend 1) (socle des 10 réglages)
+

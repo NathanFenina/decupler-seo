@@ -2,6 +2,12 @@
 
 # SOP 3 · Brief SEO/GEO
 
+## Critère de réussite
+
+- **Ce qui doit sortir** : le brief en 18 sections et `recherche/serp-<mot-clé>-<date>.md`, avec l'origine de chaque chiffre.
+- **C'est fini quand** : le top 5 a été lu en entier, au moins 3 éléments d'information gain sont écrits, chaque chiffre a son origine, et la cannibalisation est tranchée.
+- **Avant de rendre** : l'agent vérifie lui-même chaque point ci-dessus et signale en tête de sa réponse ce qui n'est pas tenu.
+
 **Skills** : `seo-brief`, `seo-benchmark`, `seo-serp-analysis` · **Commande** : `/seo brief "<mot-clé>"`
 
 **Objectif** : Un brief adossé à la page de résultats du jour, avec la réponse directe et la FAQ déjà rédigées.

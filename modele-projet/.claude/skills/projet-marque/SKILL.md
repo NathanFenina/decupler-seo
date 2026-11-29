@@ -38,3 +38,8 @@ déclarées dans `decupler-seo.config.yml` → `regles`, que les scripts lisent.
 - [ ] Chiffres de marque : tous issus de la liste officielle
 - [ ] Aucun terme de la colonne « Éviter »
 - [ ] Aucun interdit enfreint
+
+## Règles apprises
+
+Règles nées des retours humains, des relectures et des mesures à J+28, datées
+(`retours.py injecter`, `journal.py bilan --ecrire`). Elles priment sur le reste du skill.

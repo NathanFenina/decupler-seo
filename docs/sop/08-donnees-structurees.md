@@ -2,6 +2,12 @@
 
 # SOP 8 · Données structurées
 
+## Critère de réussite
+
+- **Ce qui doit sortir** : le JSON-LD de la page, validé, et le socle commun à tout le site.
+- **C'est fini quand** : `schema_validate.py` ne rend aucune erreur, chaque bloc référence le trio d'entités par `@id`, et aucun fait du balisage n'est absent de la page ou de `memoire/faits.md`.
+- **Avant de rendre** : l'agent vérifie lui-même chaque point ci-dessus et signale en tête de sa réponse ce qui n'est pas tenu.
+
 **Skills** : `seo-schema-jsonld` · **Commande** : `/seo schema`
 
 **Objectif** : Un balisage JSON-LD valide, fidèle à ce qu'on voit sur la page, relié à ton entité.

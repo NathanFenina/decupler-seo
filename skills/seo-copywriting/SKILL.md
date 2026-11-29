@@ -11,6 +11,12 @@ description: >
 
 # Copywriting — une page qui donne envie d'appeler
 
+## Critère de réussite
+
+- **Ce qui doit sortir** : la page commerciale réécrite bloc par bloc (accroche, problème, preuves réelles, offre, objections, CTA) et sa note `copywriting.py`.
+- **C'est fini quand** : `copywriting.py` atteint le seuil du projet, aucune preuve hors de `memoire/faits.md`, le SEO de départ est conservé (`onpage_score.py` ne baisse pas), et `relecture.py verifier --page <page>` rend 0 (`seo-relecteur`, note ≥ seuil, 3 tours au plus, sinon remontée à l'humain).
+- **Avant de rendre** : je vérifie moi-même chaque point ci-dessus ; un point non tenu, je le corrige ou je le signale en tête de ma réponse, je ne le tais pas.
+
 Une page commerciale bien référencée qui ne donne pas envie d'appeler est un
 coût. Une page vendeuse que Google ne montre pas aussi. Ce skill tient les
 deux : il part de ce que montre le top 5, garde intact ce que le client
@@ -143,3 +149,10 @@ page bat désormais.
   comptes rendus ») plutôt qu'un résultat chiffré non prouvé.
 - **Le style du client prime** (`memoire/style.md`, skill `projet-…`) : le
   copywriting ne remplace pas sa voix, il la rend plus nette.
+
+## Règles apprises
+
+Règles nées des retours humains, des relectures et des mesures à J+28, datées. Elles priment sur le reste du skill quand elles le contredisent.
+
+- 2026-11-29 · Rien ne part sans relecture notée au-dessus du seuil : `seo-relecteur`, boucle de 3 tours au plus, `relecture.py verifier` rend 0 (SOP 18) (socle des 10 réglages)
+

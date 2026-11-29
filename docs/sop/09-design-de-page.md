@@ -2,6 +2,12 @@
 
 # SOP 9 · Design de page
 
+## Critère de réussite
+
+- **Ce qui doit sortir** : `design-<slug>.md`, le fragment HTML et les captures à 390 et 1 440 px.
+- **C'est fini quand** : la page est vue au rendu réel à 390 et 1 440 px, chaque image a alt, width et height, au moins trois éléments de matière réelle sont présents, et la note design de `scores_page.py` atteint son seuil.
+- **Avant de rendre** : l'agent vérifie lui-même chaque point ci-dessus et signale en tête de sa réponse ce qui n'est pas tenu.
+
 **Skills** : `seo-design-pages`, `seo-page-builder-html` · **Commande** : `/seo design, puis /seo page`
 
 **Objectif** : Une page qui se lit, se cite et convertit, construite selon son type.

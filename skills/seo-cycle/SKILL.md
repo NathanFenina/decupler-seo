@@ -40,8 +40,9 @@ fournir pour la version chiffrée. Aucun chiffre inventé.
 
 ## Étape 0 — Commune à tous les modes
 
-1. Lire `CLAUDE.md`, `decupler-seo.config.yml`, `memoire/decisions.md`,
-   `memoire/apprentissages.md`. Une proposition déjà refusée dans
+1. Lire `CLAUDE.md`, `memoire/etat.md` (état court), `decupler-seo.config.yml`,
+   `memoire/decisions.md`, `memoire/apprentissages.md` (et ses « Règles par skill »).
+   Une proposition déjà refusée dans
    `decisions.md` ne revient pas. Un type de modification noté comme
    nuisible dans `apprentissages.md` n'est plus appliqué automatiquement.
 2. État du garde-fou :
@@ -73,6 +74,10 @@ cet ordre, et le consigne dans la page de suivi (skill `seo-pilotage`) :
    Aucune page neuve sans action validée.
 5. **Premier mercredi du mois** : le mode rapport, puis les propositions du
    mois (`pilotage.py proposer` et `injecter`).
+5 bis. **Qualité et apprentissage** (SOP 18) : chaque page publiée cette semaine a sa
+   relecture au-dessus du seuil (`relecture.py etat --depuis <date>` : aucune « à corriger »
+   publiée ; une « à remonter » va dans « À décider ») ; `journal.py bilan --ecrire` après les
+   mesures ; `retours.py a-reinjecter` et `retours.py repetes` vides, sinon réinjecter.
 6. **Bilan de la semaine** dans l'onglet du mois : `pilotage.py mois` (résumé,
    wins mesurés, contenus avec leur lien Notion, reporting), republication, puis
    `pilotage.py sauvegarder` (copie `journal/pilotage.json` dans git).
@@ -90,7 +95,8 @@ cet ordre, et le consigne dans la page de suivi (skill `seo-pilotage`) :
    qui attendent une réponse viennent en dernier, regroupées par page.
    Un chiffre absent s'écrit « nécessite tel outil », jamais une estimation.
 
-Le détail de chaque étape est dans `routines/hebdo.md` du projet.
+Le détail de chaque étape est dans `routines/hebdo.md` du projet. En fin de routine :
+`etat_court.py ecrire --en-cours "…"` (l'état du projet est remplacé, pas empilé).
 
 ## Mode veille — quotidien, lecture seule
 
@@ -338,3 +344,11 @@ Supprimer un contenu. Toucher robots.txt, les redirections ou les canonicals
 en production. Contacter quelqu'un. Publier sur un forum ou un réseau.
 Modifier une fiche Google Business. Dépasser un plafond. Il le propose dans
 `rapports/a-valider.md`, et un humain décide.
+
+## Règles apprises
+
+Règles nées des retours humains, des relectures et des mesures à J+28, datées. Elles priment sur le reste du skill quand elles le contredisent.
+
+- 2026-11-29 · Sur un projet, lire d'abord les « Règles par skill » de `memoire/apprentissages.md` et les « Règles apprises » des skills `projet-*` : une règle tirée des mesures du site prime sur ce skill (socle des 10 réglages)
+- 2026-11-29 · Aucune conclusion sur une page avant J+28 et aucune retouche d'une page en mesure (`journal.py en-mesure --url …` rend 1) (socle des 10 réglages)
+- 2026-11-29 · Rien ne part sans relecture notée au-dessus du seuil : `seo-relecteur`, boucle de 3 tours au plus, `relecture.py verifier` rend 0 (SOP 18) (socle des 10 réglages)

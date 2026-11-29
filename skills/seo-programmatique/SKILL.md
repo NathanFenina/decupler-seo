@@ -10,6 +10,12 @@ description: >
 
 # SEO programmatique — l'échelle sans le contenu mince
 
+## Critère de réussite
+
+- **Ce qui doit sortir** : la source de données, le gabarit, le lot pilote et le plan de déploiement progressif.
+- **C'est fini quand** : le test de valeur unique passe sur chaque page du lot, `similarite_lot.py` ne signale aucun doublon, le lot pilote est mesuré à J+28 avant d'étendre, et chaque page du lot passe la relecture (`relecture.py verifier --page <page>` rend 0 (`seo-relecteur`, note ≥ seuil, 3 tours au plus, sinon remontée à l'humain)).
+- **Avant de rendre** : je vérifie moi-même chaque point ci-dessus ; un point non tenu, je le corrige ou je le signale en tête de ma réponse, je ne le tais pas.
+
 Le SEO programmatique fonctionne quand chaque page apporte une information
 que le visiteur ne trouve pas ailleurs. Il échoue — et il fait couler le
 site entier — quand les pages ne sont que des permutations de variables.
@@ -252,3 +258,10 @@ performe mieux qu'un index gonflé.
 - `echantillon/` — les 20 premières pages, à auditer
 - `AUDIT-QUALITE.md` — le verdict sur l'échantillon
 - `maillage-programmatique.csv` — le plan de liens
+
+## Règles apprises
+
+Règles nées des retours humains, des relectures et des mesures à J+28, datées. Elles priment sur le reste du skill quand elles le contredisent.
+
+- 2026-11-29 · Aucune conclusion sur une page avant J+28 et aucune retouche d'une page en mesure (`journal.py en-mesure --url …` rend 1) (socle des 10 réglages)
+- 2026-11-29 · Rien ne part sans relecture notée au-dessus du seuil : `seo-relecteur`, boucle de 3 tours au plus, `relecture.py verifier` rend 0 (SOP 18) (socle des 10 réglages)

@@ -2,6 +2,12 @@
 
 # SOP 11 · Indexation
 
+## Critère de réussite
+
+- **Ce qui doit sortir** : l'état d'indexation page par page et la liste priorisée des demandes du jour.
+- **C'est fini quand** : chaque URL publiée est annoncée (IndexNow, sitemap) et suivie à J+3 ; aucune demande d'indexation manuelle n'est demandée à l'humain.
+- **Avant de rendre** : l'agent vérifie lui-même chaque point ci-dessus et signale en tête de sa réponse ce qui n'est pas tenu.
+
 **Skills** : `seo-indexation` · **Commande** : `/seo index`
 
 **Objectif** : Que Google explore et indexe tes pages neuves ou corrigées, sans tricher.

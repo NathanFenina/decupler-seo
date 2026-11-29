@@ -151,3 +151,10 @@ risque zero-click (transactionnelles, locales, comparatives).
   certitude (annoncez votre incertitude, elle fait partie du diagnostic)
 - `pages-touchees.csv` — avant/après par page
 - `PLAN-RECUPERATION.md` — par ordre, avec l'échéance de mesure de chacun
+
+## Règles apprises
+
+Règles nées des retours humains, des relectures et des mesures à J+28, datées. Elles priment sur le reste du skill quand elles le contredisent.
+
+- 2026-11-29 · Aucune conclusion sur une page avant J+28 et aucune retouche d'une page en mesure (`journal.py en-mesure --url …` rend 1) (socle des 10 réglages)
+
