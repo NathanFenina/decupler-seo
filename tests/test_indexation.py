@@ -46,7 +46,8 @@ class TestIndexation(DossierIsole):
         self.assertIn("Rien à vérifier", r.stdout)
 
     def test_suivre_sans_search_console(self):
-        lancer("indexation.py", "annoncer", "https://www.exemple.com/a/", cwd=self.dossier)
+        # .invalid ne se résout jamais : le contrôle HTTP (URL retirée ?) ne touche pas le réseau.
+        lancer("indexation.py", "annoncer", "https://www.exemple.invalid/a/", cwd=self.dossier)
         r = lancer("indexation.py", "suivre", "--delai", "0", cwd=self.dossier)
         self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
         self.assertIn("Inspection impossible", r.stdout)
