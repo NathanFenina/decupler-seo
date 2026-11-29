@@ -34,7 +34,8 @@ Rien de propre à un client. Comprend aussi la remontée du 22/11 (section ci-de
     `memoire/etat.md` (60 lignes, bloc automatique, section « En cours » remplacée) ; règle
     commune 24 (rien ne vit que dans le chat, pas de chiffre sans source).
 
-Aussi : SOP 18 « Relire, apprendre, garder la mémoire courte » ; gabarit de projet
+Aussi : `indexation.py suivre` sort du suivi les URL redirigées ou supprimées (statut « retirée »), remontée du 25/11.
+SOP 18 « Relire, apprendre, garder la mémoire courte » ; gabarit de projet
 (`memoire/etat.md`, `memoire/retours.md`, `journal/relectures.csv`, réglages `relecture` et
 `apprentissage`, étape 2 ter de la routine hebdo, CLAUDE.md) ajouté aux projets existants par
 `projet.py completer` ; `seo-manager` et `seo-cycle` lisent l'état court et contrôlent la
