@@ -83,3 +83,46 @@ partie. Une règle nouvelle entre ici par une remontée (`projet.py remonter`), 
     réécrit en fin de session (`etat_court.py ecrire`) : on remplace l'état, on n'empile pas.
     Un chiffre sans source n'est ni écrit ni publié ; dans `memoire/faits.md`, il porte « à
     confirmer ».
+
+## Sources, liaisons et relecture (remontées du 14/12/2026)
+
+25. **Une source officielle se cite mot pour mot depuis `memoire/faits.md`** : la citation garde
+    ses restrictions et sa modalité (« peut », « seulement », « dans tel pays ») ; une paraphrase
+    n'ajoute rien à la source (ni cause, ni « historique ») ; une traduction se vérifie sur
+    l'original ; un calcul de dates se fait et se consigne avant d'être écrit ; un agrégat nomme
+    sa base. Une rumeur (source anonyme, annonce d'un tiers) s'écrit au conditionnel avec sa
+    source, dans le titre comme dans la FAQ ; une règle d'un régulateur garde son pays dans
+    chaque résumé (meta, chapô, réponse courte, encadré).
+26. **Deux faits côte à côte ne font pas une cause** : « or », « justement », « donc » ne relient
+    que ce que la source relie.
+27. **Sous un H2 en question, la première phrase y répond** ; la méthode ou le nombre d'étapes
+    viennent après.
+28. **Une correction se cherche dans tout le fichier** : corps, FAQ, JSON-LD, encadré de synthèse,
+    title et meta. Une paire de réécriture automatique se relit comme une page : elle peut créer
+    le tic qu'elle retire.
+29. **Phrases bateaux et fréquences sans donnée, bloquantes** : « C'est là que », « Pour
+    conclure », « En résumé, », « Dans cet article », « à l'ère de », « paysage numérique », « en
+    constante évolution », « booster », « révolutionner », « force est de constater », « il faut
+    savoir que », « il est essentiel de », « presque toujours », « le cas le plus fréquent », « la
+    plupart des entreprises », « justement », « Or » en tête de phrase ; « X n'est pas Y. C'est Z »
+    se réécrit en disant Z.
+30. **Relevé maison** : jamais de « ça a marché » sans comparaison ni base nommée.
+31. **Article de blog** : dates publiée et mise à jour identiques à `datePublished` et
+    `dateModified`, temps de lecture, sommaire numéroté, réponse courte sous le chapô, tableaux
+    légendés et sourcés, section « Sources » datée, encadré auteur.
+32. **Page d'un outil maison** : ce que l'outil rend vient d'un vrai rapport lu et consigné ;
+    avant de retenir un mot-clé de marque, lire sa SERP (une autre intention peut l'occuper) ; des
+    parts rapportées à un maximum théorique ne s'additionnent pas.
+
+## Technique (remontées du 14/12/2026)
+
+33. **Image de partage (og:image)** : sans image mise en avant, Yoast prend la première image du
+    contenu (souvent une photo d'avis ou un logo). Ne pas corriger en posant une image mise en
+    avant si le thème l'affiche en tête de page : filtrer `wpseo_frontend_presentation` dans un
+    plugin testé, avec une image par défaut. Après un changement d'image mise en avant par l'API,
+    un second enregistrement reconstruit l'indexable de Yoast.
+34. **N'annoncer à IndexNow que des URL canoniques** : jamais `?p=`, `?page_id=`, `preview` ni
+    `post_type` (`indexation.py annoncer` les refuse). Une ancienne URL redirigée encore indexée
+    se fait revisiter par un sitemap temporaire de ces URL, envoyé une fois, retiré quand elles
+    sortent de l'index.
+35. **Schéma SVG** : mesurer les libellés (getBBox contre viewBox) avant publication.
