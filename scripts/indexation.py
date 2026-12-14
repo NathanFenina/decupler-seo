@@ -212,6 +212,14 @@ def cmd_annoncer(a) -> int:
     if a.fichier:
         urls += [u.strip() for u in open(a.fichier, encoding="utf-8") if u.strip()]
     urls = list(dict.fromkeys(u for u in urls if u.startswith("http")))
+    # Une adresse provisoire (?p=, ?page_id=, ?preview=) ou un brouillon ne s'annonce pas : IndexNow et Google
+    # la gardent, et elle ne sera jamais l'adresse définitive de la page (cas réel : 8 ?page_id= annoncés).
+    provisoires = [u for u in urls if re.search(r"[?&](p|page_id|preview|preview_id|post_type)=", u)]
+    if provisoires:
+        print("✗ Adresse(s) provisoire(s) refusée(s), à annoncer une fois publiées sous leur adresse définitive :")
+        for u in provisoires:
+            print(f"    {u}")
+        urls = [u for u in urls if u not in provisoires]
     if not urls:
         print("✗ Aucune URL à annoncer.")
         return 1
