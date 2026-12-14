@@ -573,6 +573,12 @@ def noter(html: str, cle: str, secondaires: list[str] | None = None, url: str | 
             f"{definitions} formulation(s) de définition")
 
     a_faq = bool(soup.find(string=re.compile(r"FAQ|questions fréquentes", re.I))) or bool(soup.find_all("details"))
+    if not a_faq:
+        # Une FAQPage en JSON-LD, ou un bloc d'au moins 3 intertitres en question, est une FAQ (faux « absente » vu
+        # sur 5 pages d'un projet qui avaient les deux).
+        ld = " ".join(s.get_text() for s in soup.find_all("script", type="application/ld+json"))
+        questions = [h for h in soup.find_all(["h2", "h3", "summary"]) if h.get_text(strip=True).endswith("?")]
+        a_faq = '"FAQPage"' in ld.replace("'", '"') or len(questions) >= 3
     ajouter("D", "FAQ", 3, VERT if a_faq else ROUGE, "présente" if a_faq else "absente")
 
     liens = [a for a in soup.find_all("a", href=True)]
