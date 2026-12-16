@@ -1,5 +1,14 @@
 # Journal des versions
 
+## 3.21.1 — plus de workflow d'indexation quotidien
+
+- Le gabarit de projet n'installe plus `.github/workflows/indexation.yml`.
+  Dans tous les projets, il tournait sans clé IndexNow ni accès Search
+  Console : il ne faisait rien et envoyait un e-mail d'échec chaque nuit
+  (et à chaque déploiement Vercel). L'annonce des pages reste faite par les
+  routines (`indexation.py annoncer` après une mise en ligne, `auto` puis
+  `suivre` le mercredi). Retiré aussi des 6 projets qui l'avaient.
+
 ## 3.21.0 — socle de travail avec les agents : relire jusqu'au seuil, apprendre des retours et des résultats
 
 Les 10 réglages de travail avec les agents, rendus vérifiables par des scripts et des tests.

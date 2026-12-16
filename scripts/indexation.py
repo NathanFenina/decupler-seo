@@ -20,8 +20,8 @@ sans ce qui est hors des règles :
   et inscrit le constat dans rapports/a-valider.md : le script propose, un
   humain décide (enrichir, mailler, sortir du sitemap, restaurer une 404) ;
 - `auto` lit le sitemap du site et annonce les URL dont la date de
-  modification (`lastmod`) est récente : c'est l'automatisme quotidien
-  (`.github/workflows/indexation.yml` du gabarit), sans état à commiter.
+  modification (`lastmod`) est récente, sans état à commiter ; la routine
+  du mercredi le lance.
 
 Ce que le script ne fait pas, volontairement : appeler l'Indexing API de
 Google. Elle est réservée aux offres d'emploi (JobPosting) et aux vidéos en
