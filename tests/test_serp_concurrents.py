@@ -418,6 +418,9 @@ class LiensMasques(unittest.TestCase):
         self.assertEqual(S.url_du_fil("https://www.exemple.fr › Articles › IA générative"), "")
 
     def test_serp_masquee_garde_le_domaine(self):
+        # La vérification du fil reconstruit fait un appel réseau : simulée ici (l'adresse répond 200).
+        reel, S.url_repond = S.url_repond, lambda url: True
+        self.addCleanup(setattr, S, "url_repond", reel)
         serp = S.lire_serp([{"items": [
             {"type": "organic", "rank_group": 1, "url": "https://google.com/goto?url=XYZ",
              "breadcrumb": "https://www.exemple.fr › guide", "title": "Guide"},
@@ -426,3 +429,19 @@ class LiensMasques(unittest.TestCase):
         self.assertEqual(serp["organique"][0]["url"], "https://www.exemple.fr/guide")
         self.assertTrue(serp["organique"][0]["masque"])
         self.assertEqual(serp["organique"][1]["domaine"], "autre.fr")
+
+    def test_fil_reconstruit_en_404_est_ecarte(self):
+        reel, S.url_repond = S.url_repond, lambda url: False
+        self.addCleanup(setattr, S, "url_repond", reel)
+        serp = S.lire_serp([{"items": [
+            {"type": "organic", "rank_group": 1, "url": "https://google.com/goto?url=XYZ",
+             "breadcrumb": "https://www.exemple.fr › Formations › IA", "title": "Guide"}]}])
+        self.assertEqual(serp["organique"][0]["url"], "")
+        self.assertEqual(serp["organique"][0]["domaine"], "exemple.fr")
+
+    def test_adresse_lue_dans_le_lien_masque(self):
+        serp = S.lire_serp([{"items": [
+            {"type": "organic", "rank_group": 1, "url": "https://google.com/goto?url=https%3A%2F%2Fwww.exemple.fr%2Fguide%2F",
+             "breadcrumb": "https://www.exemple.fr › guide", "title": "Guide"}]}])
+        self.assertEqual(serp["organique"][0]["url"], "https://www.exemple.fr/guide/")
+        self.assertFalse(serp["organique"][0]["masque"])
