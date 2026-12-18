@@ -7,6 +7,15 @@ fait aussi le rapport et les propositions. C'est le rythme par défaut : sur un
 site à quelques centaines de clics par mois, Search Console bouge trop
 lentement pour qu'un passage quotidien trouve autre chose que du bruit.
 
+**Autopilote** (recommandé depuis la 3.23.0) : la même routine du mercredi,
+lancée dans une **session neuve** par l'orchestrateur de master (un seul endroit
+pour tous les sites), avec ce prompt court : « Lis `routines/autopilote.md` et
+suis-le ». `autopilote.py plan` décide la phase du site et le plan de la
+semaine ; `autopilote.py cloture` vérifie la trace laissée. Une session neuve ne
+traîne pas l'historique des semaines passées : elle coûte une fraction d'une
+session persistante et ne bute plus sur les limites d'usage. L'état passe d'une
+semaine à l'autre par les fichiers (`memoire/etat.md`, journal, page de suivi).
+
 Les quatre routines séparées (veille quotidienne, optimisation, contenu,
 rapport) restent possibles pour un gros site, où une journée de panne coûte
 cher. Ne jamais faire tourner les deux formules à la fois.

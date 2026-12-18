@@ -121,3 +121,20 @@ mesure:
   taux_conversion: 0.02             # visite → demande
   taux_signature: 0.2               # demande → signé
   panier_moyen: ""                  # en euros ; vide = valeur estimée à 0
+
+# ─── AUTOPILOTE (autopilote.py : phase, plan de la semaine, clôture) ─
+autopilote:
+  phase: ""                         # vide = calculée chaque semaine (lancement | croissance | maturite)
+  pages_neuves_semaine: 3
+  propositions_max: 5               # par semaine, sur la page de suivi
+  impressions_page_min: 100         # en dessous, une retouche ne se mesure pas : interdite en lancement
+
+# Qui décide de chaque geste : auto (la routine fait), proposer (une action
+# à valider par geste), valider (la routine prépare et attend le go).
+autonomie:
+  releves: auto
+  brouillons: auto
+  publication: valider
+  fusion_pr: valider
+  retouches: proposer
+  hors_site: proposer

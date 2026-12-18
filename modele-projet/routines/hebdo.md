@@ -39,7 +39,7 @@ Lis la page de suivi ; `pilotage.py etat --statut validee`. Exécute-les, la
 remarque du client faisant foi : `marquer --statut en-cours` et republie ;
 livrée : `--statut faite --lien <URL>` ; impossible sans quelqu'un :
 `--statut bloquee --attend "<qui ou quoi>"`. Les `decision` attendent l'humain.
-Rien de validé : le travail automatique du mode optimisation, dans ses plafonds.
+Rien de validé : le travail automatique que le plan d'`autopilote.py` autorise pour la phase du site (en lancement, aucune retouche de page non jugeable).
 Une page neuve ne part jamais sans action validée.
 
 ## 3 bis. Les notes humaines

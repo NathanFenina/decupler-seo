@@ -87,7 +87,8 @@ def type_evenement(nom: str, familles: dict[str, list[str]]) -> str:
 
 
 def propriete() -> str:
-    p = os.environ.get("GA4_PROPERTY_ID", "").strip() or lire_valeur("mesure.ga4_propriete")
+    p = (os.environ.get("GA4_PROPERTY_ID", "").strip() or lire_valeur("mesure.ga4_propriete")
+         or lire_valeur("projet.propriete_ga4"))          # ancien emplacement, encore utilisé par des projets
     if not p:
         raise ErreurGA4("Propriété GA4 inconnue : définissez GA4_PROPERTY_ID ou mesure.ga4_propriete "
                         "dans decupler-seo.config.yml (l'identifiant numérique, pas G-XXXX).")

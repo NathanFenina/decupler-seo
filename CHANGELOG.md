@@ -1,5 +1,28 @@
 # Journal des versions
 
+## 3.23.0 — autopilote : la phase du site décide du travail, une session neuve par semaine
+
+Constat sur deux sites suivis : des centaines de retouches journalisées (title,
+meta, sections) sur des pages à quelques impressions, presque toutes « insuffisant »
+à J+28, aucun gain mesuré : la boucle d'apprentissage tournait à vide. Et des
+routines lancées dans des sessions persistantes géantes, chères, qui butaient sur
+les limites d'usage.
+
+- **`scripts/autopilote.py`** : `phase` (lancement, croissance, maturité, calculée
+  depuis la Search Console : pages jugeables à 100 impressions ou plus, clics),
+  `plan` (le plan de la semaine selon la phase, le mensuel le premier mercredi,
+  l'autonomie de chaque geste ; écrit le journal de run), `cloture` (journal de run
+  complété, état réécrit, types du journal valides, pas de retouche non mesurable
+  en lancement).
+- En **lancement** : pages neuves BOFU, maillage vers elles, indexation, autorité
+  hors site en proposition ; retouches seulement sur les pages jugeables.
+- **Config** : blocs `autopilote` et `autonomie` (auto, proposer, valider par type
+  de geste : relevés, brouillons, publication, fusion de PR, retouches, hors site).
+- **`routines/autopilote.md`** (gabarit) : la routine unique pour une session neuve,
+  avec les quatre boucles de retour (mesure, relecture, retours humains, remontée).
+  `ROUTINES.md` : lancement par l'orchestrateur de master.
+- `ga4.py` lit aussi `projet.propriete_ga4` (emplacement déjà utilisé par des projets).
+
 ## 3.22.0 — du prompt au lead : GA4, segments regex, tableau de bord de suivi IA
 
 Orientation pipeline : chaque prompt suivi est relié à ses demandes réelles.
