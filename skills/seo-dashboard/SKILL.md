@@ -4,7 +4,8 @@ description: >
   Génère un tableau de bord SEO en HTML autonome (KPI, évolutions, pages à
   travailler, score GEO), publiable en artifact ou par email. Déclencher sur «
   dashboard », « rapport visuel », « graphique SEO », « présenter les
-  résultats ». Pas pour la roadmap validée d'un projet → seo-pilotage.
+  résultats », « suivi IA type Mentions ». Pas pour la roadmap validée d'un
+  projet → seo-pilotage.
 ---
 
 # Tableau de bord — voir l'état du SEO en dix secondes
@@ -26,6 +27,23 @@ fournir pour la version chiffrée. Aucun chiffre inventé.
 1. **Un seul fichier HTML autonome**, sans dépendance, lisible clair et sombre.
 2. **Si l'écriture de fichier est impossible**, livrer le HTML complet dans la réponse, prêt à enregistrer — jamais une simple description.
 3. **Aucun chiffre inventé** : sans données, le gabarit part avec des emplacements `[à compléter]` et la liste des exports à fournir.
+
+## Le tableau de bord de suivi IA et leads (tout fait)
+
+Pour le suivi mensuel prompt par prompt, ne rien dessiner à la main :
+
+```bash
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/pipeline.py" tableau --mois AAAA-MM
+```
+
+Il produit `<sorties.dossier>/tableau-de-bord-AAAA-MM.html` : présence et
+citation IA, demandes du mois et part venue des IA, rendez-vous et signés,
+courbe de présence par moteur, part de voix face aux concurrents, domaines
+cités (où agir hors site), demandes par source, segments Search Console, et
+le tableau prompt par prompt avec sa chaîne (fan-out, mots-clés, cluster,
+page, leads estimés et réels) et l'action du mois. Le publier en artifact
+(une seule URL par projet, mise à jour chaque mois). Données et réglages :
+skill `seo-suivi-mensuel`.
 
 ## Contraintes
 

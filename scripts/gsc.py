@@ -3,6 +3,9 @@
 
     python3 gsc.py sites
     python3 gsc.py perf --par page --lignes 40 --compare
+    python3 gsc.py perf --par query --segment questions          # longues | comparatifs | marque | hors-marque
+    python3 gsc.py perf --par page --ia-generative               # AI Overviews + AI Mode (clics, impressions, CTR)
+    python3 gsc.py segments --mois 2026-11                        # → donnees/gsc-segments-2026-11.json
     python3 gsc.py page --url https://exemple.com/page            # 28 derniers jours, en JSON
     python3 gsc.py instantane                                     # → donnees/AAAA-SWW.json
     python3 gsc.py temoin --avant-fin 2026-09-01 --apres-fin 2026-09-29 --exclure urls.txt
@@ -46,6 +49,7 @@ import datetime as dt
 import json
 import os
 import sys
+import re
 import time
 import urllib.error
 import urllib.parse
@@ -53,7 +57,7 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _projet import charger_env, lire_valeur, racine_projet, resoudre  # noqa: E402
+from _projet import charger_env, lire_liste, lire_valeur, racine_projet, resoudre  # noqa: E402
 
 API = "https://www.googleapis.com/webmasters/v3"
 INSPECT = "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect"
@@ -325,14 +329,71 @@ def fenetre(jours: int, fin: dt.date | None = None) -> tuple[str, str]:
     return (fin - dt.timedelta(days=jours - 1)).isoformat(), fin.isoformat()
 
 
+# ─── Segments par expression régulière (moteur RE2 de Google) ────
+# Les requêtes longues et les questions sont la trace la plus proche des prompts
+# conversationnels que la Search Console laisse voir. Attention : une partie vient
+# des outils de suivi de prompts eux-mêmes ; lire la tendance, pas le chiffre brut.
+REGEX_QUESTIONS = (r"^(comment|pourquoi|quel|quelle|quels|quelles|combien|qui|ou|où|quand|est-ce|"
+                   r"peut-on|faut-il|dois-je|vaut-il|what|how|why|which|who|where|when|best|is|are|"
+                   r"can|should|does|do)\b")
+REGEX_LONGUES = r"^(?:\S+\s+){7,}\S+$"          # 8 mots ou plus
+REGEX_COMPARATIF = r"(meilleur|meilleure|comparatif|\bvs\b|versus|avis|top \d|alternative|best|review)"
+
+
+def regex_marque(termes: list[str] | None = None) -> str:
+    """Regex RE2 des variantes de la marque (opportunites.marque, sinon nom et domaine)."""
+    if termes is None:
+        termes = lire_liste("opportunites.marque")
+        if not termes:
+            hote = re.sub(r"^(https?://)?(www\.)?", "", lire_valeur("projet.domaine")).split("/")[0]
+            termes = [lire_valeur("projet.nom"), hote.split(".")[0] if hote else ""]
+    variantes = set()
+    for t in termes:
+        t = (t or "").strip().lower()
+        if len(t) < 3:
+            continue
+        variantes.add(re.escape(t).replace("\\ ", " "))   # RE2 refuse « \ » devant une espace
+        compact = re.sub(r"[\s\-_.]+", "", t)
+        if compact != t:
+            variantes.add(re.escape(compact))          # « atlas conseil » → « atlasconseil »
+    return "(" + "|".join(sorted(variantes)) + ")" if variantes else ""
+
+
+def filtre_segment(nom: str, termes_marque: list[str] | None = None) -> list[dict]:
+    """Filtres Search Analytics pour un segment nommé."""
+    if nom == "questions":
+        return [{"dimension": "query", "operator": "includingRegex", "expression": REGEX_QUESTIONS}]
+    if nom == "longues":
+        return [{"dimension": "query", "operator": "includingRegex", "expression": REGEX_LONGUES}]
+    if nom == "comparatifs":
+        return [{"dimension": "query", "operator": "includingRegex", "expression": REGEX_COMPARATIF}]
+    if nom in ("marque", "hors-marque"):
+        rx = regex_marque(termes_marque)
+        if not rx:
+            raise ErreurGSC("Marque inconnue : renseignez opportunites.marque ou projet.nom.")
+        op = "includingRegex" if nom == "marque" else "excludingRegex"
+        return [{"dimension": "query", "operator": op, "expression": "(?i)" + rx}]
+    raise ErreurGSC(f"Segment inconnu : {nom}")
+
+
+SEGMENTS = ("questions", "longues", "comparatifs", "marque", "hors-marque")
+
+
 def requete(site: str, dims: list[str], debut: str, fin: str, lignes: int = 1000,
-            filtres: list[dict] | None = None) -> list[dict]:
-    """Requête Search Analytics, paginée au-delà de 25 000 lignes."""
+            filtres: list[dict] | None = None, scope: str = "") -> list[dict]:
+    """Requête Search Analytics, paginée au-delà de 25 000 lignes.
+
+    scope="generativeAi" : clics, impressions et CTR dans AI Overviews / AI Mode
+    (API depuis le 09/12/2026, historique depuis le 18/05/2026). Ni position
+    ni dimension « query » dans ce périmètre : page, pays, appareil, date.
+    """
     resultats, depart = [], 0
     while True:
         corps = {"startDate": debut, "endDate": fin, "dimensions": dims,
                  "rowLimit": min(lignes - len(resultats), LIGNES_MAX), "startRow": depart,
                  "dataState": "final"}
+        if scope:
+            corps["scope"] = scope
         if filtres:
             corps["dimensionFilterGroups"] = [{"filters": filtres}]
         lot = appel(f"{API}/sites/{urllib.parse.quote(site, safe='')}/searchAnalytics/query",
@@ -394,7 +455,13 @@ def cmd_perf(a) -> None:
     site = a.site or site_par_defaut()
     debut, fin = fenetre(a.jours)
     dims = [] if a.par == "total" else [a.par]
-    lignes = requete(site, dims, debut, fin, a.lignes)
+    scope = "generativeAi" if getattr(a, "ia_generative", False) else ""
+    if scope and a.par == "query":
+        raise ErreurGSC("Le périmètre IA générative ne donne pas les requêtes : utilisez --par page, date, country ou device.")
+    filtres = filtre_segment(a.segment) if getattr(a, "segment", None) else None
+    if filtres and scope:
+        raise ErreurGSC("Les segments par requête ne s'appliquent pas au périmètre IA générative.")
+    lignes = requete(site, dims, debut, fin, a.lignes, filtres, scope)
     if a.json:
         print(json.dumps({"site": site, "debut": debut, "fin": fin, "rows": lignes}, ensure_ascii=False))
         return
@@ -403,7 +470,7 @@ def cmd_perf(a) -> None:
     if a.compare:
         precedente = dt.date.fromisoformat(debut) - dt.timedelta(days=1)
         d2, f2 = fenetre(a.jours, precedente)
-        avant = {tuple(r.get("keys", [])): r for r in requete(site, dims, d2, f2, a.lignes)}
+        avant = {tuple(r.get("keys", [])): r for r in requete(site, dims, d2, f2, a.lignes, filtres, scope)}
         print(f"comparé à {d2} → {f2}")
     print()
     if not lignes:
@@ -412,19 +479,22 @@ def cmd_perf(a) -> None:
     if a.par == "total":
         r = lignes[0]
         print(f"  clics        {r['clicks']:>10,.0f}\n  impressions  {r['impressions']:>10,.0f}")
-        print(f"  CTR          {r['ctr']*100:>9.2f} %\n  position     {r['position']:>10.1f}")
+        print(f"  CTR          {r['ctr']*100:>9.2f} %")
+        if "position" in r:
+            print(f"  position     {r['position']:>10.1f}")
         if avant:
             b = list(avant.values())[0]
             print(f"\n  évolution    clics {r['clicks']-b['clicks']:+,.0f} · "
-                  f"impressions {r['impressions']-b['impressions']:+,.0f} · "
-                  f"position {b['position']-r['position']:+.1f}")
+                  f"impressions {r['impressions']-b['impressions']:+,.0f}"
+                  + (f" · position {b['position']-r['position']:+.1f}" if "position" in r else ""))
         return
     lg = min(max((len(r["keys"][0]) for r in lignes), default=10), 62)
     print(f"  {'':<{lg}} {'clics':>7} {'impr.':>9} {'CTR':>7} {'pos.':>6}" + ("  évol. clics" if avant else ""))
     for r in lignes:
         k = r["keys"][0]
         k = k[:lg - 1] + "…" if len(k) > lg else k
-        ligne = f"  {k:<{lg}} {r['clicks']:>7,.0f} {r['impressions']:>9,.0f} {r['ctr']*100:>6.1f}% {r['position']:>6.1f}"
+        ligne = (f"  {k:<{lg}} {r['clicks']:>7,.0f} {r['impressions']:>9,.0f} {r['ctr']*100:>6.1f}% "
+                 f"{r.get('position', 0):>6.1f}")
         if avant:
             b = avant.get(tuple(r["keys"]))
             ligne += f"  {r['clicks']-b['clicks']:+8,.0f}" if b else "      nouveau"
@@ -520,6 +590,70 @@ def cmd_inspect(a) -> None:
         print(f"    {v:>3} · {k}")
 
 
+def mesurer_segments(site: str, debut: str, fin: str) -> dict:
+    """Totaux du mois par segment + les 30 premières requêtes de chacun + IA générative par page."""
+    res = {"site": site, "debut": debut, "fin": fin, "segments": {}, "ia_generative": {}}
+    total = requete(site, [], debut, fin, 1)
+    res["total"] = total[0] if total else {}
+    for nom in SEGMENTS:
+        try:
+            filtres = filtre_segment(nom)
+        except ErreurGSC as exc:
+            res["segments"][nom] = {"erreur": str(exc)}
+            continue
+        tot = requete(site, [], debut, fin, 1, filtres)
+        top = requete(site, ["query", "page"], debut, fin, 30, filtres)
+        res["segments"][nom] = {"total": tot[0] if tot else {},
+                                "requetes": [{"requete": r["keys"][0], "page": r["keys"][1],
+                                              "clics": r["clicks"], "impressions": r["impressions"],
+                                              "position": round(r["position"], 1)} for r in top]}
+    try:
+        ia_tot = requete(site, [], debut, fin, 1, scope="generativeAi")
+        ia_pages = requete(site, ["page"], debut, fin, 50, scope="generativeAi")
+        res["ia_generative"] = {"total": ia_tot[0] if ia_tot else {},
+                                "pages": [{"page": r["keys"][0], "clics": r["clicks"],
+                                           "impressions": r["impressions"], "ctr": r["ctr"]} for r in ia_pages]}
+    except ErreurGSC as exc:   # propriété non éligible, ou API pas encore ouverte au compte
+        res["ia_generative"] = {"erreur": str(exc)}
+    return res
+
+
+def cmd_segments(a) -> None:
+    site = a.site or site_par_defaut()
+    if a.mois:
+        an, m = map(int, a.mois.split("-"))
+        debut_d = dt.date(an, m, 1)
+        fin_d = dt.date(an + (m == 12), m % 12 + 1, 1) - dt.timedelta(days=1)
+        debut, fin = debut_d.isoformat(), fenetre(1, fin_d)[1]
+        mois = a.mois
+    else:
+        debut, fin = fenetre(a.jours)
+        mois = fin[:7]
+    res = mesurer_segments(site, debut, fin)
+    if a.json:
+        print(json.dumps(res, ensure_ascii=False))
+        return
+    sortie = racine_projet() / "donnees" / f"gsc-segments-{mois}.json"
+    sortie.parent.mkdir(parents=True, exist_ok=True)
+    sortie.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"\n{site} · {debut} → {fin}\n")
+    tot_impr = (res.get("total") or {}).get("impressions", 0) or 1
+    for nom, s in res["segments"].items():
+        if "erreur" in s:
+            print(f"  {nom:<12} {s['erreur']}")
+            continue
+        t = s["total"] or {}
+        print(f"  {nom:<12} clics {t.get('clicks', 0):>7,.0f} · impressions {t.get('impressions', 0):>9,.0f}"
+              f" ({100 * t.get('impressions', 0) / tot_impr:4.1f} %)")
+    ia = res["ia_generative"]
+    if "erreur" in ia:
+        print(f"\n  IA générative : indisponible ({ia['erreur'][:120]})")
+    else:
+        t = ia.get("total") or {}
+        print(f"\n  IA générative  clics {t.get('clicks', 0):,.0f} · impressions {t.get('impressions', 0):,.0f}")
+    print(f"\n✓ {sortie}")
+
+
 def main() -> int:
     charger_env()
     ap = argparse.ArgumentParser(description="Search Console en direct")
@@ -532,8 +666,16 @@ def main() -> int:
     p.add_argument("--par", default="total", choices=["total", "page", "query", "date", "country", "device"])
     p.add_argument("--lignes", type=int, default=25)
     p.add_argument("--compare", action="store_true", help="comparer à la période précédente")
+    p.add_argument("--segment", choices=SEGMENTS, help="filtrer les requêtes par regex (questions, longues…)")
+    p.add_argument("--ia-generative", action="store_true",
+                   help="périmètre AI Overviews / AI Mode (clics, impressions, CTR ; pas de requêtes)")
     p.add_argument("--json", action="store_true")
     p.set_defaults(f=cmd_perf)
+
+    p = sub.add_parser("segments", help="mois par segment regex + IA générative → donnees/gsc-segments-AAAA-MM.json")
+    p.add_argument("--site"); p.add_argument("--jours", type=int, default=28)
+    p.add_argument("--mois", help="AAAA-MM (mois civil)"); p.add_argument("--json", action="store_true")
+    p.set_defaults(f=cmd_segments)
 
     p = sub.add_parser("page", help="mesures d'une URL, en JSON (utilisé par journal.py)")
     p.add_argument("--url", required=True); p.add_argument("--site")

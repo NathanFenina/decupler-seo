@@ -1,5 +1,42 @@
 # Journal des versions
 
+## 3.22.0 — du prompt au lead : GA4, segments regex, tableau de bord de suivi IA
+
+Orientation pipeline : chaque prompt suivi est relié à ses demandes réelles.
+
+- **`scripts/ga4.py`** (nouveau, généralisé) : canaux, visites venues des IA (regex des
+  assistants, plus complet que le canal « AI Assistant » de GA4), demandes par page
+  d'arrivée et par source (formulaires, rendez-vous, appels ; Google, IA, LinkedIn…),
+  `mensuel` → `donnees/ga4-AAAA-MM.json`. Même compte de service que la Search Console.
+  Événements configurables (`mesure.evenements_*`).
+- **`gsc.py`** : segments regex RE2 (`--segment questions | longues | comparatifs |
+  marque | hors-marque`), périmètre IA générative de l'API (`--ia-generative`,
+  `scope: generativeAi` : AI Overviews et AI Mode, clics, impressions, CTR par page),
+  commande `segments --mois` → `donnees/gsc-segments-AAAA-MM.json`.
+- **`scripts/pipeline.py`** (nouveau) : prompt → fan-out → mot-clé principal et
+  secondaires → cluster → page → présence et citation par moteur → concurrents et
+  sources citées → leads estimés → leads réels (GA4 + `donnees/leads.csv`) → signés et
+  CA → une action du mois choisie par règle. `verifier` (au moins 10 prompts validés,
+  chaîne complète, événements GA4 présents), `relier` (propose page, mot-clé et cluster
+  depuis la cartographie, écrit seulement avec `--ecrire`), `construire`, `tableau`
+  (HTML autonome clair et sombre : présence par moteur dans le temps, part de voix,
+  domaines cités, demandes par source, segments GSC, tableau prompt par prompt).
+- **`suivi.py prompts --repetitions N`** : plusieurs essais par prompt ; présence = au
+  moins la moitié des essais. Garde les requêtes lancées par ChatGPT, Gemini et Claude
+  (`requetes_web`) : le fan-out observé. Colonnes `mot_cle`, `cluster`, `fan_out` dans
+  `prompts-suivi.csv`.
+- **Correctif** : `suivi.py prompts` ne comparait jamais aux concurrents (la liste de la
+  config était lue comme une chaîne) : la part de voix concurrente était toujours vide.
+- **Guide IA de Google (MAJ 02/12/2026)** : Google-Extended ne règle que l'entraînement et
+  Gemini hors Search (le réglage Search Console « Search generative AI » retire des AI
+  Overviews et de l'AI Mode) ; llms.txt retiré du score et des quick wins GEO ; 40-60 mots
+  requalifié en repère, pas en règle ; fan-out couvert sans quota ; marque nommée sans
+  quota par section ; rapport IA de la Search Console avec clics, Insights et API.
+- **Méthode** : `seo-suivi-mensuel/references/pipeline-roi.md` (événements, champ « Comment
+  nous avez-vous connus ? », CRM minimal, regex, estimation, leviers par ordre de preuve,
+  validation selon la réversibilité ; retouches title/meta/liens jamais en série).
+  SOP 12 et 13, `seo-dashboard`, routine mensuelle type et bloc `mesure` de la config.
+
 ## 3.21.1 — plus de workflow d'indexation quotidien
 
 - Le gabarit de projet n'installe plus `.github/workflows/indexation.yml`.

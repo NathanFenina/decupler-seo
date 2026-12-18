@@ -70,13 +70,14 @@ agents, autres skills). Pour un projet : `carte_skills.py --projet <dossier>`.
 | `seo-cycle` | Le cycle SEO autonome d'un projet, lancé par les routines : mode hebdo (contrôle, actions validées, mesure, bilan) ou modes veille, optimisation, contenu, rapport ; décide sur Search Console, agit dans les limites d'autonomie, journalise. | — | 3 · 1 · 0 · 1 |
 | `seo-journal-mesure` | Journalise chaque modification SEO publiée, la remesure à J+28 contre un groupe témoin, rend un verdict (gain, neutre, perte), propose le retour arrière et tire les apprentissages du site. | — | 3 · 1 · 1 · 6 |
 | `seo-nouveau-projet` | Crée un projet SEO piloté en autonomie : dépôt privé depuis le gabarit, mémoire (CLAUDE.md, marque, décisions), méthode embarquée, configuration, routines prêtes à créer. | — | 0 · 1 · 0 · 0 |
-| `seo-pilotage` | Page de suivi d'un projet et sa roadmap validée par le client : propositions du mois, validation, exécution par les routines, statut « faite » avec le lien du résultat, règle anti-doublon entre conversations. | — | 4 · 0 · 0 · 3 |
+| `seo-pilotage` | Page de suivi d'un projet et sa roadmap validée par le client : propositions du mois, validation, exécution par les routines, statut « faite » avec le lien du résultat, règle anti-doublon entre conversations. | — | 4 · 0 · 0 · 4 |
 
 ## Production et pilotage
 
 | Skill | Quand s'en servir | Pas pour… | Cité par (SOP · cmd · agents · skills) |
 |---|---|---|---|
-| `seo-dashboard` | Génère un tableau de bord SEO en HTML autonome (KPI, évolutions, pages à travailler, score GEO), publiable en artifact ou par email. | la roadmap validée d'un projet → `seo-pilotage` ; la roadmap validée d'un projet → `seo-pilotage` | 2 · 1 · 0 · 1 |
+| `seo-dashboard` | Génère un tableau de bord SEO en HTML autonome (KPI, évolutions, pages à travailler, score GEO), publiable en artifact ou par email. | la roadmap validée d'un projet → `seo-pilotage` ; la roadmap validée d'un
+  projet → `seo-pilotage` | 2 · 1 · 0 · 2 |
 | `seo-ecommerce` | SEO e-commerce : architecture catégories et produits, facettes et gonflement d'index, fiches produit, ruptures et produits supprimés, pagination, schema Product, cannibalisation catégorie/produit. | — | 0 · 1 · 0 · 0 |
 | `seo-pilotage-notion` | Crée et alimente dans Notion les bases de pilotage SEO (leads, objectifs, roadmap, contenus, backlinks) pour un client qui travaille dans Notion ; le dépôt reste la mémoire. | la roadmap validée d'un projet → `seo-pilotage` ; la roadmap validée d'un projet → `seo-pilotage` | 0 · 2 · 0 · 1 |
 | `seo-publication-cms` | Publie et met à jour du contenu sur WordPress (scripts/wp.py), Webflow ou un CMS par API : brouillon par défaut, révision pour une page en ligne, sauvegarde avant écriture, journal de mesure. | — | 2 · 2 · 1 · 5 |
@@ -111,7 +112,7 @@ agents, autres skills). Pour un projet : `carte_skills.py --projet <dossier>`.
 
 | Skill | Quand s'en servir | Pas pour… | Cité par (SOP · cmd · agents · skills) |
 |---|---|---|---|
-| `seo-suivi-mensuel` | Suivi mensuel stable d'un projet : position réelle de chaque mot-clé principal de la cartographie (page qui ranke, concurrent devant, AI Overview) et présence sur une batterie de prompts validée par le client, comparées au mois précédent. | — | 0 · 0 · 0 · 1 |
+| `seo-suivi-mensuel` | Suivi mensuel d'un projet, du prompt au lead : positions réelles des mots-clés de la cartographie, présence sur 10 à 30 prompts validés (essais répétés, fan-out observé), puis chaîne prompt → mots-clés → cluster → page → leads GA4 et CRM → valeur. | — | 0 · 0 · 0 · 2 |
 
 ## À traiter
 

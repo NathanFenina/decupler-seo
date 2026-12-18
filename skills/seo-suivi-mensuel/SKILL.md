@@ -1,12 +1,12 @@
 ---
 name: seo-suivi-mensuel
 description: >
-  Suivi mensuel stable d'un projet : position réelle de chaque mot-clé
-  principal de la cartographie (page qui ranke, concurrent devant, AI
-  Overview) et présence sur une batterie de prompts validée par le client,
-  comparées au mois précédent. Déclencher sur « suivi mensuel », « rank
-  tracking », « est-ce qu'on remonte », « prompts à suivre », « positions du
-  mois ».
+  Suivi mensuel d'un projet, du prompt au lead : positions réelles des
+  mots-clés de la cartographie, présence sur 10 à 30 prompts validés (essais
+  répétés, fan-out observé), puis chaîne prompt → mots-clés → cluster → page
+  → leads GA4 et CRM → valeur. Déclencher sur « suivi mensuel », « rank
+  tracking », « est-ce qu'on remonte », « prompts à suivre », « leads par
+  page », « ROI SEO ».
 ---
 
 # Suivi mensuel — positions et prompts
@@ -49,7 +49,11 @@ funnel**, par thème prioritaire :
 - **MOFU** : « Quel [catégorie] sur [thème] pour [contexte] ? », « Quels sont les meilleurs… » ;
 - **TOFU** : le problème de l'acheteur, sans vocabulaire de vendeur.
 
-20 à 40 prompts, jamais le nom de la marque. Le client valide ligne par
+**10 au minimum** (plancher vérifié par `pipeline.py verifier`), 20 à 30
+conseillés pour lisser le bruit, environ 40 % BOFU, 35 % MOFU, 25 % TOFU,
+chacun écrit pour un persona et une intention. Jamais le nom de la marque.
+Chaque prompt porte sa `page_cible`, son `mot_cle` et son `cluster`
+(`pipeline.py relier` les propose depuis la cartographie, l'humain valide). Le client valide ligne par
 ligne (`statut` → `valide` / `refuse`) — dans la page de suivi ou l'artifact
 du projet. **On ajoute, on ne retire jamais** : un prompt refusé garde sa
 ligne pour ne pas revenir.
@@ -58,10 +62,15 @@ ligne pour ne pas revenir.
 
 ```bash
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/suivi.py" positions            # ~0,002 $ / mot-clé
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/suivi.py" prompts              # prompts « valide » seulement
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/suivi.py" prompts --repetitions 3   # prompts « valide », 3 essais
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/suivi.py" prompts --tout       # relevé de référence avant validation
 ```
-Annoncer le coût avant (nombre de mots-clés, prompts × moteurs). Relancer le
+Annoncer le coût avant (nombre de mots-clés, prompts × moteurs × essais).
+Un seul essai par prompt est du bruit : le rang change presque à chaque
+appel, le **taux de présence** est stable. On pilote au niveau du cluster et
+du site, jamais sur un prompt isolé. Les requêtes que ChatGPT, Gemini et
+Claude lancent eux-mêmes sont gardées (`requetes_web`) : c'est le fan-out
+réel, la matière du reverse engineering. Relancer le
 même mois remplace ses lignes ; l'historique est dans
 `donnees/suivi-positions.csv` et `donnees/suivi-prompts.csv`.
 
@@ -80,6 +89,28 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/suivi.py" rapport --mois AAAA-MM
 | Toujours le même concurrent devant | `seo-competitor-gap` ciblé sur ce domaine |
 | AI Overview apparu | page à rendre citable en priorité, mesurer le CTR |
 | Prompt perdu sur un moteur | lire les sources citées à la place : où publier |
+
+## 4. Du prompt au lead : la chaîne complète
+
+```bash
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ga4.py" mensuel --mois AAAA-MM       # formulaires, RDV, appels par page × source
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/gsc.py" segments --mois AAAA-MM      # questions, requêtes longues, marque, IA générative
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/pipeline.py" verifier --mois AAAA-MM # ce qui manque, sans rien inventer
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/pipeline.py" tableau --mois AAAA-MM  # CSV + JSON + tableau de bord HTML
+```
+
+Chaque prompt validé devient une ligne : fan-out (observé, saisi ou
+secondaires de la cartographie) → mot-clé principal et secondaires →
+cluster → page → présence et citation par moteur → concurrents et sources
+citées → leads estimés → leads réels (GA4 et `donnees/leads.csv`) →
+signés et chiffre d'affaires → **une action du mois**, choisie par règle
+(page manquante, absent partout, nommé sans être source, présence instable,
+visible sans demande, tenir). Le tableau de bord HTML se publie en
+artifact (skill `seo-dashboard`) ; les actions vont en proposition dans la
+page de suivi (`seo-pilotage`), jamais exécutées sans validation.
+
+Mesure des leads, regex, formule d'estimation, file de validation :
+`references/pipeline-roi.md`.
 
 ## Garde-fous
 

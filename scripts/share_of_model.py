@@ -115,14 +115,17 @@ def openai(prompt: str, web: bool = True) -> dict:
     if web:
         corps["tools"] = [{"type": "web_search"}]
     d = _post("https://api.openai.com/v1/responses", corps, {"Authorization": f"Bearer {os.environ['OPENAI_API_KEY']}"})
-    texte, sources = [], []
+    texte, sources, requetes = [], [], []
     for element in d.get("output", []):
+        if element.get("type") == "web_search_call":       # le fan-out réel de ChatGPT
+            action = element.get("action") or {}
+            requetes += [q for q in [action.get("query")] + list(action.get("queries") or []) if q]
         for contenu in element.get("content", []) or []:
             if contenu.get("type") == "output_text":
                 texte.append(contenu.get("text", ""))
                 sources += [domaine_de(a["url"]) for a in contenu.get("annotations", [])
                             if a.get("type") == "url_citation" and a.get("url")]
-    return {"texte": "\n".join(texte), "sources": sources}
+    return {"texte": "\n".join(texte), "sources": sources, "requetes": requetes}
 
 
 def gemini(prompt: str, web: bool = True) -> dict:
@@ -140,7 +143,8 @@ def gemini(prompt: str, web: bool = True) -> dict:
         # L'URI est une redirection Google ; le titre porte le domaine de la source.
         titre = (w.get("title") or "").lower().removeprefix("www.")
         sources.append(titre if "." in titre and " " not in titre else domaine_de(w.get("uri", "")))
-    return {"texte": texte, "sources": sources}
+    requetes = list(candidat.get("groundingMetadata", {}).get("webSearchQueries", []) or [])
+    return {"texte": texte, "sources": sources, "requetes": requetes}
 
 
 def claude(prompt: str, web: bool = True) -> dict:
@@ -150,12 +154,14 @@ def claude(prompt: str, web: bool = True) -> dict:
         corps["tools"] = [{"type": "web_search_20250305", "name": "web_search", "max_uses": 5}]
     d = _post("https://api.anthropic.com/v1/messages", corps,
               {"x-api-key": os.environ["ANTHROPIC_API_KEY"], "anthropic-version": "2023-06-01"})
-    texte, sources = [], []
+    texte, sources, requetes = [], [], []
     for bloc in d.get("content", []):
+        if bloc.get("type") == "server_tool_use" and (bloc.get("input") or {}).get("query"):
+            requetes.append(bloc["input"]["query"])
         if bloc.get("type") == "text":
             texte.append(bloc.get("text", ""))
             sources += [domaine_de(c["url"]) for c in bloc.get("citations", []) or [] if c.get("url")]
-    return {"texte": "".join(texte), "sources": sources}
+    return {"texte": "".join(texte), "sources": sources, "requetes": requetes}
 
 
 def perplexity(prompt: str, web: bool = True) -> dict:
@@ -237,6 +243,8 @@ def analyser(reponse: dict, marque: str, domaine: str, concurrents: list[str] | 
         "rang_liste": rang_dans_liste(texte, alias) if nomme else 0,
         "concurrents_nommes": ", ".join(cites),
         "sources": ", ".join(sources[:8]),
+        # Requêtes que le moteur a lui-même lancées (fan-out observé) : ChatGPT, Gemini, Claude.
+        "requetes": " | ".join(dict.fromkeys(q.strip() for q in reponse.get("requetes", []) if q.strip()))[:600],
         "extrait": next((p.strip() for p in re.split(r"(?<=[.!?])\s", texte)
                          if any(a in p.lower() for a in alias)), "")[:250],
     }

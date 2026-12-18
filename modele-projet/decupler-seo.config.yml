@@ -107,3 +107,17 @@ sorties:
 pilotage:
   tableau_de_bord: ""        # adresse claude.ai/artifact/… de la page
   projet_id: ""              # identifiant du projet dans la page
+
+# ─── MESURE (du prompt au lead : ga4.py, pipeline.py) ─────────────
+# Sert à relier chaque prompt suivi à ses demandes réelles et à sa valeur.
+mesure:
+  ga4_propriete: ""                 # identifiant numérique de la propriété GA4 (pas G-XXXX)
+  # Noms des événements de demande dans GA4, si ce ne sont pas ceux par défaut.
+  evenements_formulaire: []         # défaut : generate_lead, form_submit, devis, contact…
+  evenements_rdv: []                # défaut : rdv, booking, calendly_event_scheduled…
+  evenements_appel: []              # défaut : click_tel, click_whatsapp…
+  # Hypothèses d'estimation, à recaler sur le réel après 3 mois.
+  ctr_attendu: 0.033
+  taux_conversion: 0.02             # visite → demande
+  taux_signature: 0.2               # demande → signé
+  panier_moyen: ""                  # en euros ; vide = valeur estimée à 0

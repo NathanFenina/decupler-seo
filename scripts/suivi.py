@@ -41,13 +41,16 @@ import urllib.parse
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _projet import charger_env, lire_valeur, racine_projet  # noqa: E402
+from _projet import charger_env, lire_liste, lire_valeur, racine_projet  # noqa: E402
 
-CHAMPS_PROMPTS = ["id", "prompt", "famille", "funnel", "poids", "silo", "page_cible", "statut", "source", "ajoute_le"]
+# mot_cle, cluster, fan_out : le lien prompt → mots-clés → cluster → page, lu par pipeline.py.
+# fan_out = sous-requêtes séparées par « | » (observées par suivi.py, ou ajoutées à la main).
+CHAMPS_PROMPTS = ["id", "prompt", "famille", "funnel", "poids", "silo", "page_cible", "statut", "source", "ajoute_le",
+                  "mot_cle", "cluster", "fan_out"]
 CHAMPS_POS = ["mois", "date", "mot_cle", "url_cible", "position", "url_classee", "bonne_page",
               "devant", "ai_overview", "top3"]
-CHAMPS_IA = ["mois", "date", "id", "prompt", "funnel", "silo", "moteur", "cite", "rang", "nomme",
-             "concurrents_nommes", "sources"]
+CHAMPS_IA = ["mois", "date", "id", "prompt", "funnel", "silo", "moteur", "essai", "cite", "rang", "nomme",
+             "rang_liste", "concurrents_nommes", "sources", "requetes_web"]
 POIDS_FUNNEL = {"TOFU": "1", "MOFU": "2", "BOFU": "3"}
 
 
@@ -123,15 +126,25 @@ def comparer_positions(hist: list[dict], mois: str) -> list[dict]:
 
 
 def comparer_prompts(hist: list[dict], mois: str) -> list[dict]:
-    def present(r):
+    """Une ligne par prompt × moteur. Avec plusieurs essais, « présent » veut dire
+    présent dans au moins la moitié des essais : un seul essai est trop bruité."""
+    def vu(r):
         return r.get("cite") in ("True", "1", "oui", True) or r.get("nomme") in ("True", "1", "oui", True)
-    av = {(h["id"], h["moteur"]): present(h) for h in hist if h["mois"] == mois_precedent(mois)}
+
+    def taux(m):
+        groupes: dict[tuple, list] = {}
+        for h in hist:
+            if h["mois"] == m:
+                groupes.setdefault((h["id"], h["moteur"]), []).append(h)
+        return {k: (sum(vu(x) for x in v) / len(v), v[0]) for k, v in groupes.items()}
+
+    avant = taux(mois_precedent(mois))
     out = []
-    for h in (x for x in hist if x["mois"] == mois):
-        avant = av.get((h["id"], h["moteur"]))
-        maintenant = present(h)
-        evo = "" if avant is None else ("gagné" if maintenant and not avant else "perdu" if avant and not maintenant else "")
-        out.append({**h, "present": maintenant, "evolution": evo})
+    for cle, (t, ligne) in taux(mois).items():
+        maintenant = t >= 0.5
+        a = avant.get(cle)
+        evo = "" if a is None else ("gagné" if maintenant and a[0] < 0.5 else "perdu" if a[0] >= 0.5 and not maintenant else "")
+        out.append({**ligne, "present": maintenant, "taux": round(t, 2), "evolution": evo})
     return out
 
 
@@ -222,25 +235,31 @@ def cmd_prompts(a, racine: Path) -> int:
         print("  Aucun moteur disponible (OPENAI_API_KEY, GEMINI_API_KEY, ANTHROPIC_API_KEY, PERPLEXITY_API_KEY).")
         return 1
     marque, dom = lire_valeur("projet.nom"), domaine(lire_valeur("projet.domaine"))
-    concurrents = [c.strip() for c in (lire_valeur("projet.concurrents") or []) if str(c).strip()] \
-        if isinstance(lire_valeur("projet.concurrents"), list) else []
-    print(f"  {len(prompts)} prompt(s) × {', '.join(moteurs)} = {len(prompts) * len(moteurs)} appels")
+    # Lire la LISTE : lire_valeur renvoie une chaîne, et la comparaison aux concurrents
+    # ne se faisait jamais (part de voix toujours vide) avant la 3.22.0.
+    concurrents = [c for c in lire_liste("projet.concurrents") if c.strip()]
+    essais = max(1, a.repetitions)
+    print(f"  {len(prompts)} prompt(s) × {', '.join(moteurs)} × {essais} essai(s) = "
+          f"{len(prompts) * len(moteurs) * essais} appels")
     mois, jour, lignes = a.mois, dt.date.today().isoformat(), []
     for m in moteurs:
         fn = som.MOTEURS[m][1]
         for p in prompts:
-            try:
-                rep = fn(p["prompt"], web=True)
-            except Exception as exc:  # un moteur en erreur ne doit pas arrêter le relevé
-                print(f"  ✗ {m} {p['id']} : {str(exc)[:80]}")
-                continue
-            r = som.analyser(rep, marque, dom, concurrents)
-            lignes.append({"mois": mois, "date": jour, "id": p["id"], "prompt": p["prompt"], "funnel": p.get("funnel", ""),
-                           "silo": p.get("silo", ""), "moteur": m, "cite": r["cite"], "rang": r["rang"], "nomme": r["nomme"],
-                           "concurrents_nommes": r["concurrents_nommes"], "sources": r["sources"]})
-            etat = f"cité #{r['rang']}" if r["cite"] else ("nommé" if r["nomme"] else "absent")
-            print(f"  {m:<8} {p['id']:<5} {etat:<9} {p['prompt'][:62]}")
-            time.sleep(0.4)
+            for essai in range(1, essais + 1):
+                try:
+                    rep = fn(p["prompt"], web=True)
+                except Exception as exc:  # un moteur en erreur ne doit pas arrêter le relevé
+                    print(f"  ✗ {m} {p['id']} : {str(exc)[:80]}")
+                    continue
+                r = som.analyser(rep, marque, dom, concurrents)
+                lignes.append({"mois": mois, "date": jour, "id": p["id"], "prompt": p["prompt"],
+                               "funnel": p.get("funnel", ""), "silo": p.get("silo", ""), "moteur": m, "essai": essai,
+                               "cite": r["cite"], "rang": r["rang"], "nomme": r["nomme"],
+                               "rang_liste": r.get("rang_liste", 0), "concurrents_nommes": r["concurrents_nommes"],
+                               "sources": r["sources"], "requetes_web": r.get("requetes", "")})
+                etat = f"cité #{r['rang']}" if r["cite"] else ("nommé" if r["nomme"] else "absent")
+                print(f"  {m:<8} {p['id']:<5} {etat:<9} {p['prompt'][:62]}")
+                time.sleep(0.4)
     fichier = racine / "donnees" / "suivi-prompts.csv"
     ecrire(fichier, remplacer_mois(lire(fichier), lignes, mois), CHAMPS_IA)
     print(f"  {len(lignes)} relevé(s) → {fichier}")
@@ -289,6 +308,8 @@ def main() -> int:
     sp.choices["positions"].add_argument("--langue", default="fr")
     sp.choices["prompts"].add_argument("--moteurs", default="")
     sp.choices["prompts"].add_argument("--tout", action="store_true", help="mesurer aussi les prompts proposés")
+    sp.choices["prompts"].add_argument("--repetitions", type=int, default=1,
+                                       help="essais par prompt et par moteur (3 recommandé : un seul essai est du bruit)")
     a = p.parse_args()
     charger_env()
     racine = racine_projet()

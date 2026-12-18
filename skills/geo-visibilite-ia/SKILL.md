@@ -57,7 +57,7 @@ contiennent de l'expérience réelle.
 | Schema `Organization` complet avec `sameAs` | 6 |
 | Schema `Person` sur les auteurs, avec `sameAs` | 5 |
 | `BreadcrumbList` et structure de site claire | 4 |
-| `llms.txt` présent et à jour | 3 |
+| Images et vidéos originales, balisées (alt, légende, données d'image) | 3 |
 | Crawlers IA autorisés dans robots.txt | 4 |
 | Cohérence de l'entité : même nom, même description partout | 3 |
 
@@ -65,7 +65,7 @@ contiennent de l'expérience réelle.
 
 | Signal | Pts |
 |--------|-----|
-| Réponses directes de 40-60 mots en tête de page | 6 |
+| Réponse directe et autonome en tête de page (40-60 mots : pratique observée hors Google, pas une exigence) | 6 |
 | Données originales, chiffrées, propriétaires | 6 |
 | Définitions explicites et autonomes | 4 |
 | Structure extractible : listes, tableaux, titres explicites | 4 |
@@ -114,8 +114,15 @@ est du bruit.
 
 Deux sources officielles complètent le panel :
 - **Search Console → rapport « Generative AI performance »** (ouvert à tous
-  les sites depuis le 31/08/2026) : impressions dans AI Overviews et AI
-  Mode par page, pays, appareil — sans les clics ;
+  les sites depuis le 31/08/2026) : clics (depuis le 01/12/2026),
+  impressions et CTR dans AI Overviews et AI Mode par page, pays, appareil,
+  sans les requêtes ; API avec `scope: generativeAi` depuis le 09/12/2026
+  (`gsc.py perf --ia-generative`, `gsc.py segments`) ;
+- **Search Console → Insights** : groupes de requêtes IA et part
+  d'impressions par tranches de 20 % (groupes de plus de 100 impressions,
+  déploiement progressif) ;
+- **Search Console → propriétés de plateforme** : YouTube, Instagram,
+  TikTok et X suivis à côté du site ;
 - **Bing Webmaster Tools → « AI Performance »** (préversion) : citations,
   pages citées, requêtes d'ancrage dans Copilot.
 
@@ -153,12 +160,13 @@ leur propre visibilité.
 ## Les quick wins 30 jours
 
 1. Autoriser `OAI-SearchBot`, `PerplexityBot`, `ClaudeBot` dans robots.txt
-2. Ajouter une réponse directe de 40-60 mots en tête des 10 pages
-   principales
+2. Ajouter une réponse directe, chiffrée et datée en tête des 10 pages
+   principales (pas de découpage artificiel : Google ne le demande pas)
 3. Poser le schema `Organization` complet, avec `sameAs` vers tous vos
    profils
 4. Créer les pages auteur et leur schema `Person`
-5. Publier un `llms.txt`
+5. Vérifier que la Search Console a le réglage « Search generative AI »
+   sur Inclure, et que les pages clés sont indexées avec extrait
 6. Ajouter une FAQ sur les 5 pages les plus stratégiques
 7. Homogénéiser la description de l'entreprise partout : site, LinkedIn,
    annuaires, réseaux. Les modèles recoupent — les incohérences les brouillent
@@ -184,5 +192,5 @@ long. Commencez-le en parallèle du mois 1.
 - `GEO-AUDIT.md` — score détaillé, analyse par moteur, benchmark
 - `mesure-citations.csv` — les 20 questions × 5 moteurs
 - `PLAN-GEO-90J.md` — la feuille de route
-- `llms.txt` — généré
+- `llms.txt` — seulement si le client le demande (Google l'ignore ; utilité non démontrée ailleurs)
 - Les schemas d'entité

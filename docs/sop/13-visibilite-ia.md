@@ -18,15 +18,17 @@
 
 ## Étapes
 
-1. La batterie : 20 à 40 questions d'acheteur, en quatre familles (découverte, comparaison, problème, marque). Les prompts principaux de ta cartographie en font partie.
+1. La batterie : 10 questions d'acheteur au minimum, 20 à 30 conseillées, en quatre familles (découverte, comparaison, problème, marque). Les prompts principaux de ta cartographie en font partie. Chaque prompt est relié à sa page, son mot-clé et son cluster (`pipeline.py relier`).
 2. L'interrogation (`share_of_model.py`) : ChatGPT et Gemini par API, avec la recherche web ; Claude et Perplexity si tu as leurs clés ; les AI Overviews par DataForSEO ou à la main.
-3. Le relevé, prompt par prompt et moteur par moteur : cité ou non, à quel rang, avec ou sans lien, la phrase exacte, les sources, l'exactitude.
+3. Le relevé (`suivi.py prompts --repetitions 3`), prompt par prompt et moteur par moteur : cité ou non, nommé ou non, les sources, les concurrents nommés et les requêtes lancées par le moteur lui-même (fan-out observé). Le rang se lit comme indicatif : il change presque à chaque appel.
 4. Le calcul : taux de citation, part de voix pondérée par le rang, par moteur, et le même calcul pour tes 3 concurrents.
-5. Pour une page précise qui n'est jamais citée, `geo-citation-tracker` réécrit sa réponse directe (voir la partie GEO).
+5. Côté Google : `gsc.py segments` (IA générative par page) et, dans la Search Console, la part d'impressions par groupe de requêtes IA (Insights).
+6. La chaîne jusqu'au lead (`pipeline.py tableau`) : chaque prompt avec sa présence, ses sources, ses leads estimés et réels, et une action du mois.
+7. Pour une page précise qui n'est jamais citée, `geo-citation-tracker` réécrit sa réponse directe (voir la partie GEO).
 
 **MCP nécessaires** : Clés OpenAI et Gemini (les deux suffisent pour commencer). Anthropic et Perplexity en option. DataForSEO pour les AI Overviews.
 
-**Livrable** : `donnees/ia-<mois>.csv` et le tableau de part de voix, par moteur et face aux concurrents.
+**Livrable** : `donnees/suivi-prompts.csv`, `donnees/pipeline-<mois>.csv` et le tableau de bord HTML : présence par moteur dans le temps, part de voix face aux concurrents, domaines cités, demandes par source, une action par prompt.
 
 ## Pièges
 

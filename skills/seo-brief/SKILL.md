@@ -385,8 +385,11 @@ La requête Google n'est pas la question posée à une IA. Listez :
   décompose pour répondre (prix, délai, pour qui, étapes, outils,
   comparatif, risques, alternatives). Pour chacune, la section du plan qui
   y répond **dans ses premières lignes**. Une sous-question sans section
-  = un H2 ou une question de FAQ à ajouter. Objectif : 100 % couvertes
-  (le seuil `geo-ready` est 70 %).
+  = un H2 ou une question de FAQ à ajouter, si elle est pertinente pour le
+  lecteur : couvrir les sous-questions réelles, pas un quota (le seuil
+  `geo-ready` est 70 % des sous-questions retenues). Partir des requêtes
+  observées chez les moteurs (`requetes_web` de `suivi.py prompts`) avant
+  de les deviner.
 
 | Sous-question (fan-out) | Section qui répond | Couverte par le top ? |
 |---|---|---|

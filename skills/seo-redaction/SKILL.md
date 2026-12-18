@@ -371,8 +371,11 @@ là où il cite aujourd'hui des concurrents.
   ratent.
 
 **Règles :**
-- La marque parle **à la première personne du pluriel** (« nous ») et
-  apparaît dans le H1, l'introduction, chaque section et la conclusion.
+- La marque parle **à la première personne du pluriel** (« nous ») et se
+  nomme là où c'est naturel (H1 ou introduction, conclusion), pas par
+  quota dans chaque section : Google dit qu'il ne faut pas écrire « pour
+  l'IA ». Ce qui fait citer, c'est le contenu non banal : un cas vécu, un
+  chiffre maison, une décision expliquée que personne d'autre ne publie.
 - Des **paragraphes autonomes et citables** qui nomment la marque : chacun
   doit pouvoir être extrait seul et rester vrai.
 - **INTERDIT : un classement de type « top 5 »** où les concurrents sont la

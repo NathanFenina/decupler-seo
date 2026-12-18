@@ -14,7 +14,7 @@ interprétation). À relire chaque trimestre : ce domaine bouge vite.
   morceaux, llms.txt, balisage ou schema « pour l'IA », réécriture « pour
   l'IA ». Interdit : une page par variante de requête (abus de contenu à
   grande échelle). « There's no ideal page length. » — *Optimizing your
-  website for generative AI features*, Google, mai 2026, MAJ 10/07/2026,
+  website for generative AI features*, Google, mai 2026, MAJ 02/12/2026,
   developers.google.com/search/docs/fundamentals/ai-optimization-guide.
   **PROUVÉ** (ne vaut que pour Google).
 - **Les preuves académiques GEO sont solides seulement une fois le document
@@ -43,7 +43,7 @@ interprétation). À relire chaque trimestre : ce domaine bouge vite.
 
 | Règle | Source | Niveau |
 |---|---|---|
-| AI Overviews et AI Mode lancent plusieurs recherches sur les sous-thèmes | Doc AI features, Google, MAJ 12/2025 | PROUVÉ |
+| AI Overviews et AI Mode lancent plusieurs recherches sur les sous-thèmes (« query fan-out ») et partent des résultats classés | Guide IA, Google, MAJ 02/12/2026 ; « gen-ai-attribution-factuality », MAJ 10/12/2026 | PROUVÉ |
 | Documents découpés en passages sous intertitres, résumés et regroupés en thèmes devenus sous-requêtes | Brevet US12158907B1 (2024) | SPÉC. |
 | Couvrir 8 à 15 sous-questions dans la même page, une section par sous-question | iPullRank, 11/2025 | AVIS |
 | Sections de 120 à 180 mots : 4,6 citations contre 2,7 sous 50 mots | SE Ranking, 11/2025 | ÉTUDE |
@@ -89,12 +89,14 @@ interprétation). À relire chaque trimestre : ce domaine bouge vite.
 | OAI-SearchBot, Claude-SearchBot, PerplexityBot à autoriser pour exister dans ChatGPT, Claude, Perplexity ; GPTBot, ClaudeBot, Google-Extended = choix sur l'entraînement | Docs OpenAI, Anthropic, Perplexity, Google (10/2026) | PROUVÉ |
 | Les robots IA (hors Gemini) ne rendent pas le JavaScript : contenu principal dans le HTML initial | Vercel / MERJ, 12/2024 | ÉTUDE |
 | llms.txt ignoré par Google ; 97 % des fichiers jamais demandés | Guide IA 2026 ; Ahrefs 06/2026, 137 210 domaines | PROUVÉ / ÉTUDE |
-| Search Console : rapport « Generative AI performance » (impressions, sans clics), ouvert à tous depuis le 31/08/2026 ; Bing : rapport « AI Performance » (préversion) | Google Search Central, 06/2026 | PROUVÉ |
+| Search Console : rapport « Generative AI performance » (clics depuis le 01/12/2026, impressions, CTR ; ni requêtes ni position), ouvert à tous depuis le 31/08/2026 ; API `scope: generativeAi` (09/12/2026, historique depuis le 18/05/2026) ; Insights : part d'impressions par groupe de requêtes IA, par tranches de 20 % ; Bing : « AI Performance » (préversion) | Google Search Central, 12/2026 | PROUVÉ |
+| Réglage Search Console « Search generative AI » : seul moyen de sortir des AI Overviews, de l'AI Mode et de Discover IA ; Google-Extended ne règle que l'entraînement et Gemini hors Search | Doc « gen-ai-controls », Google, MAJ 24/11/2026 | PROUVÉ |
+| Images et vidéos : suivre les bonnes pratiques image et vidéo suffit ; une recherche AI Mode sur cinq passe par la voix, l'image ou un document | Guide IA, Google, MAJ 02/12/2026 ; blog Search Central 01/12/2026 | PROUVÉ |
+| Chercher des mentions non authentiques (rémunérées sans le dire) n'aide pas | Guide IA, Google, MAJ 02/12/2026 | PROUVÉ |
 | Les réponses varient : plusieurs exécutions par prompt pour un suivi fiable | Revue arXiv 2607.14035 | LABO |
 
 ## Non vérifié — ne pas présenter comme établi
 
 « 85 % des citations AI Overviews de moins de 2 ans » (Seer), « 17 % du
 top 10 » (BrightEdge), signaux « ABC » du procès antitrust, schema qui
-« aide Copilot » (propos de conférence), interrupteur Search Console de
-refus des fonctions IA.
+« aide Copilot » (propos de conférence).

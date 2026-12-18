@@ -34,7 +34,7 @@ Décision à prendre consciemment, pas par réflexe.
 | `PerplexityBot` | Index Perplexity | Vous sortez de Perplexity |
 | `Perplexity-User` | Navigation à la demande | Idem |
 | `ClaudeBot` | Anthropic | Sortie de l'index Claude |
-| `Google-Extended` | Gemini et AI Overviews | **N'affecte pas le ranking Google classique** |
+| `Google-Extended` | Entraînement et usage dans Gemini, hors Search | **Aucun effet sur AI Overviews, AI Mode ni le classement.** Pour sortir des fonctions IA de Search : réglage « Search generative AI » de la Search Console (ou `nosnippet` / `max-snippet`). Un signal d'entraînement commun (`__usage_ai-training`) est annoncé pour 2027 |
 | `CCBot` | Common Crawl | Alimente de nombreux modèles en amont |
 | `Bytespider` | ByteDance | Réputé agressif — blocage souvent justifié |
 

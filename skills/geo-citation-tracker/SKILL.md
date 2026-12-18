@@ -120,7 +120,7 @@ Probabilité de citation :
 C'est la correction qui produit le plus d'effet pour le moins d'effort.
 
 Contraintes :
-- **40 à 60 mots.** En dessous, incomplet. Au-dessus, non extractible.
+- **40 à 60 mots en repère.** Longueur souvent citée dans les études hors Google ; Google ne demande aucun découpage et dit qu'il n'y a pas de longueur idéale. Le critère qui compte : la réponse est complète et se lit seule.
 - Répond complètement, dès la première phrase
 - **Autonome** : compréhensible sans rien lire d'autre
 - Contient un chiffre ou un fait précis quand c'est possible

@@ -28,7 +28,8 @@ fournir pour la version chiffrée. Aucun chiffre inventé.
 1. **Batterie figée** de questions d'acheteurs (on ajoute, on ne retire pas), sans nommer la marque pour la part de voix.
 2. **Au moins 3 exécutions par question et par moteur** : les réponses varient, une seule mesure est du bruit.
 3. **Part de voix = réponses où la marque est citée ÷ total**, par moteur, comparée au mois précédent et aux concurrents.
-4. Compléter par Search Console (rapport « Generative AI performance ») et Bing (« AI Performance »).
+4. Compléter par Search Console (rapport « Generative AI performance » : clics, impressions, CTR ; API `scope: generativeAi` ; Insights : part d'impressions par groupe de requêtes IA) et Bing (« AI Performance »).
+5. Garder les requêtes que lancent les moteurs eux-mêmes (fan-out observé, colonne `requetes_web` de `suivi.py prompts`) : c'est la base du reverse engineering de chaque prompt.
 
 ## 1. Construire la batterie de prompts
 
@@ -149,7 +150,7 @@ prompts. C'est le chiffre qui parle en réunion.
 | Cité nulle part | Entité inconnue des modèles | Autorité externe (`/seo reddit`, presse, Wikidata) |
 | Cité par Perplexity seulement | Bon contenu, faible autorité | Travail hors site |
 | Cité mais en dernier | Présent mais pas prioritaire | Données originales, réponses directes |
-| Cité avec des erreurs | Sources anciennes ou contradictoires | Cohérence de l'entité, `llms.txt`, correction à la source |
+| Cité avec des erreurs | Sources anciennes ou contradictoires | Cohérence de l'entité (site, profils, annuaires), correction à la source |
 | Concurrent cité partout | Il a une longueur d'avance sur l'autorité | Analyser d'où viennent ses mentions |
 
 Quand un concurrent domine, la question utile est : **d'où sortent ses

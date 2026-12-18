@@ -129,7 +129,7 @@ Ne bloquez pas les crawlers IA par réflexe. Décision à prendre consciemment :
 | `ChatGPT-User` | Navigation à la demande | Laisser passer |
 | `PerplexityBot` | Index Perplexity | Laisser passer |
 | `ClaudeBot` | Anthropic | Au choix |
-| `Google-Extended` | Gemini / AI Overviews | Bloquer n'affecte pas le ranking Google classique |
+| `Google-Extended` | Entraînement et Gemini hors Search | Bloquer ne retire PAS des AI Overviews ni de l'AI Mode (c'est le réglage Search Console « Search generative AI ») |
 | `CCBot` | Common Crawl | Alimente de nombreux modèles |
 
 Bloquer l'entraînement tout en restant citable dans les réponses est une

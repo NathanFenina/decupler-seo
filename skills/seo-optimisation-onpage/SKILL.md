@@ -109,15 +109,19 @@ Pour Google, le GEO **est** du SEO : les réponses IA s'appuient sur le
 classement habituel et éclatent la question en sous-requêtes (*fan-out*).
 Sources et niveaux de preuve de chaque règle : `references/preuves-2026.md`.
 
-1. **Accès d'abord** : page indexable, pas de `nosnippet` involontaire ;
+1. **Accès d'abord** : page indexable avec extrait, pas de `nosnippet`
+   involontaire, réglage Search Console « Search generative AI » sur Inclure ;
    robots.txt et CDN qui laissent passer Googlebot, Bingbot, OAI-SearchBot,
    Claude-SearchBot et PerplexityBot (`agents_ia.py`) ; contenu principal
    dans le **HTML initial**, rien d'essentiel dans un onglet, un PDF ou une
    image.
 2. **Couvrir le fan-out dans la page** : la requête et ses 8 à 15
    sous-questions (suite logique, généralisation, précision, comparaison,
-   implication…), **une section H2/H3 par sous-question**. Jamais une page
-   par variante : c'est de l'abus de contenu à grande échelle.
+   implication…), **une section H2/H3 par sous-question**. Seulement les
+   sous-questions réelles de l'audience (relevées : `requetes_web` de
+   `suivi.py prompts`, Search Console), pas de quota : Google demande de ne
+   pas en faire trop. Jamais une page par variante : c'est de l'abus de
+   contenu à grande échelle.
 3. **L'essentiel dans le premier tiers** : réponse directe de 40 à 60 mots
    sous le H1, définition de l'entité dans l'introduction, résumé des points
    clés — c'est là que se prennent près de la moitié des citations.
@@ -138,7 +142,12 @@ Sources et niveaux de preuve de chaque règle : `references/preuves-2026.md`.
 8. **Dates honnêtes** : « Publié / Mis à jour le » visible et identique au
    JSON-LD ; une date ne change qu'avec un changement réel du contenu.
 9. **Ne pas faire** : llms.txt « pour le SEO », schema « pour l'IA »,
-   campagnes de mentions artificielles, date rafraîchie sans changement.
+   réécrire « pour l'IA », découper le texte en fragments, campagnes de
+   mentions artificielles, date rafraîchie sans changement.
+10. **Contenu non banal** : ce que seul ce site peut dire (cas client,
+    chiffre maison, avis tranché d'un praticien nommé). Le guide IA de Google
+    le place en premier ; une page interchangeable avec le top 10 ne sera
+    ni classée ni citée.
 
 ## Mesurer
 

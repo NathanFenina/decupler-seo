@@ -20,7 +20,7 @@ vous rendez un diagnostic et des correctifs applicables.
 7. **URL** — structure, profondeur, paramètres
 8. **Mobile** — viewport, rendu, cibles tactiles
 9. **Rendu JS** — écart entre HTML brut et DOM rendu
-10. **Crawlers IA** — GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot, Google-Extended
+10. **Crawlers IA** — GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot ; Google-Extended ne règle que l'entraînement et Gemini hors Search (AI Overviews et AI Mode suivent Googlebot et le réglage Search Console)
 
 ## Seuils de référence
 
