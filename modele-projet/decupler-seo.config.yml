@@ -121,6 +121,7 @@ mesure:
   taux_conversion: 0.02             # visite → demande
   taux_signature: 0.2               # demande → signé
   panier_moyen: ""                  # en euros ; vide = valeur estimée à 0
+  leads_feuille: ""                # identifiant de la feuille Google Sheets de suivi des leads (leads.py)
 
 # ─── AUTOPILOTE (autopilote.py : phase, plan de la semaine, clôture) ─
 autopilote:

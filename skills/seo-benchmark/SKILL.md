@@ -67,6 +67,15 @@ fournir pour la version chiffrée. Aucun chiffre inventé.
 Moins de 5 axes gagnés → la page n'est pas prête. Dites-le, et dites ce
 qui manque, plutôt que de publier une page « correcte ».
 
+5. **Après la rédaction : la grille de la page premium**
+   ([references/grille-50.md](references/grille-50.md)). 50 critères notés 0, 1 ou 2,
+   seuil **85/100** et aucun 0 sur un critère ★. La couche mesurable vient de
+   `scores_page.py` ; chaque critère jugé porte sa preuve, sinon il vaut 0. Le
+   relecteur n'est jamais l'auteur (sur un projet, 4 ajouts auto-notés 86 à 88 ont été
+   notés 60 par un relecteur distinct). Le tableau complet va dans le fichier de
+   benchmark, section « Évaluation ». Sous le seuil : corriger les ★ et les 0, 2 boucles
+   au plus ; au troisième échec, l'humain tranche et la page ne part pas.
+
 ## Veille mensuelle — le benchmark ne s'arrête pas à la publication
 
 Le top 5 bouge (relevés de projets : aucun domaine commun entre deux tops pris à quelques semaines

@@ -43,6 +43,11 @@ passage du mois, `seo-veille-qualite` refait l'exercice sur les pages déjà en 
 les plus faibles d'abord.
 
 ## 3. Les boucles de retour, chaque semaine
+0. **Leads réels** : si `mesure.leads_feuille` est rempli, lire la feuille de suivi des
+   leads (connecteur Google Sheets), l'enregistrer en CSV dans un dossier temporaire,
+   puis `python3 .claude/decupler-seo/scripts/leads.py importer --csv <fichier>` :
+   `donnees/leads.csv` (sans nom ni contact) relie chaque lead à sa source et à sa
+   page. Sans connecteur, le dire dans le journal de run et passer.
 1. **Mesure** : `journal.py mesurer-tout --auto` puis `bilan --ecrire`. Les règles
    « nuit souvent » de `memoire/apprentissages.md` s'appliquent dès cette semaine.
 2. **Relecture** : aucune page ne part sous le seuil (`relecture.py`) ; au 3e tour

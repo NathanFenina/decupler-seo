@@ -15,6 +15,14 @@
   synchronisé dans `.claude/decupler-seo/routines/`). Avant, elle était copiée une fois
   dans le projet et ne recevait plus aucune amélioration. Le fichier du projet ne
   garde que les spécificités du site et renvoie à la version commune.
+- **Grille de la page premium** (`seo-benchmark/references/grille-50.md`), remontée
+  d'un projet où elle fixe le seuil de publication : 50 critères, 85/100, critères
+  bloquants, une preuve par note, relecteur distinct de l'auteur. Elle complète le
+  benchmark « faire mieux » après la rédaction.
+- **`scripts/leads.py`** : la feuille de suivi des leads du client devient
+  `donnees/leads.csv` (source, page, statut, montant ; jamais de nom ni de contact),
+  que lit `pipeline.py`. Étape « leads réels » dans la routine d'autopilote, clé
+  `mesure.leads_feuille`.
 - **Challenge de la SERP sur chaque page créée ou refaite** : `seo-benchmark` avant,
   battre la meilleure du top 5 sur au moins 5 axes avec preuves, sinon la page ne
   part pas ; `seo-veille-qualite` refait l'exercice chaque mois sur les pages en ligne.
