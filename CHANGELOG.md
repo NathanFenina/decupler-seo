@@ -20,7 +20,8 @@ les limites d'usage.
   de geste : relevés, brouillons, publication, fusion de PR, retouches, hors site).
 - **`routines/autopilote.md`** (gabarit) : la routine unique pour une session neuve,
   avec les quatre boucles de retour (mesure, relecture, retours humains, remontée).
-  `ROUTINES.md` : lancement par l'orchestrateur de master.
+  `ROUTINES.md` : lancement par un déclencheur à session neuve, généré depuis le
+  registre de master (un déclencheur porte les connecteurs, `create_session` non).
 - `ga4.py` lit aussi `projet.propriete_ga4` (emplacement déjà utilisé par des projets).
 
 ## 3.22.0 — du prompt au lead : GA4, segments regex, tableau de bord de suivi IA

@@ -8,9 +8,12 @@ site à quelques centaines de clics par mois, Search Console bouge trop
 lentement pour qu'un passage quotidien trouve autre chose que du bruit.
 
 **Autopilote** (recommandé depuis la 3.23.0) : la même routine du mercredi,
-lancée dans une **session neuve** par l'orchestrateur de master (un seul endroit
-pour tous les sites), avec ce prompt court : « Lis `routines/autopilote.md` et
-suis-le ». `autopilote.py plan` décide la phase du site et le plan de la
+lancée dans une **session neuve** par un déclencheur à session neuve
+(`create_new_session_on_fire`), généré depuis le registre de master (un seul
+endroit pour tous les sites). Son prompt court attache le dépôt puis dit « Lis
+`routines/autopilote.md` et suis-le ». Un déclencheur porte les connecteurs
+(Firecrawl, Sheets…), une session créée par `create_session` ne les a pas.
+`autopilote.py plan` décide la phase du site et le plan de la
 semaine ; `autopilote.py cloture` vérifie la trace laissée. Une session neuve ne
 traîne pas l'historique des semaines passées : elle coûte une fraction d'une
 session persistante et ne bute plus sur les limites d'usage. L'état passe d'une
