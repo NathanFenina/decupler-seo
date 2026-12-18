@@ -40,7 +40,9 @@ doit battre la meilleure du top 5 sur au moins 5 axes, preuves à l'appui (chiff
 sourcé, exemple vécu, tableau, outil, réponse directe). Une page qui ne bat pas le
 top 5 ne part pas : elle repart en rédaction ou devient une proposition. Le premier
 passage du mois, `seo-veille-qualite` refait l'exercice sur les pages déjà en ligne,
-les plus faibles d'abord.
+les plus faibles d'abord ; les autres semaines, sa rotation relit 3 pages en ligne
+(celles qui perdent, puis les positions 8 à 20, puis les benchmarks de plus de 60 jours)
+et les remet devant par ajout, faits revérifiés sur la source officielle.
 
 ## 3. Les boucles de retour, chaque semaine
 0. **Leads réels** : si `mesure.leads_feuille` est rempli, lire la feuille de suivi des

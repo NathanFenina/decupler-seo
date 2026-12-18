@@ -72,6 +72,35 @@ Détail des critères, barème 0/1/2 et preuves attendues :
    une règle dans `memoire/decisions.md` ou un skill `projet-*` ; s'il vaut pour
    tous les sites, une remontée (`projet.py remonter`).
 
+## Entre deux passages : la rotation de la semaine
+
+Le passage mensuel ne suffit pas sur les pages qui vendent : un concurrent peut
+passer devant en dix jours. Chaque vendredi, l'autopilote relit **3 pages** face
+au top 5 du jour, dans cet ordre de priorité :
+
+1. les pages qui **perdent** (verdict « perte » à J+28, ou position en recul sur
+   la requête principale, 28 jours contre les 28 précédents) ;
+2. les pages **presque en page 1** (position 8 à 20) sur une requête à intention
+   d'achat ;
+3. les pages dont le **benchmark a plus de 60 jours** ou n'existe pas, les pages
+   de service d'abord.
+
+Pour chacune : top 5 et 2 meilleures pages concurrentes lues, réponse des IA sur
+le prompt principal, et **chaque montant, délai ou règle de la page revérifié sur
+la source officielle**. Un fait qui a changé se corrige d'abord dans
+`memoire/faits.md`, puis sur toutes les pages qui l'utilisent (une valeur par
+fait). La comparaison va dans le benchmark de la page, section « Veille du
+<date> » : axe, meilleur concurrent, nous, écart, action.
+
+Actions, de la plus rentable à la moins rentable, **toujours par ajout** :
+réponse plus directe en tête du H2 qui porte la requête qui monte ; question
+absente ajoutée (H2 ou FAQ) avec une réponse citable ; chiffre ou règle mis à
+jour, daté, sourcé ; tableau, exemple chiffré ou étape manquante ; title et meta
+en dernier. Une page en cours de mesure : la veille se fait, la mise à jour
+attend la date de mesure. Ce qui fait gagner les concurrents sur plusieurs pages
+(format, angle, type de preuve) va dans `memoire/carnet-redaction.md` ; confirmé
+au passage mensuel, il devient une règle ou une remontée.
+
 ## Mode dégradé
 
 Sans SERP en direct ni relevé IA : noter A, B, C et D sur la dernière SERP
@@ -83,5 +112,6 @@ A à D : on la liste « à relever ».
 
 Règles nées des retours humains, des relectures et des mesures à J+28, datées. Elles priment sur le reste du skill quand elles le contredisent.
 
+- 2026-11-29 · Mesuré sur un site de services B2B multilingue : la réécriture d'une section qui rankait a fait perdre 6 fois sur 7, le changement de title 2 fois sur 3. Sur une page qui ranke, on ajoute (réponse, question, chiffre, tableau) ; réécrire ou changer le title passe par une validation (bilan J+28 remonté)
 - 2026-11-29 · Aucune conclusion sur une page avant J+28 et aucune retouche d'une page en mesure (`journal.py en-mesure --url …` rend 1) (socle des 10 réglages)
 

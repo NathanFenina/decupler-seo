@@ -1,5 +1,15 @@
 # Journal des versions
 
+## 3.24.1 — chaque page en ligne challengée chaque semaine
+
+- **`seo-veille-qualite`, rotation de la semaine** : chaque vendredi, 3 pages en ligne
+  relues face au top 5 du jour (celles qui perdent, puis les positions 8 à 20 à
+  intention d'achat, puis les benchmarks de plus de 60 jours), faits revérifiés sur la
+  source officielle, mise à jour par ajout. Le passage mensuel reste le bilan noté.
+- **Règle apprise** : sur un site mesuré, réécrire une section qui ranke a fait perdre
+  6 fois sur 7, changer le title 2 fois sur 3. On ajoute ; le reste passe par validation.
+- Routine d'autopilote commune : la rotation est branchée dans le challenge de la SERP.
+
 ## 3.24.0 — routines le vendredi, méthode qui circule dans les deux sens, challenge de la SERP
 
 - **Le vendredi** remplace le mercredi pour toutes les routines hebdomadaires
