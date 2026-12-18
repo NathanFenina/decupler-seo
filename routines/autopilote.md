@@ -1,0 +1,66 @@
+# Autopilote — la routine commune à tous les sites
+
+Ce fichier fait partie de la méthode : la synchro le met à jour chaque semaine dans
+`.claude/decupler-seo/routines/autopilote.md`. Le fichier `routines/autopilote.md` du
+projet le complète avec les spécificités du site, qui priment en cas de conflit.
+
+Une session neuve, chaque semaine, qui ne sait rien d'avance : tout ce qu'elle
+doit savoir est dans le dépôt. Personne ne lit pendant la routine : elle ne pose
+jamais de question et ne reste jamais en attente. Lis `routines/_commun.md`.
+
+## 1. Démarrer
+- Branche du jour depuis la branche qui publie (`_commun.md`).
+- Lis `memoire/etat.md` (où on en est), `CLAUDE.md`, `memoire/decisions.md`
+  (une proposition refusée ne revient pas), `memoire/apprentissages.md`.
+- **Méthode commune à jour** (ce que les autres sites ont appris arrive ici) :
+  `git clone --depth 1 https://github.com/NathanFenina/decupler-seo ~/decupler-seo`
+  puis `python3 ~/decupler-seo/scripts/projet.py sync . --depuis ~/decupler-seo` et
+  `projet.py completer`. Si la synchro refuse (fichier de méthode modifié à la main),
+  ne force rien : `projet.py remonter` en proposition et une ligne dans
+  `memoire/a-remonter.md`.
+- `python3 .claude/decupler-seo/scripts/autopilote.py plan` : la **phase** du site
+  (lancement, croissance, maturité), le plan de la semaine et l'autonomie de
+  chaque geste. Il écrit `rapports/runs/<date>-hebdo.md` : c'est le journal de run,
+  complète-le au fil de l'eau.
+
+## 2. Exécuter le plan, dans l'ordre
+Le détail de chaque étape est dans `routines/hebdo.md` (contrôle, chiffres,
+indexation, actions validées, notes, contenu, mensuel). Le plan décide **quoi** ;
+`hebdo.md` dit **comment**. Ce que le plan marque :
+- **auto** : fais-le ;
+- **proposer** : une action `a-valider` sur la page de suivi par geste, avec sa
+  raison chiffrée (page, impressions, position, gain attendu). Ne l'exécute pas ;
+- **valider** : prépare (PR, brouillon relu au seuil), mets l'action en `bloquee`
+  « à valider » avec le lien, et passe à la suite.
+- **interdit** : ne le fais pas, même si une ancienne consigne le demande.
+
+**Challenge de la SERP, sur chaque page créée ou refaite** : avant d'écrire,
+`seo-benchmark` (top 5 lu le jour même, grille « faire mieux ») ; après, la page
+doit battre la meilleure du top 5 sur au moins 5 axes, preuves à l'appui (chiffre
+sourcé, exemple vécu, tableau, outil, réponse directe). Une page qui ne bat pas le
+top 5 ne part pas : elle repart en rédaction ou devient une proposition. Le premier
+passage du mois, `seo-veille-qualite` refait l'exercice sur les pages déjà en ligne,
+les plus faibles d'abord.
+
+## 3. Les boucles de retour, chaque semaine
+1. **Mesure** : `journal.py mesurer-tout --auto` puis `bilan --ecrire`. Les règles
+   « nuit souvent » de `memoire/apprentissages.md` s'appliquent dès cette semaine.
+2. **Relecture** : aucune page ne part sous le seuil (`relecture.py`) ; au 3e tour
+   elle remonte à l'humain.
+3. **Retours humains** : `retours.py a-reinjecter`, `injecter --tout`,
+   `repetes --ecrire` : une correction de Nathan devient une règle du skill projet.
+4. **Remontée** : ce qui vaut pour tous les sites va dans `memoire/a-remonter.md`
+   (une ligne : règle, preuve, date). Un skill `projet-*` créé ou bien changé cette
+   semaine y va aussi, avec ce qu'il fait de mieux que la méthode. Master le reprend
+   le vendredi même, l'intègre dans decupler-seo par une PR, et tous les sites le
+   reçoivent à leur synchro de la semaine suivante.
+
+## 4. Clôturer
+- `etat_court.py ecrire --en-cours "<ce qui est en cours, la prochaine étape>"`.
+- Page de suivi republiée (`_commun.md`), `pilotage.py sauvegarder`.
+- `python3 .claude/decupler-seo/scripts/autopilote.py cloture` : corrige chaque
+  point signalé avant de pousser.
+- Commit, push, PR selon `autonomie.fusion_pr` (`valider` : PR ouverte, action
+  « relire et fusionner » ; `auto` : fusion quand les contrôles sont verts).
+- Dernier message : 5 lignes au plus. Fait, chiffres de la semaine comparés à la
+  précédente, phase, ce qui attend une validation (avec liens), prochaine étape.

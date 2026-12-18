@@ -11,6 +11,10 @@
   suivante. Une synchro refusée devient une remontée, jamais un forçage.
 - **Autopilote, remontée** : un skill `projet-*` créé ou bien changé dans la semaine
   va dans `memoire/a-remonter.md` ; master l'intègre par une PR sur decupler-seo.
+- **La routine d'autopilote devient un fichier de méthode** (`routines/autopilote.md`,
+  synchronisé dans `.claude/decupler-seo/routines/`). Avant, elle était copiée une fois
+  dans le projet et ne recevait plus aucune amélioration. Le fichier du projet ne
+  garde que les spécificités du site et renvoie à la version commune.
 - **Challenge de la SERP sur chaque page créée ou refaite** : `seo-benchmark` avant,
   battre la meilleure du top 5 sur au moins 5 axes avec preuves, sinon la page ne
   part pas ; `seo-veille-qualite` refait l'exercice chaque mois sur les pages en ligne.

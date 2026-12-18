@@ -155,7 +155,7 @@ class TestStructureDuSocle(unittest.TestCase):
             noms |= {p["nom"], p["depot"].split("/")[1]}
         trouves = []
         for dossier in ("skills", "agents", "commands", "docs", "templates", "modele-projet", "scripts",
-                        "evals", "hooks", "config", "schema"):
+                        "evals", "hooks", "config", "schema", "routines"):
             for f in (RACINE / dossier).rglob("*"):
                 if not f.is_file() or f.suffix not in {".md", ".py", ".json", ".yml", ".html", ".txt"}:
                     continue

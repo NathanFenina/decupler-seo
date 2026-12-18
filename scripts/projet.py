@@ -44,7 +44,7 @@ PREFIXE_PROJET = "projet-"
 JETON = "${CLAUDE_PLUGIN_ROOT}"
 
 # Ressources de la méthode copiées sous .claude/decupler-seo/.
-RESSOURCES = ("scripts", "schema", "templates", "config", "hooks", "docs")
+RESSOURCES = ("scripts", "schema", "templates", "config", "hooks", "docs", "routines")
 
 
 # ─── Utilitaires ──────────────────────────────────────────────────
