@@ -44,8 +44,8 @@ class TestPlan(unittest.TestCase):
         self.assertEqual(qw["pages"], ["/a"])
         self.assertNotIn("mensuel", etapes)
 
-    def test_premier_mercredi_ajoute_le_mensuel(self):
-        t = ap.taches("croissance", R, site(300, []), dt.date(2027, 1, 6), 2)
+    def test_premier_passage_du_mois_ajoute_le_mensuel(self):
+        t = ap.taches("croissance", R, site(300, []), dt.date(2027, 1, 1), 2)
         m = next(x for x in t if x["etape"] == "mensuel")
         self.assertIn("2026-12", m["quoi"])
         self.assertIn("pipeline.py", m["quoi"])

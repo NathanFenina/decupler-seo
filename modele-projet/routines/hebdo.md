@@ -1,4 +1,4 @@
-# Hebdo — le mercredi
+# Hebdo — le vendredi
 
 La seule routine du projet quand il tourne au rythme hebdomadaire. Elle fait
 en un passage ce que faisaient la veille, l'optimisation, le contenu et le
@@ -16,7 +16,7 @@ conclusions entrent dans `memoire/apprentissages.md` et la routine les lit avant
 de proposer quoi que ce soit (un type de modification qui « nuit souvent » ici
 n'est plus proposé sans raison écrite).
 
-**Le premier mercredi du mois**, en plus : skill `seo-veille-qualite` — relire
+**Le premier vendredi du mois**, en plus : skill `seo-veille-qualite` — relire
 jusqu'à 10 pages publiées face à la SERP du moment, les noter sur la grille de
 100 points (`veille_qualite.py ajouter`), corriger les plus faibles hors mesure,
 puis `veille_qualite.py correler` pour vérifier que la grille prédit les gains.
@@ -29,7 +29,7 @@ humain qui décide. Les URL à demander à la main vont dans le bilan.
 
 ## 2 ter. Qualité et apprentissage (SOP 18)
 
-- `relecture.py etat --depuis <mercredi dernier>` : chaque page publiée a une relecture au-dessus
+- `relecture.py etat --depuis <vendredi dernier>` : chaque page publiée a une relecture au-dessus
   du seuil ; une page « à remonter » va dans « À décider ».
 - `retours.py a-reinjecter` puis `retours.py injecter --tout` ; `retours.py repetes --ecrire`.
 - `etat_court.py ecrire --en-cours "…"` en toute fin de routine.
@@ -49,7 +49,7 @@ une ligne de `memoire/decisions.md` si c'est une décision. Remplace ensuite
 l'étiquette par `#traite` suivie du lien vers ce que tu as créé. Un
 `#fait-client` ne va dans `memoire/faits.md` qu'avec sa source et sa date.
 
-## 4. Le premier mercredi du mois, en plus
+## 4. Le premier vendredi du mois, en plus
 Le rapport du mois écoulé (skill `seo-cycle`, mode rapport) et les propositions
 du mois (`pilotage.py donnees`, `proposer`, `injecter`).
 Suivi mensuel (skill `seo-suivi-mensuel`) : `suivi.py positions`, `suivi.py prompts`

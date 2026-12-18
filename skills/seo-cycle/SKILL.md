@@ -56,7 +56,7 @@ fournir pour la version chiffrée. Aucun chiffre inventé.
    le dire dans le journal de run et s'arrêter** — on ne pilote pas à
    l'aveugle.
 
-## Mode hebdo — le mercredi, la routine par défaut
+## Mode hebdo — le vendredi, la routine par défaut
 
 Un seul passage par semaine fait le travail des quatre modes ci-dessous, dans
 cet ordre, et le consigne dans la page de suivi (skill `seo-pilotage`) :
@@ -72,7 +72,7 @@ cet ordre, et le consigne dans la page de suivi (skill `seo-pilotage`) :
    avec `--attend` : elle remonte dans « À décider ».
 4. **Sans action validée** : le travail automatique du mode optimisation.
    Aucune page neuve sans action validée.
-5. **Premier mercredi du mois** : le mode rapport, puis les propositions du
+5. **Premier vendredi du mois** : le mode rapport, puis les propositions du
    mois (`pilotage.py proposer` et `injecter`).
 5 bis. **Qualité et apprentissage** (SOP 18) : chaque page publiée cette semaine a sa
    relecture au-dessus du seuil (`relecture.py etat --depuis <date>` : aucune « à corriger »

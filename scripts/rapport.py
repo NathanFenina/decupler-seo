@@ -107,7 +107,7 @@ def bilan_journal(journal: list[dict], mois: str) -> dict:
                               for l in mesurees if l["verdict"] == "perte"]}
 
 
-JOUR_HEBDO = 2  # mercredi (calendar : lundi = 0)
+JOUR_HEBDO = 4  # vendredi (calendar : lundi = 0)
 BRANCHE_RUN = re.compile(r"(?:^|/)(hebdo|veille|optimisation|contenu|rapport)[-/](\d{4}-\d\d-\d\d)$")
 
 
@@ -147,7 +147,7 @@ def bilan_runs(noms: list[str], mois: str) -> dict:
     jours = calendar.monthrange(a, mm)[1]
     if compte.get("hebdo") and not compte.get("veille"):
         # Rythme hebdo : un passage par semaine, le jour où la routine tourne
-        # (déduit des passages trouvés ; mercredi par défaut), au lieu d'une veille par jour.
+        # (déduit des passages trouvés ; vendredi par défaut), au lieu d'une veille par jour.
         jours_semaine = Counter(calendar.weekday(a, mm, j) for j in jours_hebdo.elements())
         jour = jours_semaine.most_common(1)[0][0] if jours_semaine else JOUR_HEBDO
         attendus = sum(1 for j in range(1, jours + 1) if calendar.weekday(a, mm, j) == jour)

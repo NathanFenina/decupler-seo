@@ -43,7 +43,7 @@ La page est un programme sur plusieurs mois : synthèse (chiffres du dernier
 bilan, décisions urgentes, avancement par chantier), à décider (bloqué, puis à
 valider par chantier), roadmap chantier × mois, plan d'actions filtrable,
 backlinks (`liens`) et reporting mois par mois. Le mois d'une action est son
-`mois_cible` s'il existe, sinon son `mois`. Chaque mercredi, la routine hebdo y
+`mois_cible` s'il existe, sinon son `mois`. Chaque vendredi, la routine hebdo y
 écrit la semaine.
 
 Une action validée n'est jamais reproposée ni écrasée : l'injection ajoute les

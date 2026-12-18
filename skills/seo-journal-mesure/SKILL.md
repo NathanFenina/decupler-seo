@@ -135,7 +135,7 @@ réécriture de section et contenu → `seo-optimisation-onpage`, FAQ → `seo-f
 le lit avant de proposer. Si `apprentissage.skill_projet` est renseigné dans la config, la
 règle entre aussi dans la section « Règles apprises » de ce skill `projet-*` (remplacée à
 chaque bilan, jamais empilée). Une même règle sur au moins deux sites remonte dans la
-méthode (routine de master du mercredi).
+méthode (routine de master du vendredi).
 
 **Mesurer avant de conclure** : tant que `journal.py en-mesure --url <url>` rend 1, on ne
 tire aucune conclusion sur la page et on n'y touche pas.

@@ -29,7 +29,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/indexation.py" suivre            # à par
 ```
 
 En automatique : `indexation.py auto` lit le sitemap et annonce les pages
-dont le `lastmod` est récent ; la routine du mercredi lance `auto`
+dont le `lastmod` est récent ; la routine du vendredi lance `auto`
 puis `suivre`, qui **remonte le constat dans `rapports/a-valider.md`** du
 projet, regroupé par cause avec une proposition. Rien n'est décidé seul.
 

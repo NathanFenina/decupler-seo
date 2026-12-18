@@ -99,8 +99,10 @@ def quick_wins(m: dict, seuil_page: int = 100) -> list[dict]:
     return [p for p in pages_jugeables(m, seuil_page) if 4 <= p.get("position", 99) <= 20][:10]
 
 
-def premier_mercredi(jour: dt.date) -> bool:
-    return jour.weekday() == 2 and jour.day <= 7
+def premier_passage_du_mois(jour: dt.date) -> bool:
+    """La routine est hebdomadaire : un seul de ses passages tombe du 1er au 7,
+    quel que soit le jour choisi (vendredi par défaut depuis la 3.24.0)."""
+    return jour.day <= 7
 
 
 def taches(phase: str, r: dict, m: dict, jour: dt.date, echeances: int) -> list[dict]:
@@ -155,7 +157,7 @@ def taches(phase: str, r: dict, m: dict, jour: dt.date, echeances: int) -> list[
             {"etape": "fraicheur", "quoi": "Rafraîchir les pages clés dont les faits datent de plus de 6 mois",
              "niveau": a["publication"]},
         ]
-    if premier_mercredi(jour):
+    if premier_passage_du_mois(jour):
         mois = (jour.replace(day=1) - dt.timedelta(days=1)).strftime("%Y-%m")
         t += [
             {"etape": "mensuel", "quoi": f"suivi.py positions ; suivi.py prompts --repetitions 3 ; ga4.py mensuel --mois {mois} ; "

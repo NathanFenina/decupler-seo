@@ -108,7 +108,7 @@ def ajouter_a_remonter(date: str, regle: str, origine: str) -> None:
     if not f.is_file():
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text("# À remonter : ce que ce projet a appris et qui vaut pour tous\n\n"
-                     "Lu par la routine de master le mercredi. Une ligne par règle, sans nom de client "
+                     "Lu par la routine de master le vendredi. Une ligne par règle, sans nom de client "
                      "ni chiffre.\n\n| Date | Règle ou amélioration | Origine | Statut |\n|---|---|---|---|\n",
                      encoding="utf-8")
     if regle in f.read_text(encoding="utf-8"):

@@ -91,7 +91,7 @@ Vérifier avant le premier push que `.env` n'est pas suivi :
 
 ## 4. Les routines
 
-Suivre `ROUTINES.md`, généré dans le projet : une routine hebdo (le mercredi), un
+Suivre `ROUTINES.md`, généré dans le projet : une routine hebdo (le vendredi), un
 environnement cloud dédié dont le réseau autorise le domaine du projet, et
 uniquement les connecteurs utiles.
 

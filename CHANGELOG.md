@@ -1,5 +1,22 @@
 # Journal des versions
 
+## 3.24.0 — routines le vendredi, méthode qui circule dans les deux sens, challenge de la SERP
+
+- **Le vendredi** remplace le mercredi pour toutes les routines hebdomadaires
+  (modèle de projet, skills, SOP, docs). Le travail mensuel ne dépend plus du jour :
+  `autopilote.py` le déclenche au premier passage du mois (du 1er au 7).
+- **Autopilote, étape « méthode commune à jour »** : chaque semaine, le site clone
+  decupler-seo et lance `projet.py sync` puis `completer`. Ce qu'un site a appris et
+  qui a été intégré à la méthode arrive ainsi chez tous les autres la semaine
+  suivante. Une synchro refusée devient une remontée, jamais un forçage.
+- **Autopilote, remontée** : un skill `projet-*` créé ou bien changé dans la semaine
+  va dans `memoire/a-remonter.md` ; master l'intègre par une PR sur decupler-seo.
+- **Challenge de la SERP sur chaque page créée ou refaite** : `seo-benchmark` avant,
+  battre la meilleure du top 5 sur au moins 5 axes avec preuves, sinon la page ne
+  part pas ; `seo-veille-qualite` refait l'exercice chaque mois sur les pages en ligne.
+- `ROUTINES.md` : l'autopilote se lance par un déclencheur à session neuve, généré
+  depuis le registre de master.
+
 ## 3.23.0 — autopilote : la phase du site décide du travail, une session neuve par semaine
 
 Constat sur deux sites suivis : des centaines de retouches journalisées (title,

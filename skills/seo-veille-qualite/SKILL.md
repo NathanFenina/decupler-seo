@@ -5,7 +5,7 @@ description: >
   sur 100 (intention, valeur et gap sémantique, concurrence, GEO, on-page),
   historique des scores, pages les plus faibles d'abord, corrélation avec les
   mesures J+28. Déclencher sur « veille qualité », « relire mes pages », « quelles
-  pages améliorer », et le premier mercredi du mois. Pas pour une page neuve →
+  pages améliorer », et le premier vendredi du mois. Pas pour une page neuve →
   seo-benchmark ; pas pour élaguer → seo-audit-contenu.
 ---
 

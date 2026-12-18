@@ -21,7 +21,7 @@ sans ce qui est hors des règles :
   humain décide (enrichir, mailler, sortir du sitemap, restaurer une 404) ;
 - `auto` lit le sitemap du site et annonce les URL dont la date de
   modification (`lastmod`) est récente, sans état à commiter ; la routine
-  du mercredi le lance.
+  du vendredi le lance.
 
 Ce que le script ne fait pas, volontairement : appeler l'Indexing API de
 Google. Elle est réservée aux offres d'emploi (JobPosting) et aux vidéos en

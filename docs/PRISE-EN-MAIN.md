@@ -7,7 +7,7 @@ Cochez au fur et à mesure.
 - **Parcours 1 · 15 minutes** : le plugin sur votre poste, un premier
   résultat sur votre site.
 - **Parcours 2 · 1 heure** : votre premier projet piloté (un site, sa
-  mémoire, sa routine du mercredi).
+  mémoire, sa routine du vendredi).
 
 Vous êtes prestataire sur un projet existant ? Allez directement au
 [Parcours 3](#parcours-3--rejoindre-un-projet-en-tant-que-prestataire).
@@ -133,10 +133,10 @@ Dans Settings › Secrets and variables › Actions, ajoutez `GSC_SA_JSON`,
 « Indexation automatique » annonce chaque jour les pages publiées ou
 modifiées.
 
-### ☐ 4. Créer la routine du mercredi
+### ☐ 4. Créer la routine du vendredi
 
 Sur https://claude.ai/code/routines → New routine → Cloud, avec ce dépôt
-seulement, le mercredi à 7 h 07 (décalez de 5 minutes d'un projet à l'autre),
+seulement, le vendredi à 7 h 07 (décalez de 5 minutes d'un projet à l'autre),
 et ce prompt, tel quel :
 
 ```
@@ -146,14 +146,14 @@ instructions à jour avec `git show origin/main:routines/hebdo.md` et suis-les
 ```
 
 Détail des réglages (réseau, clés) : `ROUTINES.md` du projet.
-**Vous devez voir**, le mercredi, une PR « hebdo » et un journal
+**Vous devez voir**, le vendredi, une PR « hebdo » et un journal
 `rapports/runs/<date>-hebdo.md`.
 
 ### ☐ 5. Votre semaine
 
 - **Lundi, 10 minutes** : fusionner la PR de méthode s'il y en a une ;
   déposer les retours du client dans `notes/` avec `#a-traiter`.
-- **Mercredi, 20 minutes** : lire la page de suivi, valider ou refuser ce qui
+- **Vendredi, 20 minutes** : lire la page de suivi, valider ou refuser ce qui
   est « À décider », lire `rapports/a-valider.md` (dont le constat
   d'indexation), fusionner ce qui attend un humain.
 

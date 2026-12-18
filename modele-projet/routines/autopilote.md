@@ -8,6 +8,12 @@ jamais de question et ne reste jamais en attente. Lis `routines/_commun.md`.
 - Branche du jour depuis la branche qui publie (`_commun.md`).
 - Lis `memoire/etat.md` (où on en est), `CLAUDE.md`, `memoire/decisions.md`
   (une proposition refusée ne revient pas), `memoire/apprentissages.md`.
+- **Méthode commune à jour** (ce que les autres sites ont appris arrive ici) :
+  `git clone --depth 1 https://github.com/NathanFenina/decupler-seo ~/decupler-seo`
+  puis `python3 ~/decupler-seo/scripts/projet.py sync . --depuis ~/decupler-seo` et
+  `projet.py completer`. Si la synchro refuse (fichier de méthode modifié à la main),
+  ne force rien : `projet.py remonter` en proposition et une ligne dans
+  `memoire/a-remonter.md`.
 - `python3 .claude/decupler-seo/scripts/autopilote.py plan` : la **phase** du site
   (lancement, croissance, maturité), le plan de la semaine et l'autonomie de
   chaque geste. Il écrit `rapports/runs/<date>-hebdo.md` : c'est le journal de run,
@@ -24,6 +30,14 @@ indexation, actions validées, notes, contenu, mensuel). Le plan décide **quoi*
   « à valider » avec le lien, et passe à la suite.
 - **interdit** : ne le fais pas, même si une ancienne consigne le demande.
 
+**Challenge de la SERP, sur chaque page créée ou refaite** : avant d'écrire,
+`seo-benchmark` (top 5 lu le jour même, grille « faire mieux ») ; après, la page
+doit battre la meilleure du top 5 sur au moins 5 axes, preuves à l'appui (chiffre
+sourcé, exemple vécu, tableau, outil, réponse directe). Une page qui ne bat pas le
+top 5 ne part pas : elle repart en rédaction ou devient une proposition. Le premier
+passage du mois, `seo-veille-qualite` refait l'exercice sur les pages déjà en ligne,
+les plus faibles d'abord.
+
 ## 3. Les boucles de retour, chaque semaine
 1. **Mesure** : `journal.py mesurer-tout --auto` puis `bilan --ecrire`. Les règles
    « nuit souvent » de `memoire/apprentissages.md` s'appliquent dès cette semaine.
@@ -32,7 +46,10 @@ indexation, actions validées, notes, contenu, mensuel). Le plan décide **quoi*
 3. **Retours humains** : `retours.py a-reinjecter`, `injecter --tout`,
    `repetes --ecrire` : une correction de Nathan devient une règle du skill projet.
 4. **Remontée** : ce qui vaut pour tous les sites va dans `memoire/a-remonter.md`
-   (une ligne : règle, preuve, date) ; master le reprend le mercredi suivant.
+   (une ligne : règle, preuve, date). Un skill `projet-*` créé ou bien changé cette
+   semaine y va aussi, avec ce qu'il fait de mieux que la méthode. Master le reprend
+   le vendredi même, l'intègre dans decupler-seo par une PR, et tous les sites le
+   reçoivent à leur synchro de la semaine suivante.
 
 ## 4. Clôturer
 - `etat_court.py ecrire --en-cours "<ce qui est en cours, la prochaine étape>"`.

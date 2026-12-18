@@ -14,7 +14,7 @@
 
 **Quand** : Après chaque publication, et chaque semaine pour les pages importantes.
 
-**Dis à Claude** : « Annonce les pages publiées aujourd'hui » (juste après une mise en ligne), puis le mercredi : « Suis l'indexation et donne-moi les URL à demander. »
+**Dis à Claude** : « Annonce les pages publiées aujourd'hui » (juste après une mise en ligne), puis le vendredi : « Suis l'indexation et donne-moi les URL à demander. »
 
 ## Étapes
 
@@ -33,7 +33,7 @@
 
 - **À chaque mise en ligne** : la routine qui publie lance `indexation.py annoncer <URL…>` juste après. Site déployé à la main (FTP) : l'ajouter à la fin du script de déploiement.
 - Il n'y a plus de workflow GitHub quotidien : sans clé IndexNow ni accès Search Console dans le dépôt, il ne faisait rien et envoyait un e-mail d'échec chaque nuit.
-- **Chaque mercredi** (routine `hebdo`) : `indexation.py auto` puis `suivre`. Ce qui n'est toujours pas indexé est regroupé par cause dans `rapports/a-valider.md`, avec une proposition par groupe. Le script ne décide rien : enrichir, mailler, sortir du sitemap ou restaurer une page reste une décision humaine, dans le projet concerné.
+- **Chaque vendredi** (routine `hebdo`) : `indexation.py auto` puis `suivre`. Ce qui n'est toujours pas indexé est regroupé par cause dans `rapports/a-valider.md`, avec une proposition par groupe. Le script ne décide rien : enrichir, mailler, sortir du sitemap ou restaurer une page reste une décision humaine, dans le projet concerné.
 - **Sur WordPress**, l'extension `templates/wordpress/plugins/seo-indexnow/` prévient IndexNow à chaque publication, comme Rank Math.
 
 ## Pièges
