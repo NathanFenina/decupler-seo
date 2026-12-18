@@ -88,6 +88,29 @@ def lien_masque(url: str | None) -> bool:
     return (u.hostname or "").endswith("google.com") and u.path.startswith("/goto")
 
 
+def url_du_goto(url: str | None) -> str:
+    """L'adresse cible quand le lien masqué la porte en paramètre (google.com/goto?url=… ou ?q=…)."""
+    from urllib.parse import parse_qs
+    q = parse_qs(urlparse(url or "").query)
+    for cle in ("url", "q"):
+        v = (q.get(cle) or [""])[0]
+        if v.startswith("http") and not lien_masque(v):
+            return v
+    return ""
+
+
+def url_repond(url: str) -> bool:
+    """Vrai si l'adresse répond 200 après redirections : un fil d'Ariane reconstruit mène souvent à une 404
+    (libellés « Formations › IA » pris pour des dossiers), vu deux fois le même jour sur un projet."""
+    import urllib.request
+    try:
+        r = urllib.request.Request(url, method="GET", headers={"User-Agent": "Mozilla/5.0 (decupler-seo)"})
+        with urllib.request.urlopen(r, timeout=12) as rep:
+            return rep.status == 200
+    except Exception:
+        return False
+
+
 def url_du_fil(fil: str) -> str:
     """L'URL reconstruite depuis le fil d'Ariane (« https://site.fr › dossier › page »), si elle n'est pas tronquée."""
     morceaux = [m.strip() for m in fil.split("›")]
@@ -151,7 +174,14 @@ def lire_serp(resultats: list[dict]) -> dict:
             if t == "organic":
                 url, fil = it.get("url"), it.get("breadcrumb") or ""
                 if lien_masque(url):  # Google masque certains liens (google.com/goto) : le fil d'Ariane garde le site
-                    organique.append({"rang": it.get("rank_group"), "url": url_du_fil(fil), "masque": True,
+                    cible = url_du_goto(url)
+                    if not cible:
+                        cible = url_du_fil(fil)
+                        if cible and "/" in cible.split("://", 1)[-1].rstrip("/") and not url_repond(cible):
+                            cible = ""  # fil reconstruit en 404 : on laisse demasquer() chercher l'URL connue
+                    if cible and not cible.startswith(("http://", "https://")):
+                        cible = ""
+                    organique.append({"rang": it.get("rank_group"), "url": cible, "masque": not url_du_goto(url),
                                       "domaine": domaine(fil.split(" ")[0]) or "",
                                       "titre": it.get("title") or "", "description": it.get("description") or ""})
                     continue
