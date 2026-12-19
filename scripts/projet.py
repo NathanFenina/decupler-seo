@@ -671,6 +671,84 @@ def registre(args) -> int:
     return 0
 
 
+def projets_locaux(racine: Path) -> list[tuple[dict, Path]]:
+    """Projets du registre, avec le dossier où chacun est cloné sous `racine` (nom du dépôt)."""
+    chemin = RACINE_METHODE / REGISTRE
+    projets = json.loads(chemin.read_text(encoding="utf-8")).get("projets", []) if chemin.is_file() else []
+    return [(e, racine / e["depot"].rstrip("/").split("/")[-1].removesuffix(".git")) for e in projets]
+
+
+def en_attente_de_remontee(projet: Path) -> tuple[list[str], int]:
+    """Fichiers de méthode modifiés dans le projet, et lignes « à remonter » de memoire/a-remonter.md."""
+    manifeste = lire_manifeste(projet)
+    modifies = [rel for rel, e in manifeste["fichiers"].items()
+                if (projet / rel).is_file() and empreinte(projet / rel) != e]
+    notes = projet / "memoire" / "a-remonter.md"
+    lignes = 0
+    if notes.is_file():
+        lignes = sum(1 for l in notes.read_text(encoding="utf-8").splitlines()
+                     if l.startswith("|") and l.rstrip().rstrip("|").strip().endswith("à remonter"))
+    return modifies, lignes
+
+
+def circuit(args) -> int:
+    """Les deux sens du circuit, pour tous les projets clonés sous un même dossier.
+
+    Vers le bas : version embarquée face à la méthode de référence.
+    Vers le haut : fichiers de méthode modifiés dans le projet et règles notées « à remonter ».
+    """
+    racine = Path(args.racine).expanduser().resolve()
+    reference = version_de(RACINE_METHODE)
+    print(f"\n  Méthode de référence : {reference}   (clones cherchés dans {racine})\n")
+    print(f"  {'Projet':<26} {'Embarquée':<18} {'Vers le bas':<16} Vers le haut")
+    a_sync = a_remonter = 0
+    for entree, dossier in projets_locaux(racine):
+        nom = entree.get("nom", entree["depot"])
+        if not (dossier / DOSSIER_EMBARQUE).is_dir():
+            print(f"  {nom:<26} {'non cloné':<18} {'?':<16} ?")
+            continue
+        version = lire_manifeste(dossier)["version"] or "aucune"
+        bas = "✓ à jour" if version == reference else "→ sync"
+        a_sync += 0 if version == reference else 1
+        modifies, lignes = en_attente_de_remontee(dossier)
+        haut = []
+        if modifies:
+            haut.append(f"{len(modifies)} fichier(s) modifié(s) → remonter")
+        if lignes:
+            haut.append(f"{lignes} règle(s) dans a-remonter.md")
+        a_remonter += 1 if haut else 0
+        print(f"  {nom:<26} {version:<18} {bas:<16} {' ; '.join(haut) or '✓ rien'}")
+    print(f"\n  {a_sync} projet(s) à synchroniser : python3 scripts/projet.py sync-tous --racine {racine}")
+    print(f"  {a_remonter} projet(s) avec des choses à remonter : projet.py remonter <dossier> --simuler,")
+    print("  puis reporter dans la méthode les règles de memoire/a-remonter.md (sans nom de client) et passer")
+    print("  leur statut à « remontée le AAAA-MM-JJ ».\n")
+    return 0
+
+
+def sync_tous(args) -> int:
+    """Synchronise la méthode de ce dépôt dans tous les projets du registre clonés sous `racine`.
+
+    Ne commite rien : chaque projet a sa branche de travail et ses règles de publication.
+    """
+    racine = Path(args.racine).expanduser().resolve()
+    bilan = []
+    for entree, dossier in projets_locaux(racine):
+        nom = entree.get("nom", entree["depot"])
+        if not (dossier / DOSSIER_EMBARQUE).is_dir():
+            bilan.append((nom, "non cloné, ignoré"))
+            continue
+        print(f"\n── {nom} ({dossier})")
+        code = synchroniser(dossier, RACINE_METHODE, forcer=False, simuler=args.simuler)
+        bilan.append((nom, "✓ synchronisé" + (" (simulation)" if args.simuler else "") if code == 0
+                      else "✗ refusé : fichier de méthode modifié, `projet.py remonter` d'abord"))
+    print("\n  Bilan")
+    for nom, etat in bilan:
+        print(f"    {nom:<26} {etat}")
+    print("\n  Reste à faire dans chaque projet synchronisé : commit sur sa branche de travail et push"
+          "\n  (ou PR puis fusion quand la branche principale déploie).\n")
+    return 1 if any(e.startswith("✗") for _, e in bilan) else 0
+
+
 def derniere_publiee() -> str:
     try:
         sortie = subprocess.run(["git", "ls-remote", DEPOT_DEFAUT, "HEAD"], capture_output=True,
@@ -717,6 +795,12 @@ def main() -> int:
 
     sp.add_parser("registre", help="version de la méthode dans chaque projet de projets.json")
 
+    ci = sp.add_parser("circuit", help="les deux sens du circuit pour tous les projets clonés sous un dossier")
+    ci.add_argument("--racine", default="..", help="dossier qui contient les clones des projets")
+    st = sp.add_parser("sync-tous", help="synchroniser la méthode dans tous les projets clonés sous un dossier")
+    st.add_argument("--racine", default="..", help="dossier qui contient les clones des projets")
+    st.add_argument("--simuler", action="store_true", help="montrer sans écrire")
+
     c = sp.add_parser("completer", help="ajouter à un projet existant les nouveaux fichiers du gabarit")
     c.add_argument("dossier")
     c.add_argument("--depuis", help="dossier ou URL git de decupler-seo")
@@ -747,6 +831,10 @@ def main() -> int:
         return registre(args)
     if args.commande == "completer":
         return completer(args)
+    if args.commande == "circuit":
+        return circuit(args)
+    if args.commande == "sync-tous":
+        return sync_tous(args)
     if args.commande == "remonter":
         return remonter(args)
     return statut(args)

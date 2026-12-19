@@ -63,6 +63,18 @@ def test_analyse_de_page_et_leads():
     assert len(leads) == 1 and leads[0]["custom_variables"]["accroche"] == "Il manque X."
 
 
+def test_un_seul_lead_par_contact():
+    cibles = [{"url": f"https://site.fr/p{i}", "domaine": "site.fr", "statut": "prete", "accroche": "a",
+               "score": s} for i, s in ((1, "3"), (2, "9.5"), (3, "4"))]
+    cibles.append({"url": "https://autre.fr/x", "domaine": "autre.fr", "statut": "prete", "accroche": "b", "score": 1})
+    contacts = {"site.fr": "Redac@site.fr", "https://site.fr/p1": "redac@site.fr", "autre.fr": "c@autre.fr"}
+    leads = h.leads_instantly(cibles, contacts)
+    assert len(leads) == 2
+    assert {l["website"] for l in leads} == {"https://site.fr/p2", "https://autre.fr/x"}
+    ecartees = h.doublons_de_contact(cibles, contacts, leads)
+    assert ecartees == {"https://site.fr/p1": "https://site.fr/p2", "https://site.fr/p3": "https://site.fr/p2"}
+
+
 def test_pages_contact():
     texte = '<a href="/contactez-nous">x</a> [Mentions](https://blog.fr/mentions-legales) <a href="https://autre.fr/contact">'
     pages = h.pages_contact("https://blog.fr/top-10", texte)

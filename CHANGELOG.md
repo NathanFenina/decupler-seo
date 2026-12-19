@@ -1,5 +1,33 @@
 # Journal des versions
 
+## 3.27.0 — guides piliers, plateformes d'avis, circuit entre dépôts
+
+- **Skill `geo-guides-piliers`** : manifeste, étude originale et guides satellites, comme un
+  système. Pour chacun : quand le faire, recherche, plan type, preuves, longueur, liens. Six
+  obligations pour tout pilier et toute étude : version Markdown publiée et listée dans `llms.txt`,
+  données brutes et script publiés, date de mise à jour et revue trimestrielle planifiée, un lien
+  source par chiffre, FAQ et ordre de lecture, au moins 3 visuels utiles. JSON-LD `Dataset` pour les
+  données ouvertes. Portes de qualité, liens retour, indexation, J+28.
+- **Skill `geo-avis-plateformes`** renforcé : plateformes par type d'activité, cadence de collecte,
+  quatre modèles de demande, réponse à chaque avis (72 h négatif, 7 jours positif), seuils d'alerte.
+  **SOP 21 « Tenir les plateformes d'avis »**.
+- **SOP 20 « Le circuit entre dépôts »** : ce qui remonte d'un projet vers la méthode, ce qui
+  redescend vers tous les projets, et comment.
+- **`projet.py circuit --racine <dossier>`** : pour tous les projets du registre clonés au même
+  endroit, version embarquée face à la référence (vers le bas), fichiers de méthode modifiés et
+  règles « à remonter » (vers le haut).
+- **`projet.py sync-tous --racine <dossier> [--simuler]`** : synchronise la méthode dans tous ces
+  projets d'un coup, sans rien commiter.
+- **Règle commune 21 bis** : tout changement visible sur le site de l'agence se montre au
+  propriétaire (capture avant/après ou lien), le jour même.
+- **`hors_site.py instantly`** : un seul lead par e-mail. Quand une adresse couvre plusieurs pages,
+  la page au meilleur score part en campagne ; les autres restent « prete » avec la note « même
+  contact que <url> » pour la campagne suivante. La simulation affiche le nombre de contacts uniques.
+- Descriptions de cinq skills raccourcies pour tenir le budget global.
+
+**Prochain lot** : alerte hebdomadaire dans le suivi des prompts quand un concurrent prend la
+place de la marque sur un prompt suivi (même page lue).
+
 ## 3.26.1 — webinaire avec le client, mode d'emploi de l'agent hors-site
 
 - **SOP 19 « Lancer l'agent hors-site »** : qui fait quoi (l'agent prépare, un humain lance), la

@@ -1,12 +1,11 @@
 ---
 name: seo-cartographie
 description: >
-  Tient la cartographie du site : pour chaque page, un mot-clé principal et un
-  prompt principal, suivis chaque mois (position, citation par les IA,
+  Tient la cartographie du site : pour chaque page, un mot-clé principal et
+  un prompt principal, suivis chaque mois (position, citation par les IA,
   action), avec alerte de cannibalisation et export Notion. Déclencher sur «
-  cartographie », « mot-clé principal », « prompt principal », « keyword
-  mapping », « quelle page vise quoi ». Pas pour le crawl de l'architecture →
-  seo-crawl-architecture.
+  cartographie », « mot-clé principal », « prompt principal », « quelle page
+  vise quoi ». Pas pour le crawl de l'architecture → seo-crawl-architecture.
 ---
 
 # La cartographie — une page, un mot-clé, un prompt

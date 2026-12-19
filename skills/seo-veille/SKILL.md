@@ -3,10 +3,9 @@ name: seo-veille
 description: >
   Surveillance continue d'un site (positions, indexation, erreurs, Core Web
   Vitals, liens perdus, mises à jour Google, concurrents) avec alerte et
-  diagnostic ; veille vidéo par transcription YouTube. Déclencher sur « veille
-  », « surveille mon site », « préviens-moi si », « chaque matin », « alerte
-  », « check quotidien », « dernières vidéos de », « transcription YouTube ».
-  Pour une chute déjà constatée → seo-traffic-drop.
+  diagnostic ; veille vidéo YouTube. Déclencher sur « veille », « surveille
+  mon site », « préviens-moi si », « alerte », « dernières vidéos de », «
+  transcription YouTube ». Pour une chute déjà constatée → seo-traffic-drop.
 ---
 
 # Veille — détecter avant que ça coûte

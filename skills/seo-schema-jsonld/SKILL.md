@@ -5,7 +5,7 @@ description: >
   page, socle Organization + WebSite identique partout, nœuds par type de
   page, identité de l'organisation, pièges et dépréciations Google, contrôle
   par schema_validate.py. Déclencher sur « schema », « données structurées »,
-  « JSON-LD », « rich results », « @graph », « vérifie mon JSON-LD ». Pour les
+  « JSON-LD », « rich results », « @graph », « valide ». Pour les
   seuls faits et entités → seo-entites-triplets.
 ---
 

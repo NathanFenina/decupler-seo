@@ -70,6 +70,11 @@ partie. Une règle nouvelle entre ici par une remontée (`projet.py remonter`), 
     d'indexation manuelles.
 21. **Réponses de fin de tâche** : une seule liste numérotée, pour qu'on puisse répondre point par
     point.
+21 bis. **Tout changement visible sur le site de l'agence se montre au propriétaire** (remontée du
+    19/12/2026) : capture avant/après ou lien direct vers la page en ligne, dans la réponse de fin de
+    tâche, le jour même. Une page publiée, un bloc modifié, une méta changée : on montre, on ne se
+    contente pas de dire que c'est fait. Pour les sites clients, la même règle vaut avec le client
+    quand `memoire/decisions.md` le demande.
 
 ## Apprendre et garder la mémoire courte
 

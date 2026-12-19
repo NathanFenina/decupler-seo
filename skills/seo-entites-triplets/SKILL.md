@@ -5,7 +5,7 @@ description: >
   objet, entités reliées à Wikidata par about / mentions / sameAs, une seule
   valeur par fait sur tout le site (registre memoire/entites.csv et
   triplets.csv, contrôle par script). Déclencher sur « triplets », « entités
-  », « knowledge graph », « contradictions entre pages », « Wikidata », « QID
+  », « contradictions entre pages », « Wikidata », « QID
   ». Pas pour le graphe JSON-LD complet → seo-schema-jsonld.
 ---
 

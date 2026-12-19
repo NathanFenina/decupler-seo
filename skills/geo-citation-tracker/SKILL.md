@@ -1,12 +1,12 @@
 ---
 name: geo-citation-tracker
 description: >
-  Explique pourquoi une page précise n'est pas citée par ChatGPT, Perplexity,
-  Claude ou les AI Overviews alors qu'elle se classe : accès des robots IA,
-  index propre à chaque moteur (Bing pour ChatGPT), réponse directe,
-  citabilité, entités ; puis réécrit le passage. Déclencher sur « pourquoi je
-  ne suis pas cité », « ChatGPT ne cite pas ma page », « rendre cette page
-  citable ». Pas pour un audit IA du site entier → geo-visibilite-ia.
+  Explique pourquoi une page précise n'est pas citée par ChatGPT,
+  Perplexity, Claude ou les AI Overviews alors qu'elle se classe : accès des
+  robots IA, index propre à chaque moteur (Bing pour ChatGPT), réponse
+  directe, citabilité, entités ; puis réécrit le passage. Déclencher sur «
+  pourquoi je ne suis pas cité », « ChatGPT ne cite pas ma page ». Pas pour
+  un audit IA du site entier → geo-visibilite-ia.
 ---
 
 # Pourquoi cette page n'est pas citée

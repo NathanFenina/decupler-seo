@@ -5,7 +5,7 @@ description: >
   nombre et place des CTA, bannières (contact, confiance, témoignages, lead
   magnet), plan d'images, règles mobile, accessibilité et checklist avant
   publication. Déclencher sur « maquette », « gabarit », « où mettre les CTA
-  », « hero », « plan d'images », « la page ne convertit pas ». Pas pour coder
+  », « hero », « la page ne convertit pas ». Pas pour coder
   la page → seo-page-builder-html.
 ---
 

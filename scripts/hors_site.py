@@ -206,17 +206,43 @@ def pages_contact(url: str, texte: str) -> list[str]:
     return vus[:6]
 
 
+def _score(c: dict) -> float:
+    try:
+        return float(c.get("score") or 0)
+    except ValueError:
+        return 0.0
+
+
 def leads_instantly(cibles: list[dict], contacts: dict[str, str]) -> list[dict]:
-    """Les lignes prêtes (accroche écrite, contact connu) au format des leads Instantly."""
-    leads = []
+    """Les lignes prêtes (accroche écrite, contact connu) au format des leads Instantly.
+
+    Un seul lead par e-mail : quand une même adresse couvre plusieurs pages, on garde la page au
+    meilleur score. Les autres restent « prete » et serviront à la campagne suivante
+    (voir `doublons_de_contact`).
+    """
+    meilleures: dict[str, dict] = {}
     for c in cibles:
-        email = contacts.get(c["url"]) or contacts.get(c["domaine"], "")
+        email = (contacts.get(c["url"]) or contacts.get(c["domaine"], "")).strip()
         if c.get("statut") != "prete" or not email or not c.get("accroche"):
             continue
-        leads.append({"email": email, "company_name": c["domaine"], "website": c["url"],
-                      "personalization": c["accroche"],
-                      "custom_variables": {"page": c["url"], "accroche": c["accroche"]}})
-    return leads
+        cle = email.lower()
+        if cle not in meilleures or _score(c) > _score(meilleures[cle][1]):
+            meilleures[cle] = (email, c)
+    return [{"email": email, "company_name": c["domaine"], "website": c["url"],
+             "personalization": c["accroche"],
+             "custom_variables": {"page": c["url"], "accroche": c["accroche"]}}
+            for email, c in meilleures.values()]
+
+
+def doublons_de_contact(cibles: list[dict], contacts: dict[str, str], leads: list[dict]) -> dict[str, str]:
+    """Pages prêtes écartées parce que leur contact a déjà un lead : url écartée → url gardée."""
+    gardee = {l["email"].lower(): l["website"] for l in leads}
+    ecartees = {}
+    for c in cibles:
+        email = (contacts.get(c["url"]) or contacts.get(c["domaine"], "")).strip().lower()
+        if c.get("statut") == "prete" and c.get("accroche") and email in gardee and gardee[email] != c["url"]:
+            ecartees[c["url"]] = gardee[email]
+    return ecartees
 
 
 # ─── Lecture des pages et API ─────────────────────────────────────
@@ -436,12 +462,15 @@ def cmd_qualifier(a, racine: Path) -> int:
 def cmd_instantly(a, racine: Path) -> int:
     fichier = racine / "recherche" / "hors-site" / "cibles.csv"
     cibles = lire(fichier)
-    leads = leads_instantly(cibles, lire_contacts(racine))
+    contacts = lire_contacts(racine)
+    leads = leads_instantly(cibles, contacts)
+    ecartees = doublons_de_contact(cibles, contacts, leads)
     boites = [b for b in lire_liste("hors_site.boites_envoi") if b.strip()]
     plafond = int(lire_valeur("hors_site.plafond_jour") or 20)
     seq_fichier = racine / "recherche" / "hors-site" / "sequence.json"
     sequence = json.loads(seq_fichier.read_text(encoding="utf-8")) if seq_fichier.exists() else SEQUENCE_DEFAUT
-    print(f"  {len(leads)} page(s) prêtes ; boîtes d'envoi : {len(boites)} ; plafond {plafond}/jour par boîte")
+    print(f"  {len(leads)} contact(s) unique(s) ({len(leads) + len(ecartees)} page(s) prêtes, "
+          f"{len(ecartees)} gardée(s) pour la campagne suivante : même contact) ; boîtes d'envoi : {len(boites)} ; plafond {plafond}/jour par boîte")
     if not leads:
         print("  Rien à envoyer : il faut des lignes « prete » (accroche écrite et contact connu).")
         return 1
@@ -461,6 +490,8 @@ def cmd_instantly(a, racine: Path) -> int:
     for c in cibles:
         if c["url"] in urls:
             c["statut"], c["campagne"], c["maj_le"] = "en_campagne", a.campagne, dt.date.today().isoformat()
+        elif c["url"] in ecartees:
+            c["note"] = f"même contact que {ecartees[c['url']]}"
     ecrire(fichier, cibles, CHAMPS_CIBLES)
     print(f"  Campagne « {a.campagne} » créée EN BROUILLON ({cid}), {len(leads)} leads. Rien n'est parti.")
     if a.activer:

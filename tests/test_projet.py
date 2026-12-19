@@ -111,6 +111,22 @@ class TestProjet(DossierIsole):
         self.assertEqual((p / "CLAUDE.md").read_text(encoding="utf-8"), "mémoire du client")
         self.assertTrue((p / ".obsidian/app.json").is_file())
 
+    def test_circuit_et_sync_tous(self):
+        # Les clones portent le nom du dépôt du registre ; les autres projets sont « non clonés ».
+        p = self.creer("decupler-site")
+        (p / "memoire").mkdir(exist_ok=True)
+        (p / "memoire/a-remonter.md").write_text(
+            "| Date | Règle | Origine | Statut |\n|---|---|---|---|\n"
+            "| 2026-12-19 | règle utile à tous | relecture | à remonter |\n"
+            "| 2026-12-01 | règle déjà remontée | relecture | remontée le 2026-12-05 |\n", encoding="utf-8")
+        r = lancer("projet.py", "circuit", "--racine", str(self.dossier), cwd=self.dossier)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("1 règle(s) dans a-remonter.md", r.stdout)
+        self.assertIn("non cloné", r.stdout)
+        r = lancer("projet.py", "sync-tous", "--racine", str(self.dossier), "--simuler", cwd=self.dossier)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("synchronisé (simulation)", r.stdout)
+
     def test_rien_a_remonter(self):
         p = self.creer()
         r = lancer("projet.py", "remonter", ".", "--simuler", cwd=p)
