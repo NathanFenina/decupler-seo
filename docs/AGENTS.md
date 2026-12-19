@@ -1,4 +1,4 @@
-# Les 17 agents
+# Les 18 agents
 
 Les agents sont des spécialistes que les skills invoquent. Sur un audit
 complet, huit tournent **en parallèle** : c'est ce qui fait passer un audit
@@ -12,6 +12,7 @@ de quarante minutes à six.
 | `seo-redacteur` | Rédaction SEO + GEO, style humain, recherche obligatoire, sources vérifiées |
 | `seo-relecteur` | Relecture finale : fluidité, authenticité, ton haut de gamme, réécritures prêtes à coller, carnet de rédaction |
 | `seo-challenger-serp` | Avocat du diable face au top 5 : mot-clé SMART, information gain, verdict « bat le top » |
+| `seo-lecteur-froid` | Lecteur sans aucun contexte : où il décroche, ce qu'il ne comprend pas, ne croit pas, ce qui lui manque pour agir |
 | `seo-data` | Search Console, GA4, DataForSEO. La source de vérité chiffrée |
 | `seo-serp` | Lecture de SERP, intention réelle, features, difficulté véritable |
 | `seo-schema` | JSON-LD, validation, dépréciations, chaîne d'entité |

@@ -1,5 +1,15 @@
 # Journal des versions
 
+## 3.25.2 — lecteur à froid, limites dures, contrôle de santé
+
+- **Agent `seo-lecteur-froid`** (18e agent) : lit le texte sans aucun contexte du projet et dit
+  où un inconnu décroche, ce qu'il ne comprend pas, ne croit pas, ce qui lui manque pour agir.
+  Il passe avant `seo-relecteur`, qui garde la note.
+- Routine d'autopilote : **limites dures** en tête (rien hors du site sans l'autonomie qui
+  l'autorise, aucun rendez-vous, prix ni engagement, aucune donnée personnelle hors de
+  `donnees/prive/`, incidents dans `memoire/incidents.md`) et **contrôle de santé** (`doctor.py`)
+  avant toute action.
+
 ## 3.25.1 — jamais de page blanche, apprendre des corrections
 
 - **`scripts/matiere.py`** : range les transcriptions d'appels, webinaires, podcasts, démos,

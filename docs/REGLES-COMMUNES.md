@@ -49,7 +49,9 @@ partie. Une règle nouvelle entre ici par une remontée (`projet.py remonter`), 
     et difficulté relevés et datés, intention lue, aucune cannibalisation), au moins 3 éléments
     d'information gain, et 6 notes sur 100 (`scores_page.py` : SEO 85, AI Search, rédaction,
     conversion, UX, design 80).
-16. **Relecture notée avant publication** par l'agent `seo-relecteur` (barème sur 100), et face à
+16. **Relecture notée avant publication** : d'abord l'agent `seo-lecteur-froid` (sans aucun contexte :
+    où un inconnu décroche, ce qu'il ne comprend pas ou ne croit pas), corrigé ; puis `seo-relecteur`
+    (barème sur 100), et face à
     la SERP par `seo-challenger-serp` pour une page neuve ou une refonte. Sous le seuil (85 par
     défaut), on corrige et on relit, 3 tours au plus ; au-delà, la page remonte à l'humain avec ses
     points bloquants. Chaque tour est inscrit (`relecture.py noter`), et rien ne part tant que
