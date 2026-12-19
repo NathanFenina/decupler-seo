@@ -175,3 +175,12 @@ autonomie:
   fusion_pr: valider
   retouches: proposer
   hors_site: proposer
+
+# Hors-site (hors_site.py) : entrer dans les classements, comparatifs et médias que lisent les IA.
+# boites_envoi : les boîtes Instantly dédiées (domaines d'envoi préchauffés), jamais l'adresse
+# principale ni une adresse personnelle. plafond_jour : e-mails par boîte et par jour.
+# requetes_listicles : requêtes « meilleurs … » à surveiller dans Google, en plus des pages lues par les IA.
+hors_site:
+  boites_envoi: []
+  plafond_jour: 20
+  requetes_listicles: []

@@ -103,10 +103,10 @@ agents, autres skills). Pour un projet : `carte_skills.py --projet <dossier>`.
 | Skill | Quand s'en servir | Pas pour… | Cité par (SOP · cmd · agents · skills) |
 |---|---|---|---|
 | `seo-digital-pr` | Conçoit des contenus qui attirent liens et citations (études de données, baromètres, outils gratuits, classements) et pilote leur diffusion presse et communautés. | la prospection de liens → `seo-netlinking` ; la
-  prospection de liens → `seo-netlinking` | 0 · 1 · 0 · 1 |
+  prospection de liens → `seo-netlinking` | 0 · 1 · 0 · 2 |
 | `seo-local` | SEO local : fiche Google Business Profile, NAP cohérent, citations, avis, pages ville sans doorway pages, schema LocalBusiness, pack local. | des centaines de pages générées → `seo-programmatique` ; des centaines de pages générées → `seo-programmatique` | 0 · 1 · 0 · 2 |
 | `seo-netlinking` | Pilote une campagne de netlinking : audit du profil de liens, prospection qualifiée et notée, prises de contact rédigées, suivi des liens obtenus, perdus et toxiques. | attirer des liens par un contenu → `seo-digital-pr` ; attirer des liens par un contenu → `seo-digital-pr` | 0 · 2 · 1 · 4 |
-| `seo-reddit-communautes` | Repère les discussions Reddit, Quora et forums utiles à la citation par les IA et au trafic, les note et rédige des réponses honnêtes prêtes à publier (jamais automatiquement) ; extrait le vocabulaire réel de l'audience. | — | 0 · 1 · 0 · 0 |
+| `seo-reddit-communautes` | Repère les discussions Reddit, Quora et forums utiles à la citation par les IA et au trafic, les note et rédige des réponses honnêtes prêtes à publier (jamais automatiquement) ; extrait le vocabulaire réel de l'audience. | — | 0 · 1 · 0 · 1 |
 
 ## Autres
 

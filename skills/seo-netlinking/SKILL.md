@@ -226,6 +226,24 @@ soit le mode. Le dispositif rédige, vous envoyez. Une campagne d'outreach
 automatisée détruit une réputation d'expéditeur en quelques jours, et cette
 réputation est la vôtre.
 
+## Entrer dans les pages que lisent les IA
+
+Pour être recommandé par les moteurs IA, le lien compte moins que la présence dans les pages
+qu'ils lisent avant de répondre : classements, comparatifs, avis, médias. La carte de ces sources
+vient du relevé IA mensuel, et `hors_site.py` mène la boucle jusqu'à la présence obtenue :
+
+```bash
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/hors_site.py" carte            # qui est lu, par type de source
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/hors_site.py" cibles --serp "meilleurs logiciels de …"
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/hors_site.py" qualifier --max 10
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/hors_site.py" instantly --campagne "Listicles T1"   # simulation
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/hors_site.py" suivi
+```
+
+Méthode complète (accroche, boîtes d'envoi dédiées, plafonds, garde-fous) :
+`references/listicles-ia.md`. La campagne est créée en brouillon ; elle ne part que sur un geste
+humain, comme tout envoi de ce skill.
+
 ## Étape 5 — Sur les liens payants
 
 Soyons factuels : les liens payants non déclarés violent les règles de

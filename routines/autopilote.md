@@ -70,6 +70,14 @@ leads) arrivent par la collecte du vendredi 6h05, faite depuis la tour de contr�
    le vendredi même, l'intègre dans decupler-seo par une PR, et tous les sites le
    reçoivent à leur synchro de la semaine suivante.
 
+5. **Hors-site** (si `autonomie.hors_site` n'est pas `interdit`) : au premier passage du mois,
+   après le relevé IA, `hors_site.py carte` puis `cibles` ; chaque semaine, `qualifier --max 10`,
+   l'accroche des pages qualifiées (une ligne, après lecture de la page), `instantly --campagne
+   "<site> <AAAA-MM>"` en simulation, et `suivi`. Avec `proposer`, la campagne prête devient une
+   action « à valider » sur la page de suivi (nombre de pages, exemples d'accroches) ; `--creer`
+   seulement après le go, le lancement reste humain sauf `auto` (`seo-netlinking`,
+   `references/listicles-ia.md`).
+
 ## 4. Clôturer
 - `etat_court.py ecrire --en-cours "<ce qui est en cours, la prochaine étape>"`.
 - Page de suivi republiée (`_commun.md`), `pilotage.py sauvegarder`.

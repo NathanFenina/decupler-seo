@@ -50,7 +50,7 @@ CHAMPS_PROMPTS = ["id", "prompt", "famille", "funnel", "poids", "silo", "page_ci
 CHAMPS_POS = ["mois", "date", "mot_cle", "url_cible", "position", "url_classee", "bonne_page",
               "devant", "ai_overview", "top3"]
 CHAMPS_IA = ["mois", "date", "id", "prompt", "funnel", "silo", "moteur", "essai", "cite", "rang", "nomme",
-             "rang_liste", "concurrents_nommes", "sources", "requetes_web"]
+             "rang_liste", "concurrents_nommes", "sources", "requetes_web", "pages"]
 POIDS_FUNNEL = {"TOFU": "1", "MOFU": "2", "BOFU": "3"}
 
 
@@ -256,7 +256,8 @@ def cmd_prompts(a, racine: Path) -> int:
                                "funnel": p.get("funnel", ""), "silo": p.get("silo", ""), "moteur": m, "essai": essai,
                                "cite": r["cite"], "rang": r["rang"], "nomme": r["nomme"],
                                "rang_liste": r.get("rang_liste", 0), "concurrents_nommes": r["concurrents_nommes"],
-                               "sources": r["sources"], "requetes_web": r.get("requetes", "")})
+                               "sources": r["sources"], "requetes_web": r.get("requetes", ""),
+                               "pages": r.get("pages", "")})
                 etat = f"cité #{r['rang']}" if r["cite"] else ("nommé" if r["nomme"] else "absent")
                 print(f"  {m:<8} {p['id']:<5} {etat:<9} {p['prompt'][:62]}")
                 time.sleep(0.4)

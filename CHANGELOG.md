@@ -1,5 +1,21 @@
 # Journal des versions
 
+## 3.25.0 — hors-site : entrer dans les pages que lisent les IA
+
+- **`scripts/hors_site.py`** : `carte` (domaines lus par les IA, par type : classement,
+  média, avis, forum, vidéo, concurrent, officiel, et le levier de chacun), `cibles` (pages
+  lues dans une réponse qui ne nous nomme pas, notées par funnel, concurrent nommé et type ;
+  `--serp` ajoute le top 10 Google des requêtes « meilleurs … » ; liste noire `exclus.txt`),
+  `qualifier` (déjà présents ? concurrents ? contact ; adresses gardées hors du dépôt dans
+  `donnees/prive/`), `instantly` (campagne créée **en brouillon** depuis les boîtes d'envoi
+  dédiées, jamais lancée sans `autonomie.hors_site: auto` et `--activer`), `suivi` (présence
+  obtenue ou perdue).
+- **Le relevé IA garde l'URL exacte des pages lues** (colonne `pages` de
+  `donnees/suivi-prompts.csv`, ChatGPT, Claude, Perplexity).
+- `seo-netlinking` : section et référence `listicles-ia.md` (accroche, boîtes dédiées,
+  plafonds, prospection B2B, garde-fous). Config : bloc `hors_site`. Routine d'autopilote :
+  boucle 5 « hors-site ».
+
 ## 3.24.2 — routines en session neuve sans connecteur
 
 - **`scripts/firecrawl.py`** : recherche et lecture de page par l'API, clé lue dans
