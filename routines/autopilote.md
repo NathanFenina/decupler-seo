@@ -64,6 +64,11 @@ leads) arrivent par la collecte du vendredi 6h05, faite depuis la tour de contr�
    elle remonte à l'humain.
 3. **Retours humains** : `retours.py a-reinjecter`, `injecter --tout`,
    `repetes --ecrire` : une correction de Nathan devient une règle du skill projet.
+   Une page qu'un humain a retouchée après notre livraison (révision WordPress, suggestions
+   acceptées, commit d'un autre auteur) passe par `retours.py ecarts --avant <notre version>
+   --apres <la sienne>` : l'écart qui revient devient une règle, sans rien demander.
+   `matiere.py inutilisee` : une matière (appel, webinaire, vidéo) pas encore exploitée devient
+   une proposition de contenu.
 4. **Remontée** : ce qui vaut pour tous les sites va dans `memoire/a-remonter.md`
    (une ligne : règle, preuve, date). Un skill `projet-*` créé ou bien changé cette
    semaine y va aussi, avec ce qu'il fait de mieux que la méthode. Master le reprend

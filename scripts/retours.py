@@ -18,6 +18,12 @@ le skill qu'elle concerne, dans une section « Règles apprises » datée :
     python3 retours.py injecter --tout
     python3 retours.py a-reinjecter [--json]
     python3 retours.py repetes [--ecrire]      # un retour vu deux fois devient une règle
+    python3 retours.py ecarts --avant brouillon.md --apres publie.html --page /guide-x/
+
+`ecarts` compare la version livrée et celle que l'humain a gardée (publiée, relue, suggestions
+acceptées) : phrases supprimées, réécrites, ajoutées, dans `memoire/ecarts/`. On apprend ainsi
+de chaque correction sans demander à l'humain de l'expliquer ; un écart qui revient devient une
+règle par `ajouter`.
 
 `repetes` lit `memoire/retours.md`, les corrections de `journal/relectures.csv` et la
 colonne « Règle » de `memoire/carnet-redaction.md` : une même règle vue deux fois est
@@ -284,6 +290,58 @@ def cmd_repetes(a) -> int:
     return 0
 
 
+# ─── Écarts : ce que l'humain a changé dans notre texte ───────────
+
+def phrases(texte: str) -> list[str]:
+    """Texte (Markdown ou HTML) découpé en phrases, balises retirées."""
+    import html as _html
+    brut = re.sub(r"<[^>]+>", " ", texte or "")
+    brut = _html.unescape(re.sub(r"[#*_>`|]+", " ", brut))
+    morceaux = re.split(r"(?<=[.!?…])\s+|\n{2,}", brut)
+    return [re.sub(r"\s+", " ", m).strip() for m in morceaux if len(m.strip()) > 2]
+
+
+def ecarts(avant: str, apres: str) -> dict:
+    """Phrases supprimées, ajoutées et réécrites entre notre version et celle que l'humain a gardée."""
+    import difflib
+    a, b = phrases(avant), phrases(apres)
+    sortie = {"supprimees": [], "ajoutees": [], "reecrites": []}
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(a=a, b=b, autojunk=False).get_opcodes():
+        if op == "delete":
+            sortie["supprimees"] += a[i1:i2]
+        elif op == "insert":
+            sortie["ajoutees"] += b[j1:j2]
+        elif op == "replace":
+            for x, y in zip(a[i1:i2], b[j1:j2]):
+                sortie["reecrites"].append((x, y))
+            sortie["supprimees"] += a[i1 + (j2 - j1):i2]
+            sortie["ajoutees"] += b[j1 + (i2 - i1):j2]
+    return sortie
+
+
+def cmd_ecarts(a) -> int:
+    avant = Path(a.avant).read_text(encoding="utf-8")
+    apres = Path(a.apres).read_text(encoding="utf-8")
+    e = ecarts(avant, apres)
+    total = len(phrases(avant)) or 1
+    touchees = len(e["supprimees"]) + len(e["reecrites"])
+    jour = dt.date.today().isoformat()
+    slug = re.sub(r"[^a-z0-9]+", "-", (a.page or Path(a.apres).stem).lower()).strip("-")[:60]
+    md = [f"# Écarts relevés le {jour} : {a.page or slug}", "",
+          f"{touchees} phrase(s) sur {total} supprimée(s) ou réécrite(s) ({round(100 * touchees / total)} %), "
+          f"{len(e['ajoutees'])} ajoutée(s).", "",
+          "Pour chaque écart qui se répète : `retours.py ajouter --retour \"<l'écart>\" --regle \"<la règle>\" "
+          "--skill <skill>`.", "", "## Réécrites (notre version → la leur)", ""]
+    md += [f"- « {x} »\n  → « {y} »" for x, y in e["reecrites"]] or ["- aucune"]
+    md += ["", "## Supprimées", ""] + ([f"- « {x} »" for x in e["supprimees"]] or ["- aucune"])
+    md += ["", "## Ajoutées par l'humain", ""] + ([f"- « {x} »" for x in e["ajoutees"]] or ["- aucune"])
+    sortie = racine_projet() / "memoire" / "ecarts" / f"{jour}-{slug}.md"
+    sortie.parent.mkdir(parents=True, exist_ok=True)
+    sortie.write_text("\n".join(md) + "\n", encoding="utf-8")
+    print(f"  {touchees}/{total} phrases touchées, {len(e['ajoutees'])} ajoutées → {sortie}")
+    return 0
+
+
 def main() -> int:
     p = argparse.ArgumentParser(description="Journal des retours humains et réinjection dans les skills")
     sp = p.add_subparsers(dest="commande", required=True)
@@ -302,9 +360,13 @@ def main() -> int:
     rp = sp.add_parser("repetes")
     rp.add_argument("--ecrire", action="store_true")
     rp.add_argument("--skill", default="projet-marque", help="skill par défaut quand aucun n'est indiqué")
+    ec = sp.add_parser("ecarts", help="ce que l'humain a changé entre notre version et la sienne")
+    ec.add_argument("--avant", required=True, help="notre version (brouillon livré)")
+    ec.add_argument("--apres", required=True, help="la version gardée (publiée, relue, suggestions acceptées)")
+    ec.add_argument("--page", default="")
     a = p.parse_args()
     return {"ajouter": cmd_ajouter, "injecter": cmd_injecter, "a-reinjecter": cmd_a_reinjecter,
-            "repetes": cmd_repetes}[a.commande](a)
+            "repetes": cmd_repetes, "ecarts": cmd_ecarts}[a.commande](a)
 
 
 if __name__ == "__main__":

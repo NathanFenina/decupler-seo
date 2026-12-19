@@ -234,6 +234,11 @@ vidéo, pack local), fourchette de longueur.
 - **3 à 5 axes de valeur** : donnée propre, cas vécu, outil, grille de
   décision, cas particuliers. Ils alimentent la grille de `seo-benchmark`
   (au moins 5 axes gagnés avant publication).
+- **Matière première d'abord** : `matiere.py chercher "<sujet>"` dans les appels,
+  webinaires, démos et vidéos du projet. Une citation (sans nom), un chiffre
+  ou une objection entendus valent plus qu'une idée générée : le brief en
+  liste au moins un, avec son identifiant (M007…). Rien trouvé : le brief le
+  dit, et propose la question à poser au client lors du prochain appel.
 
 ### 5. Mix de mots-clés
 

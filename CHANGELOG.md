@@ -1,5 +1,15 @@
 # Journal des versions
 
+## 3.25.1 — jamais de page blanche, apprendre des corrections
+
+- **`scripts/matiere.py`** : range les transcriptions d'appels, webinaires, podcasts, démos,
+  vidéos (brut hors du dépôt, index et fiche anonymisée dans `recherche/matiere/`), les rend
+  cherchables pour les briefs, et liste celles qui n'ont pas encore servi.
+- **`retours.py ecarts`** : compare notre version et celle qu'un humain a gardée (phrases
+  supprimées, réécrites, ajoutées) dans `memoire/ecarts/` ; l'écart qui revient devient une règle.
+- `seo-brief` : au moins une matière première citée par brief. Routine : écarts et matières
+  inutilisées dans la boucle des retours humains.
+
 ## 3.25.0 — hors-site : entrer dans les pages que lisent les IA
 
 - **`scripts/hors_site.py`** : `carte` (domaines lus par les IA, par type : classement,
