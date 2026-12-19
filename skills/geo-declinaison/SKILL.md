@@ -35,6 +35,13 @@ garde la version de référence, datée et balisée.
    - des sous-titres relus ;
    - une miniature avec le visage.
 
+## 1 bis. Le webinaire avec le client
+
+Le client est la meilleure voix sur son métier. Chaque trimestre, on lui propose un webinaire de 30 à 45 minutes sur une question de sa cartographie.
+- **Format** : l'animateur de l'agence pose les questions, le client et parfois l'un de ses clients répondent. L'enregistrement suit l'étape 2, puis le plan de déclinaison de l'étape 3.
+- **Ce qu'on demande au client** : une date, une heure de préparation, la liste de ses invités. L'agence prépare tout le reste : l'invitation, la page d'inscription, le déroulé et la relance.
+- **Mesure** : inscrits, présents, questions posées. Les questions vont dans la FAQ et dans la cartographie comme nouveaux prompts.
+
 ## 2. Après : la matière
 
 ```

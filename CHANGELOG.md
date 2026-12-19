@@ -1,5 +1,13 @@
 # Journal des versions
 
+## 3.26.1 — webinaire avec le client, mode d'emploi de l'agent hors-site
+
+- **SOP 19 « Lancer l'agent hors-site »** : qui fait quoi (l'agent prépare, un humain lance), la
+  préparation unique (boîtes dédiées chauffées, plafond, exclusions, séquence courte, cadre B2B),
+  les sept étapes du mois de la carte au suivi, et ce qu'on ne fait pas.
+- Skill `geo-declinaison` : le **webinaire trimestriel avec le client** (ce qu'on lui demande, le
+  déroulé, la mesure), en plus de la vidéo face caméra.
+
 ## 3.26.0 — études originales, déclinaison, plateformes d'avis, revue humaine
 
 - **`scripts/etude.py`** : tire d'un relevé IA les tableaux d'une étude publiable (marques nommées

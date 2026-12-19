@@ -9,14 +9,14 @@ agents, autres skills). Pour un projet : `carte_skills.py --projet <dossier>`.
 
 | Skill | Quand s'en servir | Pas pour… | Cité par (SOP · cmd · agents · skills) |
 |---|---|---|---|
-| `geo-avis-plateformes` | Présence d'un logiciel ou prestataire B2B sur G2, Capterra, Appvizer, Trustpilot, Clutch : fiches cohérentes, collecte d'avis dans les règles, réponses, mesure. | — | 0 · 0 · 0 · 0 |
+| `geo-avis-plateformes` | Présence d'un logiciel ou prestataire B2B sur G2, Capterra, Appvizer, Trustpilot, Clutch : fiches cohérentes, collecte d'avis dans les règles, réponses, mesure. | — | 2 · 0 · 0 · 0 |
 | `geo-citation-tracker` | Explique pourquoi une page précise n'est pas citée par ChatGPT, Perplexity, Claude ou les AI Overviews alors qu'elle se classe : accès des robots IA, index propre à chaque moteur (Bing pour ChatGPT), réponse directe, citabilité, entités ; puis réécrit le passage. | un audit IA du site entier → `geo-visibilite-ia` ; un audit IA du site entier → `geo-visibilite-ia` | 2 · 1 · 0 · 4 |
 | `geo-declinaison` | Transforme une prise de parole (vidéo face caméra, webinaire, newsletter, entretien) en 15 à 25 contenus : page du site, FAQ, posts LinkedIn, version web de la newsletter, formats courts, script YouTube. | — | 0 · 0 · 0 · 0 |
 | `geo-linkedin` | Prépare des articles LinkedIn (page entreprise, profil, newsletter) qui renforcent l'entité de la marque dans les IA sans dupliquer le site : angle propre, faits de memoire/faits.md, liens, fiche de publication. | — | 0 · 1 · 0 · 1 |
 | `geo-llms-txt` | Pose l'infrastructure d'accès des IA : robots.txt par robot (OAI-SearchBot, Claude-SearchBot, PerplexityBot, GPTBot…), llms.txt (priorité basse), identité de l'entité et Wikidata. | le balisage JSON-LD d'une page → `seo-schema-jsonld` ; le balisage
   JSON-LD d'une page → `seo-schema-jsonld` | 2 · 1 · 0 · 3 |
 | `geo-share-of-model` | Mesure la part de voix d'une marque dans les réponses des IA sur une batterie de prompts, moteur par moteur et face aux concurrents, puis la suit dans le temps. | le suivi mensuel cartographie + positions → `seo-suivi-mensuel` ; le suivi mensuel
-  cartographie + positions → `seo-suivi-mensuel` | 2 · 1 · 0 · 9 |
+  cartographie + positions → `seo-suivi-mensuel` | 3 · 1 · 0 · 9 |
 | `geo-visibilite-ia` | Audit de visibilité d'un site dans les moteurs IA (ChatGPT, Perplexity, AI Overviews, Gemini, Claude) : score GEO /100, analyse par moteur, concurrents, quick wins 30 jours, feuille de route 90 jours. | une seule page → `geo-citation-tracker` ; une seule page → `geo-citation-tracker` | 2 · 2 · 0 · 1 |
 
 ## Diagnostic et technique
@@ -107,7 +107,7 @@ agents, autres skills). Pour un projet : `carte_skills.py --projet <dossier>`.
 | `seo-digital-pr` | Conçoit des contenus qui attirent liens et citations (études de données, baromètres, outils gratuits, classements) et pilote leur diffusion presse et communautés. | la prospection de liens → `seo-netlinking` ; la
   prospection de liens → `seo-netlinking` | 0 · 1 · 0 · 2 |
 | `seo-local` | SEO local : fiche Google Business Profile, NAP cohérent, citations, avis, pages ville sans doorway pages, schema LocalBusiness, pack local. | des centaines de pages générées → `seo-programmatique` ; des centaines de pages générées → `seo-programmatique` | 0 · 1 · 0 · 3 |
-| `seo-netlinking` | Pilote une campagne de netlinking : audit du profil de liens, prospection qualifiée et notée, prises de contact rédigées, suivi des liens obtenus, perdus et toxiques. | attirer des liens par un contenu → `seo-digital-pr` ; attirer des liens par un contenu → `seo-digital-pr` | 0 · 2 · 1 · 5 |
+| `seo-netlinking` | Pilote une campagne de netlinking : audit du profil de liens, prospection qualifiée et notée, prises de contact rédigées, suivi des liens obtenus, perdus et toxiques. | attirer des liens par un contenu → `seo-digital-pr` ; attirer des liens par un contenu → `seo-digital-pr` | 2 · 2 · 1 · 5 |
 | `seo-reddit-communautes` | Repère les discussions Reddit, Quora et forums utiles à la citation par les IA et au trafic, les note et rédige des réponses honnêtes prêtes à publier (jamais automatiquement) ; extrait le vocabulaire réel de l'audience. | — | 0 · 1 · 0 · 1 |
 
 ## Autres
@@ -124,7 +124,6 @@ _(aucun)_
 
 ### Skills cités nulle part
 
-- `geo-avis-plateformes` : le relier dans une SOP ou une commande, ou le retirer s'il ne sert pas
 - `geo-declinaison` : le relier dans une SOP ou une commande, ou le retirer s'il ne sert pas
 
 ### Sans frontière « Pas pour … »
