@@ -1,5 +1,14 @@
 # Journal des versions
 
+## 3.24.2 — routines en session neuve sans connecteur
+
+- **`scripts/firecrawl.py`** : recherche et lecture de page par l'API, clé lue dans
+  l'environnement (`FIRECRAWL_API_KEY`, puis `_1`, `_2`…), bascule sur la clé suivante
+  quand une clé n'a plus de crédits. Sortie lue par `serp_concurrents.py --serp-firecrawl`.
+- `doctor.py` reconnaît les clés Firecrawl numérotées.
+- Routine d'autopilote : ce qui marche sans connecteur (Firecrawl, DataForSEO, Search
+  Console, GA4 par scripts) et les données de la collecte du vendredi 6h05 dans `donnees/`.
+
 ## 3.24.1 — chaque page en ligne challengée chaque semaine
 
 - **`seo-veille-qualite`, rotation de la semaine** : chaque vendredi, 3 pages en ligne

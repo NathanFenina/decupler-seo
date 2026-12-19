@@ -44,6 +44,14 @@ les plus faibles d'abord ; les autres semaines, sa rotation relit 3 pages en lig
 (celles qui perdent, puis les positions 8 à 20, puis les benchmarks de plus de 60 jours)
 et les remet devant par ajout, faits revérifiés sur la source officielle.
 
+**Sans connecteur dans la session** (routine en session neuve) : les clés sont dans les
+variables de l'environnement. Firecrawl : `python3 .claude/decupler-seo/scripts/firecrawl.py
+search "<mot-clé>" --pays FR --sortie serp.json` (ou `scrape <url>`), lu ensuite par
+`serp_concurrents.py --serp-firecrawl`. Volumes : `demande.py volumes` (DataForSEO). Search
+Console et GA4 : leurs scripts. Les données qui demandent un connecteur de Nathan (feuilles de
+leads) arrivent par la collecte du vendredi 6h05, faite depuis la tour de contrôle, dans
+`donnees/` : ne les relis pas par connecteur si le fichier est du jour.
+
 ## 3. Les boucles de retour, chaque semaine
 0. **Leads réels** : si `mesure.leads_feuille` est rempli, lire la feuille de suivi des
    leads (connecteur Google Sheets), l'enregistrer en CSV dans un dossier temporaire,

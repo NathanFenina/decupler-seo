@@ -33,7 +33,7 @@ OUTILS = [
     ("chrome-devtools", "Chrome DevTools", [], 1,
      "Core Web Vitals mesurés, rendu réel, screenshots, audit technique fiable",
      "Rien à faire — nécessite Node et Chrome", "gratuit"),
-    ("firecrawl", "Firecrawl", ["FIRECRAWL_API_KEY"], 2,
+    ("firecrawl", "Firecrawl", ["FIRECRAWL_API_KEY|FIRECRAWL_API_KEY_1|FIRECRAWL_API_KEY_2"], 2,
      "Lecture propre des concurrents, extraction de plans Hn, veille",
      "https://firecrawl.dev", "offre gratuite généreuse"),
     ("dataforseo", "DataForSEO", ["DATAFORSEO_LOGIN|DATAFORSEO_USERNAME", "DATAFORSEO_PASSWORD"], 2,
