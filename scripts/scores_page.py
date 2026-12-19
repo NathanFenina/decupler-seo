@@ -8,7 +8,9 @@ Chaque note vient d'une mesure, jamais d'une impression :
 - rédaction : humanisation.py (tics d'écriture générée) et controle_contenu.py ;
 - conversion : copywriting.py (orientation lecteur, CTA, preuves, accroche) ;
 - UX : parcours de lecture (CTA haut et bas, paragraphes courts, sommaire, rythme des H2) ;
-- design : matière visuelle (images avec alt et dimensions, captures, schémas, bandes variées).
+- design : matière visuelle (images avec alt et dimensions, captures, schémas, bandes variées) et
+  profondeur visuelle (seo-design-pages) : pénalité au-delà d'un tableau (sauf page de données, JSON-LD
+  Dataset) et pour une page commerciale de plus de 1 500 mots sans aucune infographie (SVG titré ou figure).
 
 Usage :
   python3 .claude/decupler-seo/scripts/scores_page.py <page.html> "<mot-clé>" [--url URL] [--marque NOM] [--json]
@@ -78,11 +80,11 @@ def note_ai_search(soup) -> tuple[int, list[str]]:
     pts += min(15, 5 * len(listes))
     if len(listes) < 3:
         manques.append(f"listes de 3 éléments et plus : {len(listes)} (cible 3)")
-    # 4. Tableau comparatif (10)
-    if soup.find("table"):
+    # 4. Tableau comparatif ou infographie SVG titrée, dont le texte se lit dans le DOM (10)
+    if soup.find("table") or infographies(soup):
         pts += 10
     else:
-        manques.append("aucun tableau (comparatif, étapes, tarifs)")
+        manques.append("ni tableau ni infographie titrée (comparatif, étapes, tarifs)")
     # 5. FAQ : au moins 4 questions et un FAQPage (20)
     ld = " ".join(s.get_text() for s in soup.find_all("script", type="application/ld+json"))
     questions = len(re.findall(r'"@type"\s*:\s*"Question"', ld))
@@ -109,6 +111,32 @@ def note_ai_search(soup) -> tuple[int, list[str]]:
     if chiffrees < 5:
         manques.append(f"phrases factuelles chiffrées : {chiffrees} (cible 5)")
     return min(100, pts), manques
+
+
+def infographies(soup) -> int:
+    """SVG porteurs de sens (un <title> ou role="img") et figures : les icônes décoratives ne comptent pas."""
+    svg = [x for x in soup.find_all("svg") if x.find("title") or x.get("role") == "img"]
+    return len(svg) + len(soup.find_all("figure"))
+
+
+def page_de_donnees(soup) -> bool:
+    ld = " ".join(x.get_text() for x in soup.find_all("script", type="application/ld+json"))
+    return bool(re.search(r'"@type"\s*:\s*"Dataset"', ld))
+
+
+def profondeur(soup) -> tuple[int, list[str]]:
+    """Règle « Profondeur visuelle » (seo-design-pages, 19/12/2026) : points retirés à la note design."""
+    retrait, manques = 0, []
+    tableaux = len(soup.find_all("table"))
+    if tableaux > 1 and not page_de_donnees(soup):
+        retrait += min(30, 15 * (tableaux - 1))
+        manques.append(f"{tableaux} tableaux : un seul au plus hors page de données (cartes, infographie)")
+    corps = soup.get_text(" ")
+    commerciale = any(CTA.search(a.get_text(" ") or "") for a in soup.find_all(["a", "button"]))
+    if commerciale and mots(corps) > 1500 and not infographies(soup):
+        retrait += 25
+        manques.append(f"page commerciale de {mots(corps)} mots sans infographie (SVG titré ou figure légendée)")
+    return retrait, manques
 
 
 def note_ux(soup) -> tuple[int, list[str]]:
@@ -189,7 +217,8 @@ def note_design(soup) -> tuple[int, list[str]]:
         manques.append("classes Elementor dans le contenu")
     elif inline > 40:
         manques.append(f"{inline} styles inline (préférer les classes du gabarit)")
-    return min(100, pts), manques
+    retrait, m = profondeur(soup)
+    return max(0, min(100, pts) - retrait), manques + m
 
 
 def main() -> int:

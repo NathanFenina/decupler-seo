@@ -137,5 +137,16 @@ class TestNotation(DossierIsole):
         self.assertEqual(self.critere(res, "FAQ")["feu"], o.NA)
 
 
+
+@unittest.skipIf(not BS4, "beautifulsoup4 absent")
+class TestTitleSvg(unittest.TestCase):
+    def test_title_d_infographie_ignore(self):
+        """Le <title> d'un SVG inline n'est pas le title de la page (19/12/2026)."""
+        html = ('<h1>Agence growth</h1><p>Texte.</p><svg role="img"><title>Logiciels recommandés</title></svg>')
+        r = o.noter(html, "agence growth")
+        title = next(c for c in r["criteres"] if c["critere"] == "Title")
+        self.assertEqual(title["constat"], "non fourni")
+
+
 if __name__ == "__main__":
     unittest.main()

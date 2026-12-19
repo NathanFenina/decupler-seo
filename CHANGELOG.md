@@ -1,5 +1,17 @@
 # Journal des versions
 
+## 3.27.1 — profondeur visuelle
+
+- **`seo-design-pages`, § 2 bis « Profondeur visuelle »** : sur une page commerciale, un tableau au
+  plus (sauf page de données `Dataset`), une infographie SVG titrée par section clé, un bloc qui
+  casse le texte au moins tous les deux écrans, des paragraphes de trois lignes en moyenne, les
+  chiffres clés en relief. Ligne ajoutée à `checklist-design.md`.
+- **`scores_page.py`** : la note design retire 15 points par tableau au-delà du premier (30 au plus,
+  page `Dataset` exemptée) et 25 points à une page commerciale de plus de 1 500 mots sans
+  infographie (SVG avec `<title>` ou `role="img"`, ou figure) ; les icônes décoratives ne comptent
+  pas. AI Search accepte une infographie titrée à la place d'un tableau.
+- **`onpage_score.py`** : le `<title>` d'un SVG inline n'est plus pris pour le title de la page.
+
 ## 3.27.0 — guides piliers, plateformes d'avis, circuit entre dépôts
 
 - **Skill `geo-guides-piliers`** : manifeste, étude originale et guides satellites, comme un

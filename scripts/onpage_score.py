@@ -360,10 +360,13 @@ def noter(html: str, cle: str, secondaires: list[str] | None = None, url: str | 
 
     # Une page collée sans <head> ne dit rien de ses balises : c'est une
     # information non fournie (⚪), pas une optimisation ratée (🔴).
-    tete_fournie = soup.find("head") is not None or soup.title is not None
+    # Le <title> d'un SVG inline (titre accessible d'une infographie) n'est pas
+    # le title de la page : on ne garde que celui qui n'est pas dans un <svg>.
+    balise_title = next((t for t in soup.find_all("title") if t.find_parent("svg") is None), None)
+    tete_fournie = soup.find("head") is not None or balise_title is not None
 
     # ── A · Balises et structure (20) ───────────────────────────────
-    title = (soup.title.get_text() or "").strip() if soup.title else ""
+    title = (balise_title.get_text() or "").strip() if balise_title else ""
     if not tete_fournie:
         ajouter("A", "Title", 5, NA, "non fourni")
         ajouter("A", "Title accrocheur", 1, NA, "non fourni")

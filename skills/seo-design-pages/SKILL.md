@@ -14,7 +14,7 @@ description: >
 ## Critère de réussite
 
 - **Ce qui doit sortir** : le plan de page typé, le plan de CTA et la liste des images avec leur matière réelle.
-- **C'est fini quand** : au moins trois éléments de matière réelle, chaque image a alt, width et height, la note design de `scores_page.py` atteint son seuil, et la page a été vue au rendu réel.
+- **C'est fini quand** : au moins trois éléments de matière réelle, chaque image a alt, width et height, les cinq règles de profondeur visuelle (§ 2 bis) tiennent, la note design de `scores_page.py` atteint son seuil, et la page a été vue au rendu réel.
 - **Avant de rendre** : je vérifie moi-même chaque point ci-dessus ; un point non tenu, je le corrige ou je le signale en tête de ma réponse, je ne le tais pas.
 
 Une page SEO bien écrite mais mal construite perd sur les trois tableaux :
@@ -105,6 +105,37 @@ résultats : c'est celui que Google a validé pour cette requête.
    `references/matiere-reelle.md` ; contrôle :
    `audit_images.py --matiere 3 --strict`.
 
+## 2 bis. Profondeur visuelle : pas de mur de texte
+
+Le reproche qui revient à la relecture d'une page juste : « trop de tableaux,
+trop de texte, pas de profondeur ». Un lecteur balaie, il ne lit pas : chaque
+section doit se comprendre d'un coup d'œil avant d'être lue. Cinq règles,
+sur toute page commerciale (service, offre, agence, ville) :
+
+1. **Un tableau au plus par page**, sauf page de données (étude, relevé en
+   données ouvertes, balisée `Dataset`). Un comparatif devient deux cartes
+   côte à côte avec coches et croix ; une grille de prix, des tuiles ; des
+   étapes, une frise.
+2. **Une infographie par section clé** (le problème, ce qui est inclus, la
+   méthode ou les étapes) : SVG inline aux couleurs de la marque, avec
+   `<title>`, `<desc>` et `role="img"`, des textes de 18 px au moins dans le
+   `viewBox` pour rester lisibles à 390 px. Ses chiffres viennent des faits
+   sourcés, jamais d'une estimation de mise en page.
+3. **Un bloc qui casse le texte au moins tous les deux écrans** : chiffre clé
+   en grand, encadré de citation, cartes à icônes, fond alterné ou sombre.
+4. **Des paragraphes de trois lignes en moyenne** sur une page commerciale ;
+   une liste de plus de quatre éléments devient une grille de cartes d'une
+   ligne chacune.
+5. **Les chiffres clés en relief** : le nombre seul, gros, et sa phrase en
+   dessous, plutôt que noyé dans un paragraphe.
+
+Refaire une page existante sous cette règle coupe en général 25 à 30 % du
+texte sans perdre ni information ni mot-clé : ce sont les répétitions et les
+transitions qui partent, pas les faits. Contrôle : la note design de
+`scores_page.py` retire des points au-delà d'un tableau (hors `Dataset`) et à
+une page commerciale de plus de 1 500 mots sans infographie (SVG titré ou
+figure légendée) ; les icônes décoratives (`aria-hidden`) ne comptent pas.
+
 ## 3. Le plan de CTA en une minute
 
 | Longueur de la page | CTA principaux | Où |
@@ -183,7 +214,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/audit_images.py" page-<slug>.html --matie
 
 ## 7. Avant de livrer
 
-`references/checklist-design.md` est bloquante. Les quatre points qui
+`references/checklist-design.md` est bloquante. Les points qui
 échouent le plus souvent :
 
 - le **rendu mobile réel** n'a pas été regardé (390 px) : tableau qui
@@ -193,7 +224,9 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/audit_images.py" page-<slug>.html --matie
   « Télécharger » ne télécharge rien ;
 - une **preuve affichée n'a pas de source** (note, chiffre, logo, avis) ;
 - la page n'a **aucune matière réelle** (ni logo, ni capture, ni exemple,
-  ni schéma) : juste, mais plate.
+  ni schéma) : juste, mais plate ;
+- la page est un **mur de texte** : plusieurs tableaux, aucune infographie,
+  des paragraphes de cinq lignes (§ 2 bis).
 
 Vérifiez le rendu dans le vrai thème, avec les vraies polices, servi en HTTP
 (jamais en `file://`, où le chargement différé et les animations ne se

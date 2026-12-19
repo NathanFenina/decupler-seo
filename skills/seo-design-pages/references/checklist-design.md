@@ -116,3 +116,6 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/schema_validate.py" page-<slug>.html --st
       navigateur s'il est installé (`references/design-tokens.md`, § 5 bis)
 - [ ] WordPress : le HTML **servi** relu après envoi (aucun `<p>` vide,
       `<p><a>`, `<br>` parasite), pas seulement le fichier
+- [ ] Profondeur visuelle (SKILL.md, § 2 bis) : un tableau au plus hors page de données, une
+      infographie SVG titrée par section clé, un bloc qui casse le texte tous les deux écrans,
+      paragraphes de trois lignes en moyenne, chiffres clés en relief
