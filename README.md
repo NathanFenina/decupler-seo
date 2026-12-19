@@ -8,7 +8,7 @@ Une méthode qui audite, corrige, rédige, publie — puis **mesure si ça a mar
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-yellow)](LICENSE)
 [![Français](https://img.shields.io/badge/langue-fran%C3%A7ais-blue)](#)
 
-57 skills · 17 agents · 52 scripts Python (le cœur sans aucune dépendance) · 15 MCP préconfigurés · 18 SOP · 560 tests · 63 évaluations
+57 skills · 17 agents · 52 scripts Python (le cœur sans aucune dépendance) · 15 MCP préconfigurés · 18 SOP · 586 tests · 63 évaluations
 
 > **Par où commencer ?** [Prise en main pas à pas](docs/PRISE-EN-MAIN.md) : le plugin en
 > 15 minutes, votre premier projet en 1 heure, ou rejoindre un projet comme prestataire, avec ce que
@@ -223,12 +223,13 @@ Search Console se lit aussi en direct, sans intermédiaire, avec
 </details>
 
 <details>
-<summary><b>15 agents</b> spécialistes, exécutés en parallèle</summary>
+<summary><b>17 agents</b> spécialistes, exécutés en parallèle</summary>
 
 `seo-manager` (pilote un projet) · `seo-technique` · `seo-performance` ·
 `seo-contenu` · `seo-redacteur` · `seo-data` · `seo-serp` · `seo-schema` ·
 `seo-geo` · `seo-netlinking` · `seo-frontend` · `seo-crawler` ·
-`seo-strategiste` · `seo-publisher` · `seo-analyste-concurrence`
+`seo-strategiste` · `seo-publisher` · `seo-analyste-concurrence` ·
+`seo-relecteur` · `seo-challenger-serp`
 
 → [docs/AGENTS.md](docs/AGENTS.md)
 </details>

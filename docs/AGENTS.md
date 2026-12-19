@@ -1,4 +1,4 @@
-# Les 15 agents
+# Les 17 agents
 
 Les agents sont des spécialistes que les skills invoquent. Sur un audit
 complet, huit tournent **en parallèle** : c'est ce qui fait passer un audit
