@@ -1,5 +1,12 @@
 # Journal des versions
 
+## 3.25.3 — hors-site : contacts trouvés sur les pages du site
+
+- `hors_site.py qualifier` cherche l'adresse sur les pages contact, mentions légales et à propos
+  du même site quand la page visée n'en donne pas (simple requête, sans crédit Firecrawl) ;
+  `--revoir` relit les pages restées sans contact. Premier essai réel : 11 classements sur 12
+  avec un contact, contre 3 sans le repli.
+
 ## 3.25.2 — lecteur à froid, limites dures, contrôle de santé
 
 - **Agent `seo-lecteur-froid`** (18e agent) : lit le texte sans aucun contexte du projet et dit

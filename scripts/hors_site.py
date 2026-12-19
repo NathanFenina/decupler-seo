@@ -189,6 +189,23 @@ def analyser_page(texte: str, marque: str, nous: str, concurrents: list[str]) ->
     return {"nous_present": present, "concurrents": conc, "emails": emails, "elements": len(titres)}
 
 
+def pages_contact(url: str, texte: str) -> list[str]:
+    """Où chercher une adresse quand la page n'en donne pas : liens « contact », « mentions
+    légales », « à propos », « auteur » trouvés dans la page, puis chemins usuels du même site."""
+    base = "{0.scheme}://{0.netloc}".format(urllib.parse.urlparse(url))
+    liens = re.findall(r"""(?:href=["']|\]\()([^"')\s]+)""", texte or "")
+    vus = []
+    for l in liens:
+        complet = urllib.parse.urljoin(url, l)
+        if domaine(complet) == domaine(url) and re.search(r"contact|mentions|a-propos|about|auteur|author|equipe|team",
+                                                         complet, re.I) and complet not in vus:
+            vus.append(complet)
+    for chemin in ("/contact/", "/mentions-legales/", "/a-propos/", "/contact"):
+        if base + chemin not in vus:
+            vus.append(base + chemin)
+    return vus[:6]
+
+
 def leads_instantly(cibles: list[dict], contacts: dict[str, str]) -> list[dict]:
     """Les lignes prêtes (accroche écrite, contact connu) au format des leads Instantly."""
     leads = []
@@ -376,7 +393,8 @@ def cmd_qualifier(a, racine: Path) -> int:
     connus = {c["cle"] for c in contacts}
     faites = 0
     for c in cibles:
-        if c.get("statut") != "a_qualifier" or faites >= a.max:
+        a_voir = {"a_qualifier", "sans_contact"} if a.revoir else {"a_qualifier"}
+        if c.get("statut") not in a_voir or faites >= a.max:
             continue
         faites += 1
         try:
@@ -385,6 +403,17 @@ def cmd_qualifier(a, racine: Path) -> int:
             c["note"] = f"page illisible : {str(exc)[:60]}"
             continue
         r = analyser_page(texte, marque, nous, conc)
+        if not r["emails"] and not r["nous_present"]:
+            for page in pages_contact(c["url"], texte):
+                try:
+                    req = urllib.request.Request(page, headers={"User-Agent": "Mozilla/5.0 (compatible; decupler-seo)"})
+                    with urllib.request.urlopen(req, timeout=20) as rep:
+                        trouve = analyser_page(rep.read(800_000).decode("utf-8", "ignore"), marque, nous, conc)["emails"]
+                except Exception:
+                    continue
+                if trouve:
+                    r["emails"] = trouve
+                    break
         c["nous_present"] = "oui" if r["nous_present"] else "non"
         c["concurrents_nommes"] = ", ".join(r["concurrents"]) or c.get("concurrents_nommes", "")
         c["maj_le"] = dt.date.today().isoformat()
@@ -482,6 +511,7 @@ def main(argv=None) -> int:
     c.add_argument("--pays", default="FR")
     c = sp.add_parser("qualifier")
     c.add_argument("--max", type=int, default=10)
+    c.add_argument("--revoir", action="store_true", help="relire aussi les pages restées sans contact")
     c = sp.add_parser("instantly")
     c.add_argument("--campagne", required=True)
     c.add_argument("--creer", action="store_true")

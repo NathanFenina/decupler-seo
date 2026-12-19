@@ -61,3 +61,10 @@ def test_analyse_de_page_et_leads():
               {"url": "https://autre.fr/top", "domaine": "autre.fr", "statut": "qualifiee", "accroche": "y"}]
     leads = h.leads_instantly(cibles, {"https://blogtech.fr/top": "redac@blogtech.fr"})
     assert len(leads) == 1 and leads[0]["custom_variables"]["accroche"] == "Il manque X."
+
+
+def test_pages_contact():
+    texte = '<a href="/contactez-nous">x</a> [Mentions](https://blog.fr/mentions-legales) <a href="https://autre.fr/contact">'
+    pages = h.pages_contact("https://blog.fr/top-10", texte)
+    assert pages[0] == "https://blog.fr/contactez-nous" and "https://blog.fr/mentions-legales" in pages
+    assert not any("autre.fr" in p for p in pages) and len(pages) <= 6
