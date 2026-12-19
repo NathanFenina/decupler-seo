@@ -1,13 +1,7 @@
 ---
 name: seo-optimisation-onpage
 description: >
-  Audite une page existante face à un mot-clé (score /100, feux par critère,
-  couverture des entités, Search Console, maillage entrant) puis livre la
-  version optimisée complète, prête à coller. Remplace Yoast et Rank Math.
-  Déclencher sur « optimise cette page », « score SEO », « audit on-page », «
-  passe au vert », « combien de fois répéter le mot-clé », ou une URL ou un
-  texte avec un mot-clé. Pas pour une page neuve → seo-brief puis
-  seo-redaction.
+  Audite une page existante face à un mot-clé (score /100, feux, entités, Search Console, maillage entrant) puis livre la version optimisée, prête à coller. Remplace Yoast et Rank Math. Déclencher sur « optimise cette page », « score SEO », « audit on-page ». Page neuve → seo-brief.
 ---
 
 # Optimisation on-page — noter puis corriger

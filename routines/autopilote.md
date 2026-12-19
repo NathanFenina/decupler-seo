@@ -94,6 +94,24 @@ leads) arrivent par la collecte du vendredi 6h05, faite depuis la tour de contr�
    seulement après le go, le lancement reste humain sauf `auto` (`seo-netlinking`,
    `references/listicles-ia.md`).
 
+6. **Étude trimestrielle** (premier vendredi de janvier, avril, juillet, octobre) : sur le relevé IA
+   du mois, `etude.py --releve donnees/suivi-prompts.csv --marques recherche/etude/marques.csv` donne
+   les tableaux d'une étude publiable (marques nommées contre sites lus, domaines lus par type,
+   thèmes des sous-recherches). Proposition « à valider » : une page d'étude et sa diffusion
+   (`seo-digital-pr`). Les chiffres passent par `faits.md` avant toute page.
+7. **Déclinaison** : une matière vidéo, webinaire ou newsletter enregistrée cette semaine devient un
+   plan de déclinaison (`geo-declinaison`) : la page du site d'abord, les autres canaux en brouillon.
+
+## 3 bis. La revue humaine du vendredi (30 minutes)
+Le dernier message de la routine prépare la revue que Nathan (ou le client) fait en 30 minutes.
+Elle ne lit pas le détail du run, seulement :
+1. les actions « à valider », avec le lien et la décision attendue (oui, non, à revoir) ;
+2. les 3 pages qui ont le plus bougé (J+28) et la règle apprise, s'il y en a une ;
+3. les réponses des IA qui ont changé sur les prompts BOFU (nommé, plus nommé) ;
+4. le hors-site : pages obtenues, refus, campagne prête ;
+5. une question, au plus, sur un point que l'agent ne peut pas trancher.
+Une décision prise en revue s'écrit dans `memoire/decisions.md` au run suivant.
+
 ## 4. Clôturer
 - `etat_court.py ecrire --en-cours "<ce qui est en cours, la prochaine étape>"`.
 - Page de suivi republiée (`_commun.md`), `pilotage.py sauvegarder`.

@@ -1,5 +1,20 @@
 # Journal des versions
 
+## 3.26.0 — études originales, déclinaison, plateformes d'avis, revue humaine
+
+- **`scripts/etude.py`** : tire d'un relevé IA les tableaux d'une étude publiable (marques nommées
+  contre sites lus, domaines les plus lus par type, pages lues par réponse, thèmes des sous-recherches,
+  sites lus mais jamais nommés), limites écrites en tête. Rien n'est inventé : il compte le relevé.
+- **Skill `geo-declinaison`** : une vidéo face caméra, un webinaire, une newsletter ou un entretien
+  deviennent 15 à 25 contenus (page du site d'abord, FAQ, posts LinkedIn, version web de la
+  newsletter, formats courts), avec la préparation d'une vidéo YouTube à partir de la cartographie.
+- **Skill `geo-avis-plateformes`** : G2, Capterra, Appvizer, Trustpilot, Clutch ; fiches cohérentes
+  avec le site, collecte d'avis dans les règles françaises et européennes, réponses, mesure.
+- Routine d'autopilote : étude trimestrielle, déclinaison des matières de la semaine, et **revue
+  humaine du vendredi en 30 minutes** (validations, pages qui ont bougé, réponses des IA, hors-site,
+  une question au plus).
+- Descriptions de 4 skills resserrées (budget global des descriptions).
+
 ## 3.25.3 — hors-site : contacts trouvés sur les pages du site
 
 - `hors_site.py qualifier` cherche l'adresse sur les pages contact, mentions légales et à propos

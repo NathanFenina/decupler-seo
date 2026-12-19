@@ -9,8 +9,10 @@ agents, autres skills). Pour un projet : `carte_skills.py --projet <dossier>`.
 
 | Skill | Quand s'en servir | Pas pour… | Cité par (SOP · cmd · agents · skills) |
 |---|---|---|---|
+| `geo-avis-plateformes` | Présence d'un logiciel ou prestataire B2B sur G2, Capterra, Appvizer, Trustpilot, Clutch : fiches cohérentes, collecte d'avis dans les règles, réponses, mesure. | — | 0 · 0 · 0 · 0 |
 | `geo-citation-tracker` | Explique pourquoi une page précise n'est pas citée par ChatGPT, Perplexity, Claude ou les AI Overviews alors qu'elle se classe : accès des robots IA, index propre à chaque moteur (Bing pour ChatGPT), réponse directe, citabilité, entités ; puis réécrit le passage. | un audit IA du site entier → `geo-visibilite-ia` ; un audit IA du site entier → `geo-visibilite-ia` | 2 · 1 · 0 · 4 |
-| `geo-linkedin` | Prépare des articles LinkedIn (page entreprise, profil, newsletter) qui renforcent l'entité de la marque dans les IA sans dupliquer le site : angle propre, faits de memoire/faits.md, liens, fiche de publication. | — | 0 · 1 · 0 · 0 |
+| `geo-declinaison` | Transforme une prise de parole (vidéo face caméra, webinaire, newsletter, entretien) en 15 à 25 contenus : page du site, FAQ, posts LinkedIn, version web de la newsletter, formats courts, script YouTube. | — | 0 · 0 · 0 · 0 |
+| `geo-linkedin` | Prépare des articles LinkedIn (page entreprise, profil, newsletter) qui renforcent l'entité de la marque dans les IA sans dupliquer le site : angle propre, faits de memoire/faits.md, liens, fiche de publication. | — | 0 · 1 · 0 · 1 |
 | `geo-llms-txt` | Pose l'infrastructure d'accès des IA : robots.txt par robot (OAI-SearchBot, Claude-SearchBot, PerplexityBot, GPTBot…), llms.txt (priorité basse), identité de l'entité et Wikidata. | le balisage JSON-LD d'une page → `seo-schema-jsonld` ; le balisage
   JSON-LD d'une page → `seo-schema-jsonld` | 2 · 1 · 0 · 3 |
 | `geo-share-of-model` | Mesure la part de voix d'une marque dans les réponses des IA sur une batterie de prompts, moteur par moteur et face aux concurrents, puis la suit dans le temps. | le suivi mensuel cartographie + positions → `seo-suivi-mensuel` ; le suivi mensuel
@@ -22,7 +24,7 @@ agents, autres skills). Pour un projet : `carte_skills.py --projet <dossier>`.
 | Skill | Quand s'en servir | Pas pour… | Cité par (SOP · cmd · agents · skills) |
 |---|---|---|---|
 | `seo-audit-360` | Audit SEO complet d'un site : crawl, technique, contenu, E-E-A-T, schema, performance, maillage, IA, par agents en parallèle, avec score de santé /100 et plan priorisé. | une page → `seo-optimisation-onpage` ; une page → `seo-optimisation-onpage` | 0 · 2 · 0 · 2 |
-| `seo-audit-contenu` | Donne à chaque page publiée un verdict et une action (supprimer en 410, rediriger, fusionner, mettre à jour, enrichir, garder) d'après Search Console sur 180 jours et des signaux d'obsolescence, sans rien modifier. | — | 0 · 0 · 0 · 3 |
+| `seo-audit-contenu` | Donne à chaque page publiée un verdict et une action (supprimer en 410, rediriger, fusionner, mettre à jour, enrichir, garder) d'après Search Console sur 180 jours et des signaux d'obsolescence, sans rien modifier. | — | 0 · 0 · 0 · 2 |
 | `seo-core-web-vitals` | Mesure les Core Web Vitals réels (LCP, INP, CLS) avec Chrome DevTools, trouve la cause de chaque métrique dégradée et applique les correctifs front. | — | 0 · 1 · 0 · 0 |
 | `seo-crawl-architecture` | Crawle un site et cartographie son architecture : profondeur, pages orphelines, culs-de-sac, autorité interne, budget de crawl, plan de restructuration. | la carte mot-clé par page → `seo-cartographie` | 0 · 1 · 0 · 1 |
 | `seo-indexation` | Diagnostique et corrige l'indexation : pages découvertes ou explorées non indexées, sitemaps, robots.txt, canonicals, duplication, budget de crawl. | — | 2 · 1 · 0 · 4 |
@@ -30,7 +32,7 @@ agents, autres skills). Pour un projet : `carte_skills.py --projet <dossier>`.
 | `seo-onboarding` | Point d'entrée du plugin : diagnostique ce qui est branché, dit quoi connecter en premier et pourquoi, configure le projet, lance la première action utile. | — | 0 · 2 · 0 · 1 |
 | `seo-technique-autofix` | Audit technique et correctifs appliqués : robots.txt, sitemaps, canonicals, redirections, balises, hreflang, headers, données structurées ; génère le patch, l'applique dans le dépôt ou le CMS, vérifie. | l'indexation seule → `seo-indexation` ; l'indexation seule → `seo-indexation` | 0 · 2 · 0 · 3 |
 | `seo-veille` | Surveillance continue d'un site (positions, indexation, erreurs, Core Web Vitals, liens perdus, mises à jour Google, concurrents) avec alerte et diagnostic ; veille vidéo par transcription YouTube. | — | 0 · 2 · 0 · 1 |
-| `seo-veille-qualite` | Chaque mois, relit les pages déjà publiées face à la SERP du moment : note sur 100 (intention, valeur et gap sémantique, concurrence, GEO, on-page), historique des scores, pages les plus faibles d'abord, corrélation avec les mesures J+28. | une page neuve → `seo-benchmark` ; une page neuve → `seo-benchmark` | 0 · 0 · 0 · 1 |
+| `seo-veille-qualite` | Chaque mois, relit les pages publiées face à la SERP du moment : note sur 100, historique, pages faibles d'abord, corrélation avec J+28. | — | 0 · 0 · 0 · 1 |
 
 ## Contenu
 
@@ -39,14 +41,14 @@ agents, autres skills). Pour un projet : `carte_skills.py --projet <dossier>`.
 | `seo-benchmark` | Avant de créer ou refondre une page, relève les 5 meilleures pages concurrentes sur sa requête et fixe la grille « faire mieux » (battre la meilleure sur au moins 5 axes). | une analyse de concurrents à l'échelle du site → `seo-competitor-gap` ; une analyse de concurrents à l'échelle du site → `seo-competitor-gap` | 2 · 1 · 1 · 6 |
 | `seo-brief` | Produit le brief SEO/GEO d'une page, création ou optimisation : SERP et top 5 mesurés, intention, carte des entités, information gain, plan Hn, réponse directe et FAQ rédigées, fan-out, schema, maillage. | rédiger le texte → `seo-redaction` ; rédiger le texte → `seo-redaction` | 2 · 2 · 0 · 10 |
 | `seo-comparatifs` | Produit des pages comparatives et « alternatives à X » à intention commerciale : critères explicites, tableau, méthodologie et positionnement honnêtes, schema adapté. | — | 0 · 1 · 0 · 1 |
-| `seo-copywriting` | Écrit ou réécrit une page commerciale (offre, service, formation, landing) qui convainc et convertit sans perdre le SEO : top 5 lu, gap sémantique du brouillon, bénéfices et scènes métier, preuves réelles, objections, CTA, score copywriting.py. | un article → `seo-redaction` ; un article → `seo-redaction` | 1 · 1 · 0 · 0 |
+| `seo-copywriting` | Écrit ou réécrit une page commerciale (offre, service, landing) qui convertit sans perdre le SEO : top 5 lu, gap sémantique, bénéfices, preuves, objections, CTA, score copywriting.py. | — | 1 · 1 · 0 · 0 |
 | `seo-eeat` | Évalue et renforce les signaux E-E-A-T d'une page ou d'un site (expérience, expertise, autorité, confiance) selon les Quality Rater Guidelines : note /40, verdict et correctifs localisés. | — | 2 · 1 · 0 · 5 |
 | `seo-faq-paa` | Génère une FAQ (4-6 questions, 8-12 sur un pilier) à partir des PAA réels, de Reddit et des objections, avec réponses citables de 40-80 mots et le FAQPage correspondant. | — | 0 · 1 · 0 · 4 |
 | `seo-humanisation` | Dernière passe sur un texte français : retire les tics d'écriture générée (vocabulaire de modèle, triades, tirets cadratins, ton promo, conclusions-résumés) sans toucher au fond, aligné sur memoire/style.md, avec score par script et contrôle qu'aucun chiffre n'apparaît. | — | 2 · 1 · 0 · 2 |
 | `seo-lead-magnet` | Crée ou refond une page lead magnet (guide, kit, modèles contre un email) qui ranke et capture : mot-clé et prompt principaux, preuves réelles, livrable téléchargeable, formulaire qui ne cache jamais le contenu à Google, parcours vérifié. | — | 0 · 0 · 0 · 1 |
 | `seo-meta-serp` | Optimise title et meta description pour le clic et la citation par les IA : 3 variantes de title, 2 de meta, largeur en pixels, aperçu SERP, recommandation ; une page ou un lot. | — | 2 · 1 · 0 · 5 |
-| `seo-optimisation-onpage` | Audite une page existante face à un mot-clé (score /100, feux par critère, couverture des entités, Search Console, maillage entrant) puis livre la version optimisée complète, prête à coller. | une page neuve → `seo-brief` ; une page neuve → `seo-brief` | 2 · 2 · 0 · 10 |
-| `seo-redaction` | Rédige tout article, page ou texte web, même court et sans brief, optimisé SEO et GEO dans un style humain : recherche avant écriture, zéro chiffre inventé (emplacements à compléter), carte des entités couverte, mot-clé aligné sans quota, passages citables, FAQ, relecture. | le plan seul → `seo-brief` ; le plan seul → `seo-brief` | 2 · 2 · 0 · 13 |
+| `seo-optimisation-onpage` | Audite une page existante face à un mot-clé (score /100, feux, entités, Search Console, maillage entrant) puis livre la version optimisée, prête à coller. | — | 2 · 2 · 0 · 10 |
+| `seo-redaction` | Rédige tout article, page ou texte web, même sans brief, optimisé SEO et GEO dans un style humain : recherche avant écriture, zéro chiffre inventé, entités couvertes, passages citables, FAQ, relecture. | — | 2 · 2 · 0 · 13 |
 
 ## Recherche et stratégie
 
@@ -89,7 +91,7 @@ agents, autres skills). Pour un projet : `carte_skills.py --projet <dossier>`.
 |---|---|---|---|
 | `seo-design-pages` | Conçoit le design d'une page qui convertit : gabarit par type de page, nombre et place des CTA, bannières (contact, confiance, témoignages, lead magnet), plan d'images, règles mobile, accessibilité et checklist avant publication. | coder la page → `seo-page-builder-html` ; coder
   la page → `seo-page-builder-html` | 2 · 1 · 2 · 7 |
-| `seo-entites-triplets` | Rend les faits clés d'une page extractibles : triplets sujet — prédicat — objet, entités reliées à Wikidata par about / mentions / sameAs, une seule valeur par fait sur tout le site (registre memoire/entites.csv et triplets.csv, contrôle par script). | le graphe JSON-LD complet → `seo-schema-jsonld` ; le graphe JSON-LD complet → `seo-schema-jsonld` | 2 · 1 · 2 · 8 |
+| `seo-entites-triplets` | Rend les faits clés d'une page extractibles : triplets sujet — prédicat — objet, entités reliées à Wikidata par about / mentions / sameAs, une seule valeur par fait sur tout le site (registre memoire/entites.csv et triplets.csv, contrôle par script). | le graphe JSON-LD complet → `seo-schema-jsonld` ; le graphe JSON-LD complet → `seo-schema-jsonld` | 2 · 1 · 2 · 9 |
 | `seo-hreflang-i18n` | Audite et génère le hreflang des sites multilingues ou multi-pays : liens retour, x-default, codes langue-région, architecture (ccTLD, sous-domaine, sous-dossier), erreurs Search Console. | — | 0 · 1 · 0 · 1 |
 | `seo-images` | Audite et optimise les images (poids, formats, dimensions, alt, lazy loading, LCP, CLS, sitemap images) et prévoit l'illustration d'un contenu neuf. | le plan d'images d'une maquette → `seo-design-pages` ; le plan d'images
   d'une maquette → `seo-design-pages` | 0 · 1 · 0 · 2 |
@@ -104,8 +106,8 @@ agents, autres skills). Pour un projet : `carte_skills.py --projet <dossier>`.
 |---|---|---|---|
 | `seo-digital-pr` | Conçoit des contenus qui attirent liens et citations (études de données, baromètres, outils gratuits, classements) et pilote leur diffusion presse et communautés. | la prospection de liens → `seo-netlinking` ; la
   prospection de liens → `seo-netlinking` | 0 · 1 · 0 · 2 |
-| `seo-local` | SEO local : fiche Google Business Profile, NAP cohérent, citations, avis, pages ville sans doorway pages, schema LocalBusiness, pack local. | des centaines de pages générées → `seo-programmatique` ; des centaines de pages générées → `seo-programmatique` | 0 · 1 · 0 · 2 |
-| `seo-netlinking` | Pilote une campagne de netlinking : audit du profil de liens, prospection qualifiée et notée, prises de contact rédigées, suivi des liens obtenus, perdus et toxiques. | attirer des liens par un contenu → `seo-digital-pr` ; attirer des liens par un contenu → `seo-digital-pr` | 0 · 2 · 1 · 4 |
+| `seo-local` | SEO local : fiche Google Business Profile, NAP cohérent, citations, avis, pages ville sans doorway pages, schema LocalBusiness, pack local. | des centaines de pages générées → `seo-programmatique` ; des centaines de pages générées → `seo-programmatique` | 0 · 1 · 0 · 3 |
+| `seo-netlinking` | Pilote une campagne de netlinking : audit du profil de liens, prospection qualifiée et notée, prises de contact rédigées, suivi des liens obtenus, perdus et toxiques. | attirer des liens par un contenu → `seo-digital-pr` ; attirer des liens par un contenu → `seo-digital-pr` | 0 · 2 · 1 · 5 |
 | `seo-reddit-communautes` | Repère les discussions Reddit, Quora et forums utiles à la citation par les IA et au trafic, les note et rédige des réponses honnêtes prêtes à publier (jamais automatiquement) ; extrait le vocabulaire réel de l'audience. | — | 0 · 1 · 0 · 1 |
 
 ## Autres
@@ -122,8 +124,9 @@ _(aucun)_
 
 ### Skills cités nulle part
 
-_(aucun)_
+- `geo-avis-plateformes` : le relier dans une SOP ou une commande, ou le retirer s'il ne sert pas
+- `geo-declinaison` : le relier dans une SOP ou une commande, ou le retirer s'il ne sert pas
 
 ### Sans frontière « Pas pour … »
 
-29 skill(s) : `geo-linkedin`, `seo-audit-contenu`, `seo-comparatifs`, `seo-core-web-vitals`, `seo-cycle`, `seo-ecommerce`, `seo-eeat`, `seo-faq-paa`, `seo-hreflang-i18n`, `seo-humanisation`, `seo-indexation`, `seo-journal-mesure`, `seo-lead-magnet`, `seo-maillage-interne`, `seo-meta-serp`, `seo-migration`, `seo-nouveau-projet`, `seo-onboarding`, `seo-opportunites`, `seo-pilotage`, `seo-programmatique`, `seo-publication-cms`, `seo-quick-wins`, `seo-reddit-communautes`, `seo-reporting`, `seo-schema-jsonld`, `seo-suivi-mensuel`, `seo-traffic-drop`, `seo-veille`
+35 skill(s) : `geo-avis-plateformes`, `geo-declinaison`, `geo-linkedin`, `seo-audit-contenu`, `seo-comparatifs`, `seo-copywriting`, `seo-core-web-vitals`, `seo-cycle`, `seo-ecommerce`, `seo-eeat`, `seo-faq-paa`, `seo-hreflang-i18n`, `seo-humanisation`, `seo-indexation`, `seo-journal-mesure`, `seo-lead-magnet`, `seo-maillage-interne`, `seo-meta-serp`, `seo-migration`, `seo-nouveau-projet`, `seo-onboarding`, `seo-opportunites`, `seo-optimisation-onpage`, `seo-pilotage`, `seo-programmatique`, `seo-publication-cms`, `seo-quick-wins`, `seo-redaction`, `seo-reddit-communautes`, `seo-reporting`, `seo-schema-jsonld`, `seo-suivi-mensuel`, `seo-traffic-drop`, `seo-veille`, `seo-veille-qualite`

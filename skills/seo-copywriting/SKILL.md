@@ -1,12 +1,7 @@
 ---
 name: seo-copywriting
 description: >
-  Écrit ou réécrit une page commerciale (offre, service, formation, landing)
-  qui convainc et convertit sans perdre le SEO : top 5 lu, gap sémantique du
-  brouillon, bénéfices et scènes métier, preuves réelles, objections, CTA,
-  score copywriting.py. Déclencher sur « copywriting », « plus vendeur »,
-  « ça ne donne pas envie », « page qui convertit ». Pas pour un article →
-  seo-redaction ; pas pour la seule passe anti-tics → seo-humanisation.
+  Écrit ou réécrit une page commerciale (offre, service, landing) qui convertit sans perdre le SEO : top 5 lu, gap sémantique, bénéfices, preuves, objections, CTA, score copywriting.py. Déclencher sur « copywriting », « plus vendeur », « page qui convertit ». Article → seo-redaction.
 ---
 
 # Copywriting — une page qui donne envie d'appeler

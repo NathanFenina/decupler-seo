@@ -1,4 +1,4 @@
-# Les 57 skills
+# Les 59 skills
 
 Chaque skill se déclenche tout seul sur les bonnes formulations. Vous pouvez
 aussi l'appeler par son nom.
@@ -72,6 +72,8 @@ aussi l'appeler par son nom.
 | `geo-llms-txt` | llms.txt, crawlers IA, entité, Wikidata, cohérence de marque | « llms.txt », « GPTBot », « entité » |
 | `geo-share-of-model` | Part de voix mesurée, suivi mensuel, benchmark | « share of model », « suivi des citations » |
 | `geo-linkedin` | Articles LinkedIn (page entreprise ou profil) qui servent la citation par les IA et l'entité sans dupliquer le site : format, angle, faits, anti-duplication, fiche de publication manuelle, mesure à J+30 | « article LinkedIn », « page entreprise », « newsletter LinkedIn » |
+| `geo-declinaison` | Une prise de parole (vidéo face caméra, webinaire, newsletter, entretien) déclinée en 15 à 25 contenus, page du site d'abord, version web de la newsletter, préparation YouTube | « décline cette vidéo », « version web de la newsletter », « script face caméra » |
+| `geo-avis-plateformes` | G2, Capterra, Appvizer, Trustpilot, Clutch : fiches cohérentes, collecte d'avis dans les règles, réponses, mesure | « G2 », « Capterra », « avis logiciel » |
 
 ## Autorité et acquisition
 

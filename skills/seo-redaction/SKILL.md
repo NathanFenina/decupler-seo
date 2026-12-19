@@ -1,13 +1,7 @@
 ---
 name: seo-redaction
 description: >
-  Rédige tout article, page ou texte web, même court et sans brief, optimisé
-  SEO et GEO dans un style humain : recherche avant écriture, zéro chiffre
-  inventé (emplacements à compléter), carte des entités couverte, mot-clé
-  aligné sans quota, passages citables, FAQ, relecture. Déclencher sur «
-  rédige un article sur », « écris un article », « écris cette page », «
-  article de blog », « rédige à partir du brief ». Pas pour le plan seul →
-  seo-brief.
+  Rédige tout article, page ou texte web, même sans brief, optimisé SEO et GEO dans un style humain : recherche avant écriture, zéro chiffre inventé, entités couvertes, passages citables, FAQ, relecture. Déclencher sur « rédige un article sur », « écris cette page », « article de blog ». Plan seul → seo-brief.
 ---
 
 # Rédaction — écrire quelque chose qui mérite d'exister

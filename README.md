@@ -8,7 +8,7 @@ Une méthode qui audite, corrige, rédige, publie — puis **mesure si ça a mar
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-yellow)](LICENSE)
 [![Français](https://img.shields.io/badge/langue-fran%C3%A7ais-blue)](#)
 
-57 skills · 18 agents · 52 scripts Python (le cœur sans aucune dépendance) · 15 MCP préconfigurés · 18 SOP · 586 tests · 63 évaluations
+59 skills · 18 agents · 53 scripts Python (le cœur sans aucune dépendance) · 15 MCP préconfigurés · 18 SOP · 599 tests · 63 évaluations
 
 > **Par où commencer ?** [Prise en main pas à pas](docs/PRISE-EN-MAIN.md) : le plugin en
 > 15 minutes, votre premier projet en 1 heure, ou rejoindre un projet comme prestataire, avec ce que
@@ -206,7 +206,7 @@ Search Console se lit aussi en direct, sans intermédiaire, avec
 ## La méthode
 
 <details>
-<summary><b>57 skills</b>, en 8 familles</summary>
+<summary><b>59 skills</b>, en 8 familles</summary>
 
 | Famille | Skills |
 |---|---|
@@ -215,7 +215,7 @@ Search Console se lit aussi en direct, sans intermédiaire, avec
 | **Recherche et stratégie** | `seo-opportunites` · `seo-cartographie` · `seo-quick-wins` · `seo-keyword-research` · `seo-competitor-gap` · `seo-benchmark` · `seo-cocon-semantique` · `seo-serp-analysis` · `seo-traffic-drop` |
 | **Contenu** | `seo-brief` · `seo-redaction` · `seo-humanisation` · `seo-copywriting` · `seo-optimisation-onpage` · `seo-meta-serp` · `seo-faq-paa` · `seo-eeat` · `seo-comparatifs` · `seo-lead-magnet` |
 | **Structure et échelle** | `seo-design-pages` · `seo-page-builder-html` · `seo-programmatique` · `seo-maillage-interne` · `seo-schema-jsonld` · `seo-entites-triplets` · `seo-hreflang-i18n` · `seo-images` |
-| **GEO — moteurs IA** | `geo-visibilite-ia` · `geo-citation-tracker` · `geo-llms-txt` · `geo-share-of-model` · `geo-linkedin` |
+| **GEO — moteurs IA** | `geo-visibilite-ia` · `geo-citation-tracker` · `geo-llms-txt` · `geo-share-of-model` · `geo-linkedin` · `geo-declinaison` · `geo-avis-plateformes` |
 | **Autorité** | `seo-netlinking` · `seo-reddit-communautes` · `seo-local` · `seo-digital-pr` |
 | **Pilotage** | `seo-nouveau-projet` · `seo-cycle` · `seo-pilotage` · `seo-journal-mesure` · `seo-publication-cms` · `seo-pilotage-notion` · `seo-reporting` · `seo-dashboard` · `seo-ecommerce` |
 
