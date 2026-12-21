@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Marketplace Décupler — outillage SEO & GEO agentique pour Claude Code.",
-    "version": "3.28.0"
+    "version": "3.29.0"
   },
   "plugins": [
     {
       "name": "decupler-seo",
       "source": "./",
       "description": "60 skills SEO/GEO, 19 agents spécialisés, 15 MCP préconfigurés. De l'audit à la publication, en autonomie.",
-      "version": "3.28.0",
+      "version": "3.29.0",
       "category": "seo",
       "keywords": ["seo", "geo", "aeo", "content", "netlinking", "technique"]
     }

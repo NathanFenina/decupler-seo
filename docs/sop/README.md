@@ -27,7 +27,7 @@ la commande, les étapes, les MCP nécessaires, le livrable, les pièges.
 | [Analyse GSC / GA4](12-analyse-gsc-ga4.md) | `seo-gsc-analyses`, `seo-quick-wins` | `/seo quickwins, ou /seo gsc` |
 | [Visibilité IA](13-visibilite-ia.md) | `geo-share-of-model`, `geo-visibilite-ia`, `geo-citation-tracker` | `/seo geo <url>, ou /seo share-of-model` |
 | [Reporting](14-reporting.md) | `seo-reporting`, `seo-dashboard`, `seo-pilotage` | `/seo rapport, puis /seo dashboard` |
-| [Lancer l'agent hors-site](19-lancer-l-agent-hors-site.md) | `seo-netlinking`, `geo-avis-plateformes`, agent `seo-netlinking` | `hors_site.py carte`, puis `cibles`, `qualifier`, `instantly` |
+| [Lancer l'agent hors-site](19-lancer-l-agent-hors-site.md) | `seo-netlinking`, `geo-avis-plateformes`, agent `seo-netlinking` | `hors_site.py carte`, puis `cibles`, `qualifier`, `instantly --type`, `reponses` |
 | [Le circuit entre dépôts](20-circuit-entre-depots.md) | tous | `projet.py circuit`, `remonter`, `sync-tous` |
 | [Tenir les plateformes d'avis](21-plateformes-d-avis.md) | `geo-avis-plateformes`, `seo-local` | `hors_site.py carte`, tableau mensuel |
 | [La formule Performance](22-formule-performance.md) | `seo-reddit-communautes`, `seo-digital-pr`, `geo-avis-plateformes`, agent `seo-relecteur-bareme` | `formule.py plan`, `bareme.py passer`, `formule.py compteur` |

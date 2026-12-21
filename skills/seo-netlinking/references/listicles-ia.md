@@ -14,7 +14,8 @@ avec le bon positionnement, dans les pages que les IA ouvrent sur les questions 
 | chaque mois | pages à viser, notées (lues dans une réponse qui ne nous nomme pas, concurrent nommé, étape du funnel) | `hors_site.py cibles [--serp "meilleurs …"]` |
 | chaque semaine | lire 10 pages : déjà présents ? concurrents ? contact ? | `hors_site.py qualifier --max 10` |
 | chaque semaine | écrire l'accroche de chaque page qualifiée, puis la passer à `prete` | l'agent, à la main dans `cibles.csv` |
-| chaque semaine | préparer la campagne en brouillon dans Instantly | `hors_site.py instantly --campagne "…" [--creer]` |
+| chaque semaine | préparer la campagne en brouillon dans Instantly, une par type de cible | `hors_site.py instantly --campagne "…" --type liste [--creer]` |
+| chaque vendredi | lire et classer les réponses, brouillons des positives au lot | `hors_site.py reponses` |
 | chaque semaine | voir ce qui est obtenu ou perdu | `hors_site.py suivi` |
 | chaque mois | les IA nous nomment-elles davantage sur les prompts concernés ? | `suivi.py prompts`, `suivi.py rapport` |
 
@@ -43,8 +44,8 @@ Une ligne, écrite après avoir lu la page, jamais générique :
    d'acheteur pour laquelle on est le bon choix (pas « le meilleur »).
 
 Interdits : « échange de liens » proposé d'entrée, superlatifs, pièce jointe, plus de 90 mots, relance
-au-delà d'une. Un éditeur qui demande un paiement : la page passe en `refusee` avec la note, sauf
-décision humaine (un lien payé porte `rel="sponsored"`).
+au-delà d'une. Un éditeur qui demande un paiement : la page passe en `payant` (`hors_site.py reponses`
+le fait seul), on ne le relance jamais, sauf décision humaine (un lien payé porte `rel="sponsored"`).
 
 ## Les boîtes d'envoi
 

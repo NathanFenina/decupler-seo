@@ -150,10 +150,12 @@ autonomie:
 # boites_envoi : les boîtes Instantly dédiées (domaines d'envoi préchauffés), jamais l'adresse
 # principale ni une adresse personnelle. plafond_jour : e-mails par boîte et par jour.
 # requetes_listicles : requêtes « meilleurs … » à surveiller dans Google, en plus des pages lues par les IA.
+# signature : signature des brouillons de réponse préparés par `hors_site.py reponses` (défaut : projet.nom).
 hors_site:
   boites_envoi: []
   plafond_jour: 20
   requetes_listicles: []
+  signature: ""
 
 # ─── FORMULE VENDUE (formule.py, SOP 22) ─────────────────────────
 # Vide ou « aucune » : routine standard. « performance » ajoute les gestes du pilote, chaque

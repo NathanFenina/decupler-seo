@@ -236,7 +236,8 @@ vient du relevé IA mensuel, et `hors_site.py` mène la boucle jusqu'à la prés
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/hors_site.py" carte            # qui est lu, par type de source
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/hors_site.py" cibles --serp "meilleurs logiciels de …"
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/hors_site.py" qualifier --max 10
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/hors_site.py" instantly --campagne "Listicles T1"   # simulation
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/hors_site.py" instantly --campagne "Listicles T1" --type liste   # simulation
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/hors_site.py" reponses       # classe les réponses, lot du vendredi, n'envoie rien
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/hors_site.py" suivi
 ```
 

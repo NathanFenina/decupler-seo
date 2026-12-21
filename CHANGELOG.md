@@ -1,5 +1,39 @@
 # Journal des versions
 
+## 3.29.0 : hors-site, une séquence par type, aucun e-mail à trou, lecture des réponses
+
+- **Une séquence par type de cible** : `hors_site.py instantly` lit
+  `recherche/hors-site/sequences/<type>.json`, avec repli sur `sequence.json` (usage actuel
+  inchangé) puis sur la séquence par défaut. `--type liste` ne pousse que les pages de ce type :
+  une campagne Instantly par type. Sans `--type`, `--creer` refuse quand les pages prêtes relèvent
+  de séquences différentes.
+- **Variables propres à la page** lues dans la note (`vars={…}`) ou dans une colonne `variables`
+  (JSON), envoyées en custom variables du lead.
+- **Mapping des leads corrigé** : `firstName` vient du prénom du contact privé (colonne `prenom` de
+  `donnees/prive/contacts-hors-site.csv`), `companyName` du nom du site (`nom_site`), jamais du
+  domaine ; `page_cible` est l'URL de leur page ; `notre_page` (et `page`) la page de notre site à
+  pousser. Avant, `page` valait l'URL de la cible et `titre`, `liste`, `preuve`, `rubrique`,
+  `episode` arrivaient vides.
+- **Aucun e-mail avec un trou** : un lead dont une variable de sa séquence est vide n'est pas poussé
+  et part dans `recherche/hors-site/a-completer.csv` (domaine, type, variables manquantes).
+- **Statuts `payant`, `ecartee`, `a-enrichir`** reconnus : jamais poussés, comptés dans le résumé.
+  Un contact en campagne, qui a refusé ou qui demande de l'argent ne reçoit plus de lead.
+  Les colonnes ajoutées à `cibles.csv` ou au fichier de contacts sont conservées à la réécriture.
+- **Délai de relance corrigé** : dans l'API Instantly v2, `steps[i].delay` est le délai avant
+  l'e-mail SUIVANT (jours, `delay_unit`). Le `delai` de nos fichiers (jours après le message
+  précédent) est donc porté par l'étape d'avant ; jusqu'ici le premier message portait `delay: 0`
+  et la relance pouvait partir le jour même. Relance par défaut à 7 jours. SOP 19 documente la
+  règle ; une campagne créée avant 3.29.0 est à vérifier dans Instantly avant lancement.
+- **`hors_site.py reponses`** : lit les réponses reçues sur les campagnes hors-site
+  (`GET emails?campaign_id=…&email_type=received`, paginé), retire le message cité, les classe
+  (positive, prix, conditions, non, absence, renvoi, a_lire), met à jour `cibles.csv` (accepte,
+  payant, refusee, repondu ; une page obtenue, refusée ou payante ne bouge plus) et écrit le lot du
+  vendredi `recherche/hors-site/lot-reponses-AAAA-MM-JJ.md` : domaine, classe, statut, geste à
+  faire, brouillon de réponse pour chaque positive. Jamais d'adresse ni de nom dans le lot (texte
+  des réponses dans `donnees/prive/reponses-hors-site.csv`). N'envoie rien. Nouvelle clé
+  `hors_site.signature`.
+- Appels Instantly avec l'en-tête `User-Agent: Mozilla/5.0`, exigé par l'API.
+
 ## 3.28.0 : porte du barème et formule Performance activable par configuration
 
 - **Agent `seo-relecteur-bareme`** : la dernière porte d'une page neuve, après la rédaction,
