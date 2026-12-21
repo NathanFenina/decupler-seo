@@ -83,6 +83,11 @@ class TestFormuleReglages(ConfigIsolee):
             self.assertIn(e, janvier)
         fevrier = [g["etape"] for g in formule.gestes(r, dt.date(2027, 2, 5))]
         self.assertNotIn("formule-etude", fevrier)
+        self.ecrire("decupler-seo.config.yml", CONFIG_PERF.replace("  non_applicable: []", "  etude_mois: [3, 6, 9, 12]"))
+        r = formule.reglages()
+        self.assertNotIn("formule-etude", [g["etape"] for g in formule.gestes(r, dt.date(2027, 1, 1))])
+        self.assertIn("formule-etude", [g["etape"] for g in formule.gestes(r, dt.date(2027, 3, 5))])
+        self.assertEqual(formule.cibles_du_mois(r, "2027-03")["etude"], 1)
         self.assertNotIn("formule-linkedin", janvier)
         self.assertIn("--qui Paul", formule.gestes(r, dt.date(2027, 1, 15))[0]["quoi"])
 

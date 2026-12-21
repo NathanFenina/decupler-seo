@@ -69,7 +69,7 @@ pages neuves est `formule.pages_par_semaine` (il prime sur `cycle.pages_neuves_p
   (`seo-reddit-communautes`), au lot avec `--qui <pilotage.proprietaire>` : il poste depuis son compte.
 - Premier vendredi du mois : `formule.articles_invites_par_mois` articles invités (média, angle, plan,
   brouillon), point avis (SOP 21 : état des fiches, réponses prêtes, clients à solliciter, message
-  prêt), rappel vidéo et webinaire (3 sujets, 2 webinaires). Janvier, avril, juillet, octobre : l'étude.
+  prêt), rappel vidéo et webinaire (3 sujets, 2 webinaires). Mois de `formule.etude_mois` (défaut 1, 4, 7, 10) : l'étude.
 - Chaque élément préparé : `formule.py noter --type <page|reddit_quora|article_invite|avis|etude|video>
   --titre "…" --lien <…>` ; quand le propriétaire a posté ou envoyé : même commande, `--statut publie`
   ou `envoye`.

@@ -118,8 +118,8 @@ leads) arrivent par la collecte du vendredi 6h05, faite depuis la tour de contr�
    plafond des pages neuves est `formule.pages_par_semaine`. Chaque semaine : les réponses Reddit ou
    Quora rédigées au lot (`--qui <pilotage.proprietaire>`, qui poste depuis son compte). Au premier
    passage du mois : articles invités en brouillon, point avis (état des fiches, réponses prêtes,
-   clients à solliciter, message prêt), rappel vidéo et webinaire ; en janvier, avril, juillet et
-   octobre, l'étude. Chaque élément préparé : `formule.py noter --type <type> --titre "…" --lien <…>`.
+   clients à solliciter, message prêt), rappel vidéo et webinaire ; aux mois de `formule.etude_mois`
+   (défaut : janvier, avril, juillet, octobre), l'étude. Chaque élément préparé : `formule.py noter --type <type> --titre "…" --lien <…>`.
    Avant `pilotage.py mois` : `formule.py compteur --dans donnees/semaine.json` (compteur du pilote
    dans le bilan : sortis face à la cible, et de qui on attend quoi). Rien n'est posté, envoyé ni
    publié hors du site par la routine.

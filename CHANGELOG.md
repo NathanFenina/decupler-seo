@@ -19,7 +19,7 @@
   par page.
 - **Formule Performance activable par configuration** : bloc `formule:` (`nom`, `pages_par_semaine`
   4 par défaut, `pages_par_mois`, `reddit_quora_par_semaine` 2, `communautes`,
-  `articles_invites_par_mois` 2, `avis_mensuel`, `avis_plateformes`, `etude_trimestrielle`,
+  `articles_invites_par_mois` 2, `avis_mensuel`, `avis_plateformes`, `etude_trimestrielle`, `etude_mois`,
   `rappel_video`, `linkedin: off`, `non_applicable`) et `pilotage.proprietaire`. Rien ne change tant
   que `formule.nom` n'est pas `performance`. **SOP 22 « La formule Performance »**.
 - **`formule.py`** : `etat`, `plan` (gestes de la semaine, du mois, du trimestre), `noter` (journal

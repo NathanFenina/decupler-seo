@@ -68,6 +68,18 @@ def _booleen(cle: str, defaut: bool) -> bool:
     return v in ("true", "oui", "yes", "on", "1")
 
 
+def _mois_etude() -> tuple[int, ...]:
+    """Mois de l'étude trimestrielle (`formule.etude_mois`, ex. [3, 6, 9, 12]) ; défaut : 1, 4, 7, 10."""
+    mois = []
+    for v in lire_liste("formule.etude_mois"):
+        try:
+            if 1 <= int(v) <= 12:
+                mois.append(int(v))
+        except ValueError:
+            continue
+    return tuple(mois) or MOIS_ETUDE
+
+
 def reglages() -> dict:
     nom = lire_valeur("formule.nom").strip().lower()
     pps = _entier("pages_par_semaine", DEFAUTS["pages_par_semaine"])
@@ -86,6 +98,7 @@ def reglages() -> dict:
         "avis_mensuel": _booleen("avis_mensuel", DEFAUTS["avis_mensuel"]),
         "avis_plateformes": lire_liste("formule.avis_plateformes"),
         "etude_trimestrielle": _booleen("etude_trimestrielle", DEFAUTS["etude_trimestrielle"]),
+        "etude_mois": _mois_etude(),
         "rappel_video": _booleen("rappel_video", DEFAUTS["rappel_video"]),
         "linkedin": linkedin,
         "non_applicable": [x for x in lire_liste("formule.non_applicable") if x in NON_APPLICABLES],
@@ -119,7 +132,7 @@ def cibles_du_mois(r: dict, mois: str) -> dict:
     m = int(mois[5:7])
     c = {"page": r["pages_par_mois"], "reddit_quora": r["reddit_quora_par_semaine"] * 4,
          "article_invite": r["articles_invites_par_mois"], "avis": 1, "video": 1,
-         "etude": 1 if m in MOIS_ETUDE else 0, "linkedin": 0}
+         "etude": 1 if m in r.get("etude_mois", MOIS_ETUDE) else 0, "linkedin": 0}
     return {t: (n if t == "page" or applicable(r, t) else 0) for t, n in c.items()}
 
 
@@ -155,7 +168,7 @@ def gestes(r: dict, jour: dt.date) -> list[dict]:
             g.append({"etape": "formule-video", "type": "video", "niveau": "proposer",
                       "quoi": "Rappel vidéo et webinaire : 3 sujets de vidéo tirés des questions du mois, 2 propositions "
                               "de webinaire (client, partenaire) ; rien n'est envoyé à un invité"})
-        if jour.month in MOIS_ETUDE and applicable(r, "etude"):
+        if jour.month in r.get("etude_mois", MOIS_ETUDE) and applicable(r, "etude"):
             g.append({"etape": "formule-etude", "type": "etude", "niveau": "proposer",
                       "quoi": "Étude trimestrielle (etude.py) : tableaux, réponses brutes publiées en CSV à côté des totaux, "
                               "chiffres dans memoire/faits.md avant toute page"})

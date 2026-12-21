@@ -172,6 +172,7 @@ formule:
   avis_mensuel: true                # état des fiches, réponses prêtes, clients à solliciter
   avis_plateformes: []              # ex. [google, trustpilot] ; vide = selon geo-avis-plateformes
   etude_trimestrielle: true         # janvier, avril, juillet, octobre, réponses brutes publiées
+  etude_mois: []                    # mois de l'étude ; vide = [1, 4, 7, 10]
   rappel_video: true                # 3 sujets de vidéo et 2 webinaires proposés chaque mois
   linkedin: off                     # off | brouillons (posts rédigés au lot, jamais publiés par la routine)
   non_applicable: []                # gestes sans objet ici : reddit_quora, article_invite, avis, etude, video, linkedin

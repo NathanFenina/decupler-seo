@@ -31,6 +31,7 @@ formule:
   avis_mensuel: true
   avis_plateformes: []              # vide = plateformes de geo-avis-plateformes selon l'activité
   etude_trimestrielle: true
+  etude_mois: []                    # vide = janvier, avril, juillet, octobre
   rappel_video: true
   linkedin: off                     # off | brouillons
   non_applicable: []                # reddit_quora, article_invite, avis, etude, video, linkedin
@@ -50,7 +51,7 @@ routine a lu.
 | Réponses Reddit ou Quora | `reddit_quora_par_semaine` | trouve le fil, lit les règles, rédige la réponse | poste depuis son compte |
 | Articles invités | `articles_invites_par_mois`, premier passage du mois | média cible, angle, plan, brouillon complet | envoie le pitch |
 | Avis | premier passage du mois | état des fiches, réponses prêtes, clients à solliciter, message prêt | envoie et publie les réponses |
-| Étude | janvier, avril, juillet, octobre | tableaux (`etude.py`), réponses brutes en CSV, chiffres dans `faits.md` | valide la page d'étude |
+| Étude | `etude_mois` (défaut : janvier, avril, juillet, octobre) | tableaux (`etude.py`), réponses brutes en CSV, chiffres dans `faits.md` | valide la page d'étude |
 | Vidéo et webinaire | premier passage du mois | 3 sujets de vidéo, 2 propositions de webinaire | choisit, contacte, tourne |
 | Compteur | chaque semaine | `formule.py compteur --dans donnees/semaine.json` | lit le bilan |
 
@@ -102,7 +103,7 @@ La routine ne poste, n'envoie et ne publie jamais rien hors du site (garde-fous
 
 ## Le trimestre
 
-8. **Étude** (janvier, avril, juillet, octobre ; `geo-guides-piliers`, `etude.py`) : sur le relevé
+8. **Étude** (mois de `formule.etude_mois`, par défaut janvier, avril, juillet, octobre ; `geo-guides-piliers`, `etude.py`) : sur le relevé
    IA du mois, les tableaux de l'étude, les réponses une à une publiées en CSV à côté des totaux,
    les chiffres consignés dans `memoire/faits.md` avant toute page, la page d'étude en brouillon
    et son plan de diffusion (`seo-digital-pr`).
