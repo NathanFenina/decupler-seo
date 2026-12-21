@@ -42,12 +42,39 @@ livrée : `--statut faite --lien <URL>` ; impossible sans quelqu'un :
 Rien de validé : le travail automatique que le plan d'`autopilote.py` autorise pour la phase du site (en lancement, aucune retouche de page non jugeable).
 Une page neuve ne part jamais sans action validée.
 
+**Porte du barème** sur chaque page neuve, avant le lot (agent `seo-relecteur-bareme`) :
+```bash
+python3 .claude/decupler-seo/scripts/bareme.py passer <fichier> "<mot-clé>" --challenger <bat|egalite|dessous> \
+    --url <url prévue> [--rendu <page.html>] --lot <AAAA-MM-JJ> --html donnees/tableau-de-bord.html
+```
+Dans l'ordre : `controle_contenu.py --strict`, `humanisation.py` (seuil `relecture.humanisation_max`,
+25), `scores_page.py` (SEO 85, les autres 80, `relecture.seuil_seo` et `seuil_notes`), verdict
+« bat le top 5 » de `seo-challenger-serp`, chiffres présents dans `memoire/faits.md`. Code 0 : la page
+part en brouillon ; 1 : le rédacteur applique les corrections et relance ; 3 : second tour en échec,
+la page ne part pas (action `bloquee`, `rapports/a-valider.md`) ; 2 : elle attend une réponse
+bloquante. Les questions au propriétaire vont d'elles-mêmes au lot, en questions fermées ; une page
+qui peut partir sans la réponse part en brouillon avec la question.
+
 ## 3 bis. Les notes humaines
 Lis les notes de `notes/` étiquetées `#a-traiter` (voir `notes/README.md`) :
 chacune devient une action `a-valider` ou `validee` sur la page de suivi, ou
 une ligne de `memoire/decisions.md` si c'est une décision. Remplace ensuite
 l'étiquette par `#traite` suivie du lien vers ce que tu as créé. Un
 `#fait-client` ne va dans `memoire/faits.md` qu'avec sa source et sa date.
+
+## 3 ter. La formule vendue (SOP 22, seulement si `formule.nom` vaut `performance`)
+`python3 .claude/decupler-seo/scripts/formule.py plan` : les gestes de la semaine. Le plafond des
+pages neuves est `formule.pages_par_semaine` (il prime sur `cycle.pages_neuves_par_semaine_max`).
+- Chaque semaine : `formule.reddit_quora_par_semaine` réponses Reddit ou Quora rédigées
+  (`seo-reddit-communautes`), au lot avec `--qui <pilotage.proprietaire>` : il poste depuis son compte.
+- Premier vendredi du mois : `formule.articles_invites_par_mois` articles invités (média, angle, plan,
+  brouillon), point avis (SOP 21 : état des fiches, réponses prêtes, clients à solliciter, message
+  prêt), rappel vidéo et webinaire (3 sujets, 2 webinaires). Janvier, avril, juillet, octobre : l'étude.
+- Chaque élément préparé : `formule.py noter --type <page|reddit_quora|article_invite|avis|etude|video>
+  --titre "…" --lien <…>` ; quand le propriétaire a posté ou envoyé : même commande, `--statut publie`
+  ou `envoye`.
+- Rien n'est posté, envoyé ni publié hors du site par la routine. Ce qui ne vaut pas pour le site est
+  dans `formule.non_applicable` et ne se fait pas.
 
 ## 4. Le premier vendredi du mois, en plus
 Le rapport du mois écoulé (skill `seo-cycle`, mode rapport) et les propositions
@@ -57,7 +84,9 @@ Suivi mensuel (skill `seo-suivi-mensuel`) : `suivi.py positions`, `suivi.py prom
 dans le rapport du mois.
 
 ## 5. Le bilan de la semaine dans la page
-Écris `donnees/semaine.json` puis `pilotage.py mois --fichier donnees/semaine.json` :
+Écris `donnees/semaine.json`, puis, si une formule est active, `formule.py compteur --dans
+donnees/semaine.json` (le compteur du pilote entre dans la synthèse du mois), puis
+`pilotage.py mois --fichier donnees/semaine.json` :
 ```json
 {"mois": "AAAA-MM",
  "semaine": {"date": "<lundi de la semaine>", "resume": "3 lignes : fait, appris, bloqué",

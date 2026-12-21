@@ -53,6 +53,11 @@ mesure:
 relecture:
   seuil: 85            # sous ce score, on corrige et on relit
   tours_max: 3         # au-delà, la page remonte à l'humain
+  # Porte du barème (agent seo-relecteur-bareme, bareme.py) sur chaque page neuve.
+  seuil_seo: 85        # note SEO de scores_page.py
+  seuil_notes: 80      # AI Search, rédaction, conversion, UX, design
+  humanisation_max: 25 # score humanisation.py au-delà duquel la page ne passe pas
+  bareme_tours_max: 2  # au-delà, la page ne part pas et remonte à l'humain
 
 # Les règles tirées des mesures J+28 entrent aussi dans ce skill projet (vide : seulement
 # memoire/apprentissages.md, bloc « Règles par skill »).
@@ -107,6 +112,7 @@ sorties:
 pilotage:
   tableau_de_bord: ""        # adresse claude.ai/artifact/… de la page
   projet_id: ""              # identifiant du projet dans la page
+  proprietaire: ""           # qui valide le lot et répond aux questions (--qui) ; vide = « propriétaire »
 
 # ─── MESURE (du prompt au lead : ga4.py, pipeline.py) ─────────────
 # Sert à relier chaque prompt suivi à ses demandes réelles et à sa valeur.
@@ -148,3 +154,24 @@ hors_site:
   boites_envoi: []
   plafond_jour: 20
   requetes_listicles: []
+
+# ─── FORMULE VENDUE (formule.py, SOP 22) ─────────────────────────
+# Vide ou « aucune » : routine standard. « performance » ajoute les gestes du pilote, chaque
+# semaine ou chaque mois : pages neuves au rythme ci-dessous (ce plafond prime sur
+# cycle.pages_neuves_par_semaine_max et autopilote.pages_neuves_semaine), réponses Reddit ou
+# Quora rédigées, articles invités, point avis, étude trimestrielle, rappel vidéo, compteur du
+# pilote dans le bilan. La routine prépare des brouillons au lot ; le propriétaire
+# (pilotage.proprietaire) poste et envoie lui-même. Rien ne part hors du site sans lui.
+formule:
+  nom: aucune                       # aucune | performance
+  pages_par_semaine: 4              # prudent tant que la limite d'usage n'est pas tranchée
+  pages_par_mois:                   # vide = pages_par_semaine × 4
+  reddit_quora_par_semaine: 2       # réponses rédigées, postées par le propriétaire
+  communautes: []                   # sous-forums, espaces Quora, forums du secteur à surveiller
+  articles_invites_par_mois: 2      # média, angle, plan, brouillon ; le propriétaire envoie
+  avis_mensuel: true                # état des fiches, réponses prêtes, clients à solliciter
+  avis_plateformes: []              # ex. [google, trustpilot] ; vide = selon geo-avis-plateformes
+  etude_trimestrielle: true         # janvier, avril, juillet, octobre, réponses brutes publiées
+  rappel_video: true                # 3 sujets de vidéo et 2 webinaires proposés chaque mois
+  linkedin: off                     # off | brouillons (posts rédigés au lot, jamais publiés par la routine)
+  non_applicable: []                # gestes sans objet ici : reddit_quora, article_invite, avis, etude, video, linkedin

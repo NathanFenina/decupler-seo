@@ -1,5 +1,36 @@
 # Journal des versions
 
+## 3.28.0 : porte du barème et formule Performance activable par configuration
+
+- **Agent `seo-relecteur-bareme`** : la dernière porte d'une page neuve, après la rédaction,
+  `seo-lecteur-froid`, `seo-relecteur` et `seo-challenger-serp`. Un agent à part plutôt qu'une
+  extension de `seo-relecteur` : celui-ci juge le texte sur un barème éditorial de 100 points en
+  3 tours, la porte fait passer des contrôles mesurés et le verdict du challenger, en 2 tours, et
+  sort des questions au propriétaire ; les mélanger aurait brouillé les deux boucles.
+- **`bareme.py passer`** : dans l'ordre, `controle_contenu.py --strict`, `humanisation.py` (seuil
+  `relecture.humanisation_max`, 25), `scores_page.py` (`relecture.seuil_seo` 85,
+  `relecture.seuil_notes` 80, sur le HTML rendu), verdict « bat » du challenger, chaque chiffre de la
+  page présent dans `memoire/faits.md`. Décision passe (0), ne passe pas (1), en attente d'une
+  question bloquante (2), ne part pas au second tour (3, ligne dans `rapports/a-valider.md`).
+  Tours comptés dans `journal/bareme.csv` (`relecture.bareme_tours_max`, 2). Questions au
+  propriétaire fermées (une question ouverte est refusée), mises au lot de la page de suivi par
+  `pilotage.py ajouter --type decision --qui <pilotage.proprietaire> --lot <date>` ; un chiffre
+  absent de `faits.md` devient une question non bloquante. `bareme.py etat` : dernière décision
+  par page.
+- **Formule Performance activable par configuration** : bloc `formule:` (`nom`, `pages_par_semaine`
+  4 par défaut, `pages_par_mois`, `reddit_quora_par_semaine` 2, `communautes`,
+  `articles_invites_par_mois` 2, `avis_mensuel`, `avis_plateformes`, `etude_trimestrielle`,
+  `rappel_video`, `linkedin: off`, `non_applicable`) et `pilotage.proprietaire`. Rien ne change tant
+  que `formule.nom` n'est pas `performance`. **SOP 22 « La formule Performance »**.
+- **`formule.py`** : `etat`, `plan` (gestes de la semaine, du mois, du trimestre), `noter` (journal
+  `journal/formule.csv` : prêt, publié, envoyé), `compteur` (sortis face à la cible, ce qui attend le
+  propriétaire ; `--dans donnees/semaine.json` met la ligne du pilote dans la synthèse du mois).
+- **`autopilote.py`** : avec une formule active, le plafond des pages neuves suit
+  `formule.pages_par_semaine` et les gestes `formule-…` entrent dans le plan ; l'étape `bareme`
+  suit chaque étape de contenu. **`wp.py programmer`** prend le même plafond.
+- Routines : porte du barème et formule dans `routines/autopilote.md` et dans le gabarit
+  `routines/hebdo.md` (§ 3 et § 3 ter) ; règle commune 16 complétée.
+
 ## 3.27.1 — profondeur visuelle
 
 - **`seo-design-pages`, § 2 bis « Profondeur visuelle »** : sur une page commerciale, un tableau au

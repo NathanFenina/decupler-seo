@@ -37,6 +37,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _projet import charger_env, lire_valeur, racine_projet  # noqa: E402
+import formule  # noqa: E402
 
 PHASES = ("lancement", "croissance", "maturite")
 AUTONOMIE_DEFAUT = {
@@ -51,6 +52,10 @@ NIVEAUX = ("auto", "proposer", "valider")
 TYPES_JOURNAL = {"title", "meta", "faq", "schema", "maillage", "contenu", "reecriture-section",
                  "page-neuve", "technique"}
 RETOUCHES = {"title", "meta", "faq", "reecriture-section", "contenu"}
+# La porte du barème, sur chaque page neuve : rien ne part au lot sans son verdict « passe ».
+BAREME = {"etape": "bareme", "quoi": "Agent seo-relecteur-bareme sur chaque page neuve (bareme.py passer : "
+                                     "contrôle strict, humanisation, 6 notes, challenger « bat le top 5 », chiffres dans "
+                                     "faits.md) ; 2 tours au plus, questions au propriétaire dans le lot", "niveau": "auto"}
 
 
 # ─── Décisions pures (testées) ────────────────────────────────────
@@ -61,9 +66,12 @@ def reglages() -> dict:
             return int(float(lire_valeur(f"autopilote.{cle}") or defaut))
         except ValueError:
             return defaut
+    f = formule.reglages()
     return {
         "phase": lire_valeur("autopilote.phase").strip().lower(),
-        "pages_neuves_semaine": entier("pages_neuves_semaine", 3),
+        # Une formule vendue (SOP 22) fixe le rythme des pages neuves : son plafond prime.
+        "pages_neuves_semaine": f["pages_par_semaine"] if f["active"] else entier("pages_neuves_semaine", 3),
+        "formule": f,
         "propositions_max": entier("propositions_max", 5),
         "impressions_page_min": entier("impressions_page_min", 100),
         "autonomie": {k: (lire_valeur(f"autonomie.{k}") or v).strip().lower() for k, v in AUTONOMIE_DEFAUT.items()},
@@ -125,6 +133,7 @@ def taches(phase: str, r: dict, m: dict, jour: dt.date, echeances: int) -> list[
         t += [
             {"etape": "contenu", "quoi": f"Jusqu'à {n} page(s) neuve(s) BOFU du plan validé, top 5 lu, relecture ≥ seuil",
              "niveau": a["publication"]},
+            dict(BAREME),
             {"etape": "maillage", "quoi": "Liens depuis les pages existantes vers chaque page neuve (3 à 5)",
              "niveau": a["publication"]},
             {"etape": "autorite", "quoi": "Hors site : annuaires du secteur, fiche Google, profils, mentions "
@@ -146,6 +155,7 @@ def taches(phase: str, r: dict, m: dict, jour: dt.date, echeances: int) -> list[
              "pages": [p["page"] for p in qw]},
             {"etape": "contenu", "quoi": f"Jusqu'à {n} page(s) neuve(s) pour compléter les clusters qui rankent",
              "niveau": a["publication"]},
+            dict(BAREME),
             {"etape": "autorite", "quoi": "Hors site sur les clusters prioritaires", "niveau": a["hors_site"]},
         ]
     else:
@@ -166,6 +176,8 @@ def taches(phase: str, r: dict, m: dict, jour: dt.date, echeances: int) -> list[
             {"etape": "rapport", "quoi": "Rapport du mois et propositions du mois (pilotage.py proposer)", "niveau": a["releves"]},
             {"etape": "veille", "quoi": "Veille qualité : 10 pages relues face à la SERP du moment", "niveau": a["releves"]},
         ]
+    # Formule vendue au client (SOP 22) : ses gestes s'ajoutent, seulement si formule.nom == performance.
+    t += formule.gestes(r.get("formule") or {"active": False}, jour)
     t += [
         {"etape": "propositions", "quoi": f"{r['propositions_max']} propositions au plus sur la page de suivi, "
                                           "classées par valeur (pipeline.py) : on n'en produit pas plus qu'on ne peut en valider",
@@ -240,6 +252,9 @@ def plan_markdown(p: dict) -> str:
               f"**Phase : {p['phase']}** ({p['raison']}).", ""]
     if p.get("phase_forcee"):
         lignes.append("_Phase fixée dans la config (autopilote.phase)._\n")
+    if p.get("formule"):
+        lignes.append(f"**Formule {p['formule']}** (SOP 22) : {p.get('pages_neuves_semaine')} page(s) neuve(s) au plus "
+                      "cette semaine ; gestes « formule-… » ci-dessous, compteur du pilote dans le bilan.\n")
     lignes += ["| Étape | Quoi | Autonomie |", "|---|---|---|"]
     lignes += [f"| {t['etape']} | {t['quoi']} | {t['niveau']} |" for t in p["taches"]]
     lignes += ["", "Autonomie : **auto** = la routine fait ; **proposer** = une action « a-valider » sur la page "
@@ -261,6 +276,7 @@ def construire_plan(racine: Path, jour: dt.date, m: dict | None = None) -> dict:
             "mesures": {k: v for k, v in (m or {}).items() if k != "pages"},
             "pages_jugeables": [p["page"] for p in pages_jugeables(m, r["impressions_page_min"])],
             "autonomie": r["autonomie"],
+            "formule": r["formule"]["nom"], "pages_neuves_semaine": r["pages_neuves_semaine"],
             "taches": taches(phase, r, m or {}, jour, echeances_dues(racine, jour))}
 
 

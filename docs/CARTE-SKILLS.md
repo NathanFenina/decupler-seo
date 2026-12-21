@@ -9,9 +9,9 @@ agents, autres skills). Pour un projet : `carte_skills.py --projet <dossier>`.
 
 | Skill | Quand s'en servir | Pas pour… | Cité par (SOP · cmd · agents · skills) |
 |---|---|---|---|
-| `geo-avis-plateformes` | Présence d'un logiciel ou prestataire B2B sur G2, Capterra, Appvizer, Trustpilot, Clutch : fiches cohérentes, collecte d'avis dans les règles, réponses, mesure. | — | 3 · 0 · 0 · 1 |
+| `geo-avis-plateformes` | Présence d'un logiciel ou prestataire B2B sur G2, Capterra, Appvizer, Trustpilot, Clutch : fiches cohérentes, collecte d'avis dans les règles, réponses, mesure. | — | 4 · 0 · 0 · 1 |
 | `geo-citation-tracker` | Explique pourquoi une page précise n'est pas citée par ChatGPT, Perplexity, Claude ou les AI Overviews alors qu'elle se classe : accès des robots IA, index propre à chaque moteur (Bing pour ChatGPT), réponse directe, citabilité, entités ; puis réécrit le passage. | un audit IA du site entier → `geo-visibilite-ia` | 2 · 1 · 0 · 4 |
-| `geo-declinaison` | Transforme une prise de parole (vidéo face caméra, webinaire, newsletter, entretien) en 15 à 25 contenus : page du site, FAQ, posts LinkedIn, version web de la newsletter, formats courts, script YouTube. | — | 0 · 0 · 0 · 1 |
+| `geo-declinaison` | Transforme une prise de parole (vidéo face caméra, webinaire, newsletter, entretien) en 15 à 25 contenus : page du site, FAQ, posts LinkedIn, version web de la newsletter, formats courts, script YouTube. | — | 1 · 0 · 0 · 1 |
 | `geo-linkedin` | Prépare des articles LinkedIn (page entreprise, profil, newsletter) qui renforcent l'entité de la marque dans les IA sans dupliquer le site : angle propre, faits de memoire/faits.md, liens, fiche de publication. | — | 0 · 1 · 0 · 1 |
 | `geo-llms-txt` | Pose l'infrastructure d'accès des IA : robots.txt par robot (OAI-SearchBot, Claude-SearchBot, PerplexityBot, GPTBot…), llms.txt (priorité basse), identité de l'entité et Wikidata. | le balisage JSON-LD d'une page → `seo-schema-jsonld` ; le balisage
   JSON-LD d'une page → `seo-schema-jsonld` | 2 · 1 · 0 · 4 |
@@ -23,7 +23,7 @@ agents, autres skills). Pour un projet : `carte_skills.py --projet <dossier>`.
 
 | Skill | Quand s'en servir | Pas pour… | Cité par (SOP · cmd · agents · skills) |
 |---|---|---|---|
-| `geo-guides-piliers` | Conçoit et publie les guides de fond d'un site : manifeste (pilier de positionnement), étude originale avec données ouvertes, guides satellites (listicle, avis, comparatif). | — | 0 · 0 · 0 · 0 |
+| `geo-guides-piliers` | Conçoit et publie les guides de fond d'un site : manifeste (pilier de positionnement), étude originale avec données ouvertes, guides satellites (listicle, avis, comparatif). | — | 1 · 0 · 0 · 0 |
 | `seo-suivi-mensuel` | Suivi mensuel d'un projet, du prompt au lead : positions réelles des mots-clés de la cartographie, présence sur 10 à 30 prompts validés (essais répétés, fan-out observé), puis chaîne prompt → mots-clés → cluster → page → leads GA4 et CRM → valeur. | — | 0 · 0 · 0 · 2 |
 
 ## Diagnostic et technique
@@ -45,17 +45,17 @@ agents, autres skills). Pour un projet : `carte_skills.py --projet <dossier>`.
 
 | Skill | Quand s'en servir | Pas pour… | Cité par (SOP · cmd · agents · skills) |
 |---|---|---|---|
-| `seo-benchmark` | Avant de créer ou refondre une page, relève les 5 meilleures pages concurrentes sur sa requête et fixe la grille « faire mieux » (battre la meilleure sur au moins 5 axes). | une analyse de concurrents à l'échelle du site → `seo-competitor-gap` ; une analyse de concurrents à l'échelle du site → `seo-competitor-gap` | 2 · 1 · 1 · 6 |
+| `seo-benchmark` | Avant de créer ou refondre une page, relève les 5 meilleures pages concurrentes sur sa requête et fixe la grille « faire mieux » (battre la meilleure sur au moins 5 axes). | une analyse de concurrents à l'échelle du site → `seo-competitor-gap` ; une analyse de concurrents à l'échelle du site → `seo-competitor-gap` | 3 · 1 · 1 · 6 |
 | `seo-brief` | Produit le brief SEO/GEO d'une page, création ou optimisation : SERP et top 5 mesurés, intention, carte des entités, information gain, plan Hn, réponse directe et FAQ rédigées, fan-out, schema, maillage. | rédiger le texte → `seo-redaction` ; rédiger le texte → `seo-redaction` | 2 · 2 · 0 · 11 |
 | `seo-comparatifs` | Produit des pages comparatives et « alternatives à X » à intention commerciale : critères explicites, tableau, méthodologie et positionnement honnêtes, schema adapté. | — | 0 · 1 · 0 · 2 |
 | `seo-copywriting` | Écrit ou réécrit une page commerciale (offre, service, landing) qui convertit sans perdre le SEO : top 5 lu, gap sémantique, bénéfices, preuves, objections, CTA, score copywriting.py. | — | 1 · 1 · 0 · 0 |
 | `seo-eeat` | Évalue et renforce les signaux E-E-A-T d'une page ou d'un site (expérience, expertise, autorité, confiance) selon les Quality Rater Guidelines : note /40, verdict et correctifs localisés. | — | 2 · 1 · 0 · 5 |
 | `seo-faq-paa` | Génère une FAQ (4-6 questions, 8-12 sur un pilier) à partir des PAA réels, de Reddit et des objections, avec réponses citables de 40-80 mots et le FAQPage correspondant. | — | 0 · 1 · 0 · 4 |
-| `seo-humanisation` | Dernière passe sur un texte français : retire les tics d'écriture générée (vocabulaire de modèle, triades, tirets cadratins, ton promo, conclusions-résumés) sans toucher au fond, aligné sur memoire/style.md, avec score par script et contrôle qu'aucun chiffre n'apparaît. | — | 2 · 1 · 0 · 2 |
+| `seo-humanisation` | Dernière passe sur un texte français : retire les tics d'écriture générée (vocabulaire de modèle, triades, tirets cadratins, ton promo, conclusions-résumés) sans toucher au fond, aligné sur memoire/style.md, avec score par script et contrôle qu'aucun chiffre n'apparaît. | — | 2 · 1 · 1 · 2 |
 | `seo-lead-magnet` | Crée ou refond une page lead magnet (guide, kit, modèles contre un email) qui ranke et capture : mot-clé et prompt principaux, preuves réelles, livrable téléchargeable, formulaire qui ne cache jamais le contenu à Google, parcours vérifié. | — | 0 · 0 · 0 · 1 |
 | `seo-meta-serp` | Optimise title et meta description pour le clic et la citation par les IA : 3 variantes de title, 2 de meta, largeur en pixels, aperçu SERP, recommandation ; une page ou un lot. | — | 2 · 1 · 0 · 5 |
 | `seo-optimisation-onpage` | Audite une page existante face à un mot-clé (score /100, feux, entités, Search Console, maillage entrant) puis livre la version optimisée, prête à coller. | — | 2 · 2 · 0 · 10 |
-| `seo-redaction` | Rédige tout article, page ou texte web, même sans brief, optimisé SEO et GEO dans un style humain : recherche avant écriture, zéro chiffre inventé, entités couvertes, passages citables, FAQ, relecture. | — | 2 · 2 · 0 · 14 |
+| `seo-redaction` | Rédige tout article, page ou texte web, même sans brief, optimisé SEO et GEO dans un style humain : recherche avant écriture, zéro chiffre inventé, entités couvertes, passages citables, FAQ, relecture. | — | 2 · 2 · 1 · 14 |
 
 ## Recherche et stratégie
 
@@ -79,7 +79,7 @@ agents, autres skills). Pour un projet : `carte_skills.py --projet <dossier>`.
 | `seo-cycle` | Le cycle SEO autonome d'un projet, lancé par les routines : mode hebdo (contrôle, actions validées, mesure, bilan) ou modes veille, optimisation, contenu, rapport ; décide sur Search Console, agit dans les limites d'autonomie, journalise. | — | 3 · 1 · 0 · 1 |
 | `seo-journal-mesure` | Journalise chaque modification SEO publiée, la remesure à J+28 contre un groupe témoin, rend un verdict (gain, neutre, perte), propose le retour arrière et tire les apprentissages du site. | — | 3 · 1 · 1 · 7 |
 | `seo-nouveau-projet` | Crée un projet SEO piloté en autonomie : dépôt privé depuis le gabarit, mémoire (CLAUDE.md, marque, décisions), méthode embarquée, configuration, routines prêtes à créer. | — | 0 · 1 · 0 · 0 |
-| `seo-pilotage` | Page de suivi d'un projet et sa roadmap validée par le client : propositions du mois, validation, exécution par les routines, statut « faite » avec le lien du résultat, règle anti-doublon entre conversations. | — | 4 · 0 · 0 · 4 |
+| `seo-pilotage` | Page de suivi d'un projet et sa roadmap validée par le client : propositions du mois, validation, exécution par les routines, statut « faite » avec le lien du résultat, règle anti-doublon entre conversations. | — | 5 · 0 · 0 · 4 |
 
 ## Production et pilotage
 
@@ -112,10 +112,10 @@ agents, autres skills). Pour un projet : `carte_skills.py --projet <dossier>`.
 | Skill | Quand s'en servir | Pas pour… | Cité par (SOP · cmd · agents · skills) |
 |---|---|---|---|
 | `seo-digital-pr` | Conçoit des contenus qui attirent liens et citations (études de données, baromètres, outils gratuits, classements) et pilote leur diffusion presse et communautés. | la prospection de liens → `seo-netlinking` ; la
-  prospection de liens → `seo-netlinking` | 0 · 1 · 0 · 2 |
-| `seo-local` | SEO local : fiche Google Business Profile, NAP cohérent, citations, avis, pages ville sans doorway pages, schema LocalBusiness, pack local. | des centaines de pages générées → `seo-programmatique` ; des centaines de pages générées → `seo-programmatique` | 2 · 1 · 0 · 3 |
+  prospection de liens → `seo-netlinking` | 2 · 1 · 0 · 2 |
+| `seo-local` | SEO local : fiche Google Business Profile, NAP cohérent, citations, avis, pages ville sans doorway pages, schema LocalBusiness, pack local. | des centaines de pages générées → `seo-programmatique` ; des centaines de pages générées → `seo-programmatique` | 3 · 1 · 0 · 3 |
 | `seo-netlinking` | Pilote une campagne de netlinking : audit du profil de liens, prospection qualifiée et notée, prises de contact rédigées, suivi des liens obtenus, perdus et toxiques. | attirer des liens par un contenu → `seo-digital-pr` ; attirer des liens par un contenu → `seo-digital-pr` | 2 · 2 · 1 · 5 |
-| `seo-reddit-communautes` | Repère les discussions Reddit, Quora et forums utiles à la citation par les IA et au trafic, les note et rédige des réponses honnêtes prêtes à publier (jamais automatiquement) ; extrait le vocabulaire réel de l'audience. | — | 0 · 1 · 0 · 1 |
+| `seo-reddit-communautes` | Repère les discussions Reddit, Quora et forums utiles à la citation par les IA et au trafic, les note et rédige des réponses honnêtes prêtes à publier (jamais automatiquement) ; extrait le vocabulaire réel de l'audience. | — | 2 · 1 · 0 · 1 |
 
 ## À traiter
 
@@ -125,7 +125,7 @@ _(aucun)_
 
 ### Skills cités nulle part
 
-- `geo-guides-piliers` : le relier dans une SOP ou une commande, ou le retirer s'il ne sert pas
+_(aucun)_
 
 ### Sans frontière « Pas pour … »
 

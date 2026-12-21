@@ -55,7 +55,10 @@ partie. Une règle nouvelle entre ici par une remontée (`projet.py remonter`), 
     la SERP par `seo-challenger-serp` pour une page neuve ou une refonte. Sous le seuil (85 par
     défaut), on corrige et on relit, 3 tours au plus ; au-delà, la page remonte à l'humain avec ses
     points bloquants. Chaque tour est inscrit (`relecture.py noter`), et rien ne part tant que
-    `relecture.py verifier` ne rend pas 0.
+    `relecture.py verifier` ne rend pas 0. Enfin, la **porte du barème** (agent `seo-relecteur-bareme`, `bareme.py
+    passer`, remontée du 21/12/2026) : contrôle strict, humanisation, six notes, « bat le top 5 »,
+    chiffres dans `faits.md` ; 2 tours au plus, puis la page ne part pas. Ce que la machine ne peut
+    pas trancher devient une question fermée au propriétaire, dans le lot, jamais dans le chat.
 17. **Ressources contre e-mail** : le fichier (ZIP, PDF) ne part qu'après l'e-mail ; le texte de
     la page reste lisible par Google, aucune adresse de fichier en clair.
 

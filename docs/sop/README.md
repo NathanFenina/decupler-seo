@@ -30,6 +30,7 @@ la commande, les étapes, les MCP nécessaires, le livrable, les pièges.
 | [Lancer l'agent hors-site](19-lancer-l-agent-hors-site.md) | `seo-netlinking`, `geo-avis-plateformes`, agent `seo-netlinking` | `hors_site.py carte`, puis `cibles`, `qualifier`, `instantly` |
 | [Le circuit entre dépôts](20-circuit-entre-depots.md) | tous | `projet.py circuit`, `remonter`, `sync-tous` |
 | [Tenir les plateformes d'avis](21-plateformes-d-avis.md) | `geo-avis-plateformes`, `seo-local` | `hors_site.py carte`, tableau mensuel |
+| [La formule Performance](22-formule-performance.md) | `seo-reddit-communautes`, `seo-digital-pr`, `geo-avis-plateformes`, agent `seo-relecteur-bareme` | `formule.py plan`, `bareme.py passer`, `formule.py compteur` |
 | [Relire, apprendre, mémoire courte](18-relire-et-apprendre.md) | `seo-journal-mesure`, `seo-cycle`, agents `seo-relecteur` et `seo-challenger-serp` | `relecture.py`, `retours.py`, `etat_court.py` |
 | [La semaine type](15-semaine-type.md) | `seo-cycle`, `seo-pilotage`, `seo-journal-mesure` | routine `hebdo`, puis `/seo-maj` le lundi |
 | [Arbitrer les actions](16-arbitrer-les-actions.md) | `seo-opportunites`, `seo-pilotage` | `/seo opportunites` |

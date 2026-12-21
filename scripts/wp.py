@@ -1519,14 +1519,12 @@ def cmd_calendrier(a) -> int:
     for (item, base), quand in zip(contenus, dates):
         titre = texte_brut(_champ_rendu(item.get("title"))) or f"(sans titre, id {item['id']})"
         print(f"    {JOURS_SEMAINE[quand.weekday()]} {quand:%d/%m/%Y %H:%M}  ·  {base[:-1]} {item['id']}  ·  {titre}")
-    plafond = lire_valeur("cycle.pages_neuves_par_semaine_max")
-    try:
-        plafond = int(plafond) if plafond else None
-    except (TypeError, ValueError):
-        plafond = None
+    # Formule vendue active (SOP 22) : son rythme de pages neuves sert de plafond.
+    from formule import plafond_pages_neuves
+    plafond = plafond_pages_neuves()
     for semaine, nombre in semaines_chargees(jours + list(pris), plafond):
         print(f"  ! {semaine} : {nombre} pages programmées, plafond {plafond} "
-              "(cycle.pages_neuves_par_semaine_max) : allongez --intervalle-jours.")
+              "(formule.pages_par_semaine ou cycle.pages_neuves_par_semaine_max) : allongez --intervalle-jours.")
 
     # Programmer, c'est publier à une date : chaque contenu passe le garde-fou
     # comme une publication, et rien ne part si l'un d'eux est refusé.

@@ -55,7 +55,8 @@ Moins de 3 éléments = la page redit la SERP : à reprendre.
 
 1. **Verdict** : bat le top / à égalité / en dessous, en une phrase. « En dessous » est un
    point bloquant de la relecture (`relecture.py noter --bloquants "challenger : en dessous du top"`) :
-   la page ne part pas tant que le verdict n'a pas changé.
+   la page ne part pas tant que le verdict n'a pas changé. Le mot du verdict (`bat`, `egalite`,
+   `dessous`) est repris tel quel par la porte du barème (`bareme.py passer --challenger`).
 2. Tableau axe par axe : meilleure page du top, brouillon, gagnant, preuve d'une ligne.
 3. **Information gain** du brouillon (liste) et **les 3 manques** les plus coûteux,
    chacun avec le correctif précis (section à ajouter, donnée à sourcer, format).

@@ -55,6 +55,17 @@ les plus faibles d'abord ; les autres semaines, sa rotation relit 3 pages en lig
 (celles qui perdent, puis les positions 8 à 20, puis les benchmarks de plus de 60 jours)
 et les remet devant par ajout, faits revérifiés sur la source officielle.
 
+**Porte du barème, sur chaque page neuve** (agent `seo-relecteur-bareme`) : après le challenge
+de la SERP et les relectures, `bareme.py passer <fichier> "<mot-clé>" --challenger <verdict>
+--lot <date> --html donnees/tableau-de-bord.html` fait passer, dans l'ordre, `controle_contenu.py
+--strict`, `humanisation.py` (seuil `relecture.humanisation_max`), `scores_page.py` (SEO
+`relecture.seuil_seo` 85, les autres `relecture.seuil_notes` 80), le verdict « bat le top 5 » et la
+présence de chaque chiffre dans `memoire/faits.md`. « Ne passe pas » : le rédacteur corrige, 2 tours
+au plus (`relecture.bareme_tours_max`) ; au-delà, la page ne part pas et remonte à l'humain. Les
+questions au propriétaire (fait manquant, accord pour nommer un client, capture, chiffre à confirmer)
+sont fermées et vont au lot (`--qui <pilotage.proprietaire>`) ; la routine ne les pose jamais dans le
+chat. Une page qui peut partir sans la réponse part en brouillon avec la question.
+
 **Sans connecteur dans la session** (routine en session neuve) : les clés sont dans les
 variables de l'environnement. Firecrawl : `python3 .claude/decupler-seo/scripts/firecrawl.py
 search "<mot-clé>" --pays FR --sortie serp.json` (ou `scrape <url>`), lu ensuite par
@@ -102,6 +113,17 @@ leads) arrivent par la collecte du vendredi 6h05, faite depuis la tour de contr�
 7. **Déclinaison** : une matière vidéo, webinaire ou newsletter enregistrée cette semaine devient un
    plan de déclinaison (`geo-declinaison`) : la page du site d'abord, les autres canaux en brouillon.
 
+8. **Formule vendue** (SOP 22, seulement si `formule.nom` vaut `performance`) : `formule.py plan`
+   liste les gestes de la semaine, déjà dans le plan d'`autopilote.py` (étapes `formule-…`). Le
+   plafond des pages neuves est `formule.pages_par_semaine`. Chaque semaine : les réponses Reddit ou
+   Quora rédigées au lot (`--qui <pilotage.proprietaire>`, qui poste depuis son compte). Au premier
+   passage du mois : articles invités en brouillon, point avis (état des fiches, réponses prêtes,
+   clients à solliciter, message prêt), rappel vidéo et webinaire ; en janvier, avril, juillet et
+   octobre, l'étude. Chaque élément préparé : `formule.py noter --type <type> --titre "…" --lien <…>`.
+   Avant `pilotage.py mois` : `formule.py compteur --dans donnees/semaine.json` (compteur du pilote
+   dans le bilan : sortis face à la cible, et de qui on attend quoi). Rien n'est posté, envoyé ni
+   publié hors du site par la routine.
+
 ## 3 bis. La revue humaine du vendredi (30 minutes)
 Le dernier message de la routine prépare la revue que Nathan (ou le client) fait en 30 minutes.
 Elle ne lit pas le détail du run, seulement :
@@ -109,7 +131,9 @@ Elle ne lit pas le détail du run, seulement :
 2. les 3 pages qui ont le plus bougé (J+28) et la règle apprise, s'il y en a une ;
 3. les réponses des IA qui ont changé sur les prompts BOFU (nommé, plus nommé) ;
 4. le hors-site : pages obtenues, refus, campagne prête ;
-5. une question, au plus, sur un point que l'agent ne peut pas trancher.
+5. les questions fermées de la porte du barème, déjà au lot (oui ou non), et une question, au plus,
+   sur un autre point que l'agent ne peut pas trancher ;
+6. si une formule est active, la ligne du compteur du pilote.
 Une décision prise en revue s'écrit dans `memoire/decisions.md` au run suivant.
 
 ## 4. Clôturer
