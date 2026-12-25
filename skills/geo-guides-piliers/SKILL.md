@@ -35,7 +35,7 @@ Ordre conseillé : l'étude d'abord si les données existent (elle nourrit les d
 **Quand** : le site n'a pas de page qui dit sa thèse ; les IA décrivent la marque avec les mots d'un concurrent ; l'équipe commerciale réexplique la méthode à chaque rendez-vous.
 
 **Recherche** :
-- les 20 à 30 prompts d'acheteur de la catégorie (`suivi.py proposer`, puis tri à la main), et ce que répondent les 4 IA ;
+- les 20 prompts d'acheteur au plus de la catégorie (`suivi.py proposer`, puis tri à la main), et ce que répondent les 4 IA ;
 - les termes que le marché emploie (`demande.py`, Search Console) et le terme que le site veut posséder ;
 - les objections entendues en rendez-vous (transcriptions, notes de vente) ;
 - ce que disent les 5 premiers résultats : ce qu'ils disent tous, ce que personne ne dit.
@@ -57,7 +57,7 @@ Ordre conseillé : l'étude d'abord si les données existent (elle nourrit les d
 
 **Recherche et données** :
 1. Choisir une question que les médias et les IA se posent, formulée comme un titre (« Quels logiciels les IA recommandent-elles pour… »).
-2. Construire le panel : 20 à 40 prompts d'acheteur, posés aux 4 IA le même jour, avec les marques de la catégorie en concurrents (`share_of_model.py` ou `suivi.py prompts`).
+2. Construire le panel : 20 prompts d'acheteur au plus, posés aux 4 IA le même jour, avec les marques de la catégorie en concurrents (`share_of_model.py` ou `suivi.py prompts`).
 3. Tirer les tableaux : `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/etude.py --releve <relevé> --marques recherche/etude/marques.csv --titre "<catégorie>"`. Le script compte, il n'invente rien.
 4. Écrire les limites en tête : taille de l'échantillon, date unique, réponses non déterministes, ce que l'étude ne mesure pas.
 

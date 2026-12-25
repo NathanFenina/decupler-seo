@@ -39,7 +39,11 @@ Dans Search Console, comparez jour par jour sur 16 mois. Vous cherchez la
 
 **Vérifiez la saisonnalité en premier.** Une part importante des « chutes »
 signalées en août ou fin décembre sont des variations normales. Comparez à
-la même période de l'année précédente, pas au mois précédent.
+la même période de l'année précédente, pas au mois précédent. **La période
+témoin passe le même contrôle** : `maj_google.py periode` sur la fenêtre
+d'un an plus tôt, et chaque mise à jour qui la recouvre est nommée dans le
+diagnostic (une saison témoin prise « sans mise à jour » alors qu'une core
+update y tournait fausse toute la comparaison).
 
 Puis confrontez la date aux mises à jour Google, avec leurs dates
 officielles de début et de fin (tableau de bord Google Search Status), pas

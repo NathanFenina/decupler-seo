@@ -1,5 +1,22 @@
 # Journal des versions
 
+## 3.30.0 : remontées du 25/12/2026 (consolidation de master)
+
+- **Fenêtre témoin contrôlée** (`seo-traffic-drop`, règle commune 37) : une comparaison d'une
+  année sur l'autre passe `maj_google.py periode` sur les deux fenêtres et nomme les mises à jour
+  qui recouvrent la période témoin. Origine : un site interne (saison témoin prise « sans core
+  update » alors qu'une core update y tournait).
+- **Borne de fourchette relue en direct** (règle commune 36) : toute source qui porte un minimum ou
+  un maximum affiché est relue le jour du passage au challenger. Origine : un site santé (grille
+  d'un praticien changée 9 jours après le relevé).
+- **Verdict « gabarit »** (`seo-relecteur-bareme`) : quand les pages du même type déjà en ligne ont
+  la même note design, la correction vise le gabarit commun, pas la page. Origine : un site santé
+  (même note design sur toutes les pages prix).
+- **Numéros, compteurs et étiquettes jamais en Hn** (`checklist-design.md`). Origine : un site
+  client (retour humain du 02/12).
+- **20 prompts au plus par site** (SOP 13, `geo-guides-piliers`) : une question d'acheteur par page
+  qui rapporte. Origine : décision de coût du propriétaire (18/12).
+
 ## 3.29.0 : hors-site, une séquence par type, aucun e-mail à trou, lecture des réponses
 
 - **Une séquence par type de cible** : `hors_site.py instantly` lit

@@ -136,3 +136,12 @@ partie. Une règle nouvelle entre ici par une remontée (`projet.py remonter`), 
     se fait revisiter par un sitemap temporaire de ces URL, envoyé une fois, retiré quand elles
     sortent de l'index.
 35. **Schéma SVG** : mesurer les libellés (getBBox contre viewBox) avant publication.
+
+## Sources et mesure (remontées du 25/12/2026)
+
+36. **Une borne de fourchette se relit en direct avant le challenger** : chaque source qui porte
+    un minimum ou un maximum affiché (grille de prix, barème, tarif d'un tiers) est relue le jour
+    où la page passe `seo-challenger-serp` ; un relevé plus ancien ne suffit pas. Une borne qui a
+    changé se corrige dans `memoire/faits.md`, puis partout où elle sert (règle 28).
+37. **Une comparaison d'une année sur l'autre nomme les mises à jour Google des deux fenêtres** :
+    `maj_google.py periode` sur la période étudiée et sur la période témoin (`seo-traffic-drop`).

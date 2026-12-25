@@ -18,6 +18,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/schema_validate.py" page-<slug>.html --st
       l'écart est justifié dans `design-<slug>.md`)
 - [ ] Un seul H1, qui correspond au title ; pas de H1 en double avec le thème
 - [ ] Hiérarchie des titres sans saut (pas de H4 sous un H2)
+- [ ] Numéros d'étape, compteurs et étiquettes jamais en Hn : un `span` ou un `p` (un titre décrit une partie)
 - [ ] Le premier écran contient le H1, la réponse directe ou la promesse
       chiffrée, et (page commerciale) l'action principale
 - [ ] Au moins une section propre à cette page, absente des pages sœurs
