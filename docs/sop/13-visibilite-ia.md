@@ -14,11 +14,11 @@
 
 **Quand** : Une fois par mois, le même jour, avec la même liste de prompts.
 
-**Dis à Claude** : « Mesure ma part de voix dans ChatGPT et Gemini sur mes 30 prompts, et compare à mes 3 concurrents. »
+**Dis à Claude** : « Mesure ma part de voix dans ChatGPT et Gemini sur mes 20 prompts, et compare à mes 3 concurrents. »
 
 ## Étapes
 
-1. La batterie : 10 questions d'acheteur au minimum, 20 à 30 conseillées, en quatre familles (découverte, comparaison, problème, marque). Les prompts principaux de ta cartographie en font partie. Chaque prompt est relié à sa page, son mot-clé et son cluster (`pipeline.py relier`).
+1. La batterie : 10 questions d'acheteur au minimum, 20 au plus (une question d'acheteur par page qui rapporte : chaque prompt de plus coûte à chaque relevé), en quatre familles (découverte, comparaison, problème, marque). Les prompts principaux de ta cartographie en font partie. Chaque prompt est relié à sa page, son mot-clé et son cluster (`pipeline.py relier`).
 2. L'interrogation (`share_of_model.py`) : ChatGPT et Gemini par API, avec la recherche web ; Claude et Perplexity si tu as leurs clés ; les AI Overviews par DataForSEO ou à la main.
 3. Le relevé (`suivi.py prompts --repetitions 3`), prompt par prompt et moteur par moteur : cité ou non, nommé ou non, les sources, les concurrents nommés et les requêtes lancées par le moteur lui-même (fan-out observé). Le rang se lit comme indicatif : il change presque à chaque appel.
 4. Le calcul : taux de citation, part de voix pondérée par le rang, par moteur, et le même calcul pour tes 3 concurrents.

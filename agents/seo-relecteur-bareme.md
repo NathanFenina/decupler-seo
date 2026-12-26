@@ -42,7 +42,7 @@ python3 .claude/decupler-seo/scripts/bareme.py passer <fichier> "<mot-clé>" \
 |---|---|---|
 | 1. `controle_contenu.py --strict` | aucune erreur, aucun avertissement | la ligne exacte, le mot à retirer, la longueur à atteindre |
 | 2. `humanisation.py` | score ≤ `relecture.humanisation_max` (25, visée 10) | les signaux les plus forts d'abord (`seo-humanisation`) |
-| 3. `scores_page.py` | SEO ≥ 85, AI Search, rédaction, conversion, UX, design ≥ 80 | le bloc le plus faible d'abord, avec ce qui lui manque |
+| 3. `scores_page.py` | SEO ≥ 85, AI Search, rédaction, conversion, UX, design ≥ 80 | le bloc le plus faible d'abord, avec ce qui lui manque ; si les pages déjà en ligne du même type ont la même note design, le verdict dit « gabarit » et la correction vise le gabarit commun, pas la page |
 | 4. `seo-challenger-serp` | verdict « bat » le top 5 (5 axes, 3 éléments d'information gain) | les 3 manques du challenger, section par section |
 | 5. Chiffres et `memoire/faits.md` | chaque chiffre de la page s'y trouve | retirer le chiffre, ou l'ajouter avec sa source datée si elle existe ; sinon question |
 
