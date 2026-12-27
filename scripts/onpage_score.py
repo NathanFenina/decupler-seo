@@ -153,7 +153,7 @@ def racine(mot: str) -> str:
 
 
 def jetons(texte: str) -> list[str]:
-    return [racine(m) for m in re.findall(r"[a-z0-9]+", sans_accents(texte))]
+    return [racine(m) for m in re.findall(r"[^\W_]+", sans_accents(texte))]
 
 
 def mots_utiles(cle: str) -> list[str]:
@@ -423,13 +423,16 @@ def noter(html: str, cle: str, secondaires: list[str] | None = None, url: str | 
     adresse = (canonical.get("href", "") if canonical else "") or url or ""
     if not adresse:
         ajouter("A", "Mot-clé dans le slug", 3, NA, "URL inconnue (ni canonical ni --url)")
+    elif not re.search(r"[a-z0-9]", sans_accents(cle)) and not re.search(r"[^\x00-\x7f]", adresse.split("?")[0]):
+        # Mot-clé en écriture non latine (arabe…) et URL translittérée en ASCII : comparaison impossible.
+        ajouter("A", "Mot-clé dans le slug", 3, NA, "mot-clé non latin, slug translittéré : non comparable")
     else:
         chemin = urlparse(adresse).path or adresse
         tokens_slug = jetons(chemin.replace("-", " ").replace("_", " ").replace("/", " "))
         # Tous les mots utiles, pas seulement le premier : « prix pompe à
         # chaleur » sur /pompe-a-chaleur/ perd le mot qui porte l'intention.
-        bruts = [m for m in re.findall(r"[a-z0-9]+", sans_accents(cle)) if m not in MOTS_VIDES] \
-            or re.findall(r"[a-z0-9]+", sans_accents(cle))
+        bruts = [m for m in re.findall(r"[^\W_]+", sans_accents(cle)) if m not in MOTS_VIDES] \
+            or re.findall(r"[^\W_]+", sans_accents(cle))
         utiles = list(dict.fromkeys(bruts))
         manquants = [m for m in utiles if racine(m) not in tokens_slug]
         feu = VERT if not manquants else JAUNE if len(manquants) < len(utiles) else ROUGE

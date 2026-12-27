@@ -53,7 +53,7 @@ CODES = {"passe": 0, "ne passe pas": 1, "en attente": 2, "ne part pas": 3}
 VERDICTS_CHALLENGER = ("bat", "egalite", "dessous")
 
 # Un nombre : milliers séparés par une espace (insécable ou fine), décimale à la virgule ou au point.
-NOMBRE = re.compile(r"(?<![\w/.,:-])(\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)(?:[,.](\d+))?(?![\w/:-])")
+NOMBRE = re.compile(r"(?<![\w/.,:-])(\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d{1,3}(?:,\d{3})+(?![,.]?\d)|\d+)(?:[,.](\d+))?(?![\w/:-])")
 UNITES = re.compile(
     r"^\s?(?:%|€|\$|k€|m€|euros?|dollars?|usd|sar|riyals?|dt|dinars?|fois|x\b|jours?|semaines?|mois|ans?\b|années?|"
     r"heures?|h\b|minutes?|min\b|clients?|patients?|avis|pages?|leads?|demandes?|visites?|visiteurs?|clics?|"
@@ -108,7 +108,7 @@ def texte_visible(fichier: Path) -> str:
 
 
 def normaliser(entier: str, decimale: str | None) -> str:
-    n = re.sub(r"[ \u00a0\u202f]", "", entier).lstrip("0") or "0"
+    n = re.sub(r"[ \u00a0\u202f,]", "", entier).lstrip("0") or "0"
     return f"{n}.{decimale.rstrip('0')}" if decimale and decimale.rstrip("0") else n
 
 

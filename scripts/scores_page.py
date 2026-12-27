@@ -38,8 +38,9 @@ except ImportError:  # pragma: no cover
     sys.exit(2)
 
 CTA = re.compile(r"rendez-vous|consultation|r[ée]server|demander|appel|devis|audit (?:gratuit|offert)|"
-                 r"t[ée]l[ée]charg|recevoir|essayer|parler|contact", re.I)
-QUESTION = re.compile(r"\?\s*$")
+                 r"t[ée]l[ée]charg|recevoir|essayer|parler|contact|whatsapp|e-?mail|write to us|get in touch|book|request|quote|"
+                 r"واتساب|تواصل|راسل|اكتب|اطلب|احجز|البريد", re.I)
+QUESTION = re.compile(r"[?؟]\s*$")
 
 
 def lancer(script: str, *args: str) -> dict:
@@ -105,7 +106,7 @@ def note_ai_search(soup) -> tuple[int, list[str]]:
     if ent < 15:
         manques.append("graphe incomplet (@id de l'Organisation et de la Personne, about / mentions vers Wikidata)")
     # 7. Faits chiffrés citables : au moins 5 phrases avec un chiffre (10)
-    phrases = re.split(r"(?<=[.!?])\s+", soup.get_text(" "))
+    phrases = re.split(r"(?<=[.!?؟])\s+", soup.get_text(" "))
     chiffrees = sum(bool(re.search(r"\d", p)) and 6 <= mots(p) <= 40 for p in phrases)
     pts += min(10, 2 * chiffrees)
     if chiffrees < 5:
@@ -177,7 +178,7 @@ def note_ux(soup) -> tuple[int, list[str]]:
     else:
         manques.append("ni sommaire ni ancres internes")
     # Lisibilité : phrase moyenne sous 22 mots (15)
-    phrases = [p for p in re.split(r"(?<=[.!?])\s+", corps) if mots(p) > 2]
+    phrases = [p for p in re.split(r"(?<=[.!?؟])\s+", corps) if mots(p) > 2]
     moy = sum(map(mots, phrases)) / len(phrases) if phrases else 99
     pts += 15 if moy <= 22 else 7 if moy <= 28 else 0
     if moy > 22:

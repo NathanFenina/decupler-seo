@@ -30,8 +30,13 @@ from pathlib import Path
 
 TIRET = re.compile(r"—|(?<=\s)–(?=\s)")
 # Le lecteur, vouvoyé ou tutoyé : un site au tu ne doit pas perdre ce critère.
-LECTEUR = re.compile(r"\b(?:vous|votre|vos|tu|toi|ton|ta|tes|te)\b|\bt'(?=\w)", re.I)
-AUTEUR = re.compile(r"\b(?:nous|notre|nos)\b", re.I)
+# Anglais (you/your) et arabe (pronoms et suffixes de 2e personne, hors mots courants finissant par ك).
+_AR_PAS_LECTEUR = ("ذلك", "تلك", "كذلك", "هناك", "أولئك", "بنك", "شريك", "ملك", "تملك", "مالك", "مشترك", "مبارك",
+                   "محرك", "سلك", "مسلك", "فلك", "سمك", "شبك", "البنك", "الشريك", "الملك", "المالك", "التملك")
+LECTEUR = re.compile(r"\b(?:vous|votre|vos|tu|toi|ton|ta|tes|te|you|your|yours|yourself|أنت|أنتم)\b|\bt'(?=\w)|"
+                     r"\b(?!(?:" + "|".join(_AR_PAS_LECTEUR) + r")\b)[\u0621-\u064A\u064B-\u0652]{2,}(?:كم|ك)\b", re.I)
+AUTEUR = re.compile(r"\b(?:nous|notre|nos|we|our|ours|us|نحن|لدينا|معنا|إلينا|لنا|فريقنا|ننسق|ننسّق|نحدد|نراجع|نرد)\b",
+                    re.I)
 NEGATION = re.compile(r"\b(?:ne|n')\s*(?:\w+\s+){0,3}?(?:pas|jamais|aucun(?:e)?|rien|plus)\b|\bsans\s+(?:promesse|garantie)\b",
                       re.I)
 EXPLICATIF = re.compile(
@@ -47,7 +52,8 @@ CONCRET = re.compile(r"\b(?:par exemple|concrètement|exemple|comme|cas d'usage|
 VERBE_CTA = re.compile(
     r"\b(?:demande[rz]?|contacte[rz]?|échange[rz]?|r[ée]serve[rz]?|obten(?:ir|ez)|découvr(?:ir|ez)|planifie[rz]?|"
     r"parle[rz]|recev(?:oir|ez)|télécharge[rz]?|construi(?:re|sez)|étudie[rz]?|prend(?:re|s)|appele[rz]?|"
-    r"discut(?:er|ez)|lance[rz]?|commence[rz]?|essaye[rz]?|devis)\b", re.I)
+    r"discut(?:er|ez)|lance[rz]?|commence[rz]?|essaye[rz]?|devis|write|message|contact|book|request|get|send|"
+    r"اكتب|راسل|تواصل|اطلب|أرسل|احجز)\b", re.I)
 LIGNE_CTA = re.compile(r"\[(?:CTA|BOUTON)\]|^\s*(?:\*\*)?bouton\b|<(?:button|a)\b[^>]*class=\"[^\"]*(?:btn|button|cta)", re.I)
 PHRASE = re.compile(r"[^.!?…]+[.!?…]+")
 

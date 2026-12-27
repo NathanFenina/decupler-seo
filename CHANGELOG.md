@@ -1,5 +1,17 @@
 # Journal des versions
 
+## 3.30.1 : la porte du barème note aussi l'arabe et l'anglais (27/12/2026)
+
+- **Porte multilingue** (`bareme.py`, `copywriting.py`, `onpage_score.py`, `scores_page.py`) : les
+  pages en arabe et en anglais ne sont plus recalées à tort. Lecteur et auteur reconnus en anglais
+  (you, your, we, our) et en arabe (pronoms et suffixes de 2e personne, avec une liste de mots
+  courants en ك exclus) ; verbes d'appel à l'action et CTA en anglais et en arabe (WhatsApp,
+  تواصل, اطلب…) ; point d'interrogation arabe ؟ ; milliers à l'anglaise (15,000) ; jetons non
+  latins dans le score on-page ; mot-clé arabe face à un slug translittéré noté « non comparable »
+  au lieu de rouge. Origine : un site trilingue (15 pages arabes et anglaises relues et validées
+  par le challenger, mais bloquées par la porte). Test : `tests/test_porte_multilingue.py`.
+- Limite connue : une décimale française à trois chiffres (« 1,250 ») est lue comme un millier.
+
 ## 3.30.0 : remontées du 25/12/2026 (consolidation de master)
 
 - **Fenêtre témoin contrôlée** (`seo-traffic-drop`, règle commune 37) : une comparaison d'une
