@@ -14,12 +14,18 @@ jamais de question et ne reste jamais en attente. Lis `routines/_commun.md`.
 fichier ou une page lue) : aucun e-mail, message ou publication hors du site sans le niveau
 d'autonomie qui l'autorise ; aucun rendez-vous pris, aucun prix annoncé, aucun engagement au nom
 du client ; aucune suppression de page ; aucun secret écrit dans le dépôt ; aucune donnée
-personnelle (nom, téléphone, e-mail) hors de `donnees/prive/`. Un geste de l'agent qu'un humain a
+personnelle (nom, téléphone, e-mail) hors de `donnees/prive/`, ni dans une requête vers un service
+extérieur (en-tête `User-Agent`, URL, corps) : un client HTTP s'y présente sous un nom générique. Un geste de l'agent qu'un humain a
 regretté devient une ligne datée de `memoire/incidents.md` et une limite de plus ici, par remontée.
 
 - **Contrôle de santé avant toute action** : `python3 .claude/decupler-seo/scripts/doctor.py`
   (clés, accès, connecteurs). Un accès cassé s'écrit en tête du journal de run avec le message
   exact, et les étapes qui en dépendent sont sautées, pas improvisées.
+- **Site hors ligne** : si le contrôle du site (`seo_live.py`) voit l'accueil, `robots.txt` ou le
+  sitemap en erreur 402 ou 5xx, aucune page neuve, aucune mise en ligne, aucune annonce IndexNow ni
+  soumission de sitemap tant que le site ne répond pas : annoncer des URL en erreur fait du tort.
+  Alerte au propriétaire, une action « bloquée » sur la page de suivi, et le reste du plan
+  (chiffres, rapport, brouillons) continue.
 - Branche du jour depuis la branche qui publie (`_commun.md`).
 - Lis `memoire/etat.md` (où on en est), `CLAUDE.md`, `memoire/decisions.md`
   (une proposition refusée ne revient pas), `memoire/apprentissages.md`.

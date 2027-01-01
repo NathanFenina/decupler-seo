@@ -28,6 +28,10 @@ n'a pas tourné, la page ne passe pas et ta première correction est de le lance
    le droit de nommer y est écrit ; sinon c'est une question).
 3. Le fichier relu : la page HTML, ou le contenu source (`.md`, `.json`) avec son HTML rendu
    en `--rendu` (site en code : la page construite ou servie en local).
+4. **Le rendu est-il bien celui du contenu ?** Avant de compter un tour, compare le `<title>` et
+   la meta description du rendu à ceux du contenu source : s'ils diffèrent, le rendu est périmé
+   (ancien build, serveur local resté actif sur un autre port). Reconstruis, relance le serveur,
+   puis note. Un tour noté sur un rendu périmé se retire du journal de la porte et se refait.
 
 ## Le barème, dans l'ordre
 

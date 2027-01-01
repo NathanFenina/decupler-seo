@@ -50,7 +50,7 @@ la page : clics, impressions, position moyenne, CTR. Puis :
 
 ```bash
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/journal.py" ajouter \
-  --url <url> --type <title|meta|faq|schema|maillage|contenu|reecriture-section|page-neuve|technique> \
+  --url <url> --type <title|meta|faq|schema|maillage|contenu|reecriture-section|page-neuve|technique|conversion> \
   --requete "<requête principale>" --avant "<ancienne valeur>" --apres "<nouvelle valeur>" \
   --clics <n> --impressions <n> --position <p> --ctr <pct>
 ```
@@ -64,6 +64,9 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/journal.py" ajouter \
 - **Une modification par ligne.** Changer le title et la FAQ d'une même page
   le même jour rend impossible de savoir lequel a agi. Si c'est inévitable,
   une seule ligne de type `contenu`, et on l'accepte.
+- **Le type dit ce qui a changé** : `conversion` pour un appel à l'action, un formulaire ou un
+  bouton ; `technique` pour un changement d'hébergement, de CDN ou de redirections. Un type hors
+  liste fait échouer la clôture de l'autopilote (`autopilote.py cloture`).
 - Une page déjà en cours de mesure ne se modifie pas avant l'échéance.
 - **Site en mode `depot`** : la publication, c'est la fusion de la PR. Les
   lignes du journal voyagent dans la PR, datées du jour où elle est ouverte ;
