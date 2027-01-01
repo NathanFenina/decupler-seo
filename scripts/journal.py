@@ -50,17 +50,19 @@ COLONNES = [
     "date_mesure", "clics_apres", "impressions_apres", "position_apres", "ctr_apres",
     "variation_temoin_pct", "verdict", "note",
 ]
-TYPES = ["title", "meta", "faq", "schema", "maillage", "contenu", "reecriture-section", "page-neuve", "technique"]
+TYPES = ["title", "meta", "faq", "schema", "maillage", "contenu", "reecriture-section", "page-neuve", "technique", "conversion"]
 NIVEAUX = {"title": "automatique", "meta": "automatique", "faq": "automatique",
            "schema": "automatique", "maillage": "automatique", "technique": "automatique",
-           "contenu": "validation", "reecriture-section": "validation", "page-neuve": "validation"}
+           "contenu": "validation", "reecriture-section": "validation", "page-neuve": "validation",
+           "conversion": "validation"}
 
 # Le skill de méthode qui décide de chaque type de modification : c'est lui qui doit
 # lire la règle tirée des mesures avant de reproposer ce type sur le site.
 SKILL_PAR_TYPE = {"title": "seo-meta-serp", "meta": "seo-meta-serp", "faq": "seo-faq-paa",
                   "schema": "seo-schema-jsonld", "maillage": "seo-maillage-interne",
                   "contenu": "seo-optimisation-onpage", "reecriture-section": "seo-optimisation-onpage",
-                  "page-neuve": "seo-redaction", "technique": "seo-technique-autofix"}
+                  "page-neuve": "seo-redaction", "technique": "seo-technique-autofix",
+                  "conversion": "seo-copywriting"}
 
 # En dessous de ce volume de clics, une variation en pourcentage ne veut rien
 # dire (passer de 2 à 4 clics fait +100 %) : on juge alors sur la position.

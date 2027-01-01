@@ -112,6 +112,12 @@ def mesurer(lignes: list[str], brut: str, marque: str | None = None) -> dict:
 
     # appels à l'action : lignes marquées (bouton, [CTA]) ou liens dont le libellé commence par un verbe d'action
     brut_lignes = brut.splitlines()
+    if re.search(r"<(?:a|button|div|section|p)\b", brut, re.I) and len(brut_lignes) < 40:
+        # HTML minifié (une ou quelques lignes) : la position d'un appel à l'action se calcule
+        # par ligne ; on recoupe donc aux balises de bloc et aux liens, sinon tous les appels
+        # tombent « en haut de page » et celui de fin de page n'est jamais vu.
+        brut_lignes = re.sub(r"(?=<(?:a|button|form|p|div|section|article|footer|h[1-6]|li)\b)", "\n",
+                             brut, flags=re.I).splitlines()
     ctas = []
     for i, l in enumerate(brut_lignes):
         libelles = re.findall(r"\[([^\]]{3,60})\]\([^)]*\)", l) + re.findall(r"`([^`]{3,60})`\s*→", l)

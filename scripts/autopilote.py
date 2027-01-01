@@ -50,7 +50,7 @@ AUTONOMIE_DEFAUT = {
 }
 NIVEAUX = ("auto", "proposer", "valider")
 TYPES_JOURNAL = {"title", "meta", "faq", "schema", "maillage", "contenu", "reecriture-section",
-                 "page-neuve", "technique"}
+                 "page-neuve", "technique", "conversion"}
 RETOUCHES = {"title", "meta", "faq", "reecriture-section", "contenu"}
 # La porte du barème, sur chaque page neuve : rien ne part au lot sans son verdict « passe ».
 BAREME = {"etape": "bareme", "quoi": "Agent seo-relecteur-bareme sur chaque page neuve (bareme.py passer : "

@@ -145,3 +145,16 @@ partie. Une règle nouvelle entre ici par une remontée (`projet.py remonter`), 
     changé se corrige dans `memoire/faits.md`, puis partout où elle sert (règle 28).
 37. **Une comparaison d'une année sur l'autre nomme les mises à jour Google des deux fenêtres** :
     `maj_google.py periode` sur la période étudiée et sur la période témoin (`seo-traffic-drop`).
+
+## Sûreté et sources (remontées du 01/01/2027)
+
+38. **Un site hors ligne ne reçoit ni page ni annonce** : accueil, `robots.txt` ou sitemap en 402
+    ou 5xx au contrôle du site, c'est zéro mise en ligne, zéro IndexNow, zéro sitemap soumis ;
+    alerte au propriétaire et action « bloquée » (`routines/autopilote.md`, § 1).
+39. **Un chiffre sans source se cherche avant de se retirer** : une source primaire trouvée, il
+    reste avec elle ; sinon il sort. Une statistique « virale » se vérifie dans l'étude qu'elle
+    cite : souvent elle n'y est pas. Sur un site WordPress avec Elementor, la correction vaut pour
+    `_elementor_data` autant que pour `content`, puis la page servie se relit.
+40. **Aucune donnée du projet dans une requête sortante** : ni e-mail, ni nom de client, ni clé
+    dans un en-tête `User-Agent`, une URL ou un corps envoyés à un service tiers (Wikidata, API
+    publiques) ; un client HTTP s'y présente sous un nom générique.

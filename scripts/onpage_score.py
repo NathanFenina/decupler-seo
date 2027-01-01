@@ -50,6 +50,12 @@ qui s sa se ses son sur t ta te tes ton un une vos votre y est sont quel
 quelle quels quelles comment pourquoi combien the of for and to in on an
 """.split())
 
+def sans_accents_brut(texte: str) -> str:
+    """Même normalisation que sans_accents, disponible pour compiler les listes plus haut."""
+    return "".join(c for c in unicodedata.normalize("NFD", texte.lower().replace("’", "'"))
+                   if unicodedata.category(c) != "Mn")
+
+
 # Mots de liaison : un texte qui en manque se lit comme une liste de phrases
 # posées côte à côte. Forme sans accents, en minuscules.
 TRANSITIONS = [
@@ -61,8 +67,19 @@ TRANSITIONS = [
     "surtout", "autrement dit", "c'est-a-dire", "en resume", "bref", "en somme", "en bref",
     "d'une part", "d'autre part", "alors", "concretement", "en pratique", "afin de", "pour cela",
     "dans ce cas", "a condition", "meme si", "bien que", "tandis que", "alors que",
+    # Anglais
+    "first", "then", "next", "finally", "however", "but", "yet", "instead", "otherwise", "also",
+    "moreover", "in addition", "likewise", "so", "therefore", "thus", "hence", "because", "since",
+    "for example", "for instance", "in particular", "especially", "in other words", "in short",
+    "in practice", "if", "unless", "even if", "although", "while", "whereas", "as a result",
+    # Arabe (forme sans signes diacritiques, normalisée comme le texte)
+    "لكن", "ولكن", "لذلك", "ولذلك", "لذا", "ثم", "بعد ذلك", "ايضا", "كذلك", "مثلا", "على سبيل المثال",
+    "بينما", "في حين", "اذا", "وإذا", "لان", "لأن", "اما", "أما", "مع ذلك", "في المقابل",
+    "بمعنى", "خاصة", "في الواقع", "عمليا", "حتى", "رغم", "إلا أن", "الا ان", "اولا", "أولا", "ثانيا",
+    "أخيرا", "اخيرا", "لهذا", "بالتالي", "وبالتالي", "عندئذ", "حينها", "فإن", "فان",
 ]
-_TRANSITIONS = re.compile(r"(?<![\w'])(?:" + "|".join(re.escape(t) for t in TRANSITIONS) + r")(?![\w'])")
+_TRANSITIONS = re.compile(r"(?<![\w'])(?:" + "|".join(re.escape(sans_accents_brut(t)) for t in TRANSITIONS)
+                          + r")(?![\w'])")
 
 # Voix passive, heuristique française : une forme d'« être » suivie d'un
 # participe passé. Les verbes conjugués avec « être » au passé composé
@@ -502,7 +519,7 @@ def noter(html: str, cle: str, secondaires: list[str] | None = None, url: str | 
                 f"{len(presentes)}/{len(carte)} entités présentes"
                 + (f" — absentes : {', '.join(absentes)}" if absentes else ""))
     else:
-        termes = set(re.findall(r"\b[a-zà-ÿ]{5,}\b", texte.lower()))
+        termes = set(re.findall(r"\b[^\W\d_]{5,}\b", texte.lower()))
         ajouter("B", "Couverture des entités", 4, VERT if len(termes) > 300 else JAUNE if len(termes) > 150 else ROUGE,
                 f"entités non fournies (--entites) : richesse lexicale approximative, {len(termes)} termes distincts")
 
@@ -513,7 +530,9 @@ def noter(html: str, cle: str, secondaires: list[str] | None = None, url: str | 
     a_liste = len(soup.find_all(["ul", "ol"])) >= 2
     # Pas de \b final : un symbole comme € ou % n'est pas un caractère de mot,
     # donc \b après lui ne se déclenche jamais et la détection échouerait.
-    nb_chiffres = len(re.findall(r"\d+(?:[  .,]\d+)*\s*(?:%|€|\$|k€|ans?\b|jours?\b|heures?\b|min\b|mois\b)",
+    nb_chiffres = len(re.findall(r"\d+(?:[  .,]\d+)*\s*(?:%|€|\$|k€|ans?\b|jours?\b|heures?\b|min\b|mois\b"
+                                 r"|days?\b|years?\b|months?\b|hours?\b|weeks?\b|sar\b|usd\b|riyals?\b"
+                                 r"|يوم|أيام|ايام|سنة|سنوات|شهر|أشهر|اشهر|ساعة|أسبوع|ريال|دولار)",
                                  texte, re.I))
     feu = VERT if nb_chiffres >= 3 and (a_tableau or a_liste) else JAUNE if nb_chiffres or a_tableau else ROUGE
     ajouter("B", "Originalité et preuves", 2, feu, f"{nb_chiffres} donnée(s) chiffrée(s) · tableau "
@@ -574,7 +593,8 @@ def noter(html: str, cle: str, secondaires: list[str] | None = None, url: str | 
     ajouter("D", "Structure extractible", 3, VERT if structures >= 3 else JAUNE if structures else ROUGE,
             f"{structures} liste(s) ou tableau(x)")
 
-    definitions = len(re.findall(r"\b(est un|est une|désigne|consiste à|se définit)\b", texte, re.I))
+    definitions = len(re.findall(r"\b(est un|est une|désigne|consiste à|se définit|is an?|refers to|means|is defined as"
+                             r"|يقصد ب|يُقصد ب|عبارة عن|يعني|تعني|هو ال|هي ال)", texte, re.I))
     ajouter("D", "Définitions autonomes", 2, VERT if definitions >= 2 else JAUNE if definitions else ROUGE,
             f"{definitions} formulation(s) de définition")
 
@@ -599,7 +619,9 @@ def noter(html: str, cle: str, secondaires: list[str] | None = None, url: str | 
     ajouter("E", "Auteur identifié", 4, VERT if a_auteur else ROUGE,
             "signature détectée" if a_auteur else "aucune signature")
 
-    experience = len(re.findall(r"\b(nous avons|j'ai|notre expérience|sur \d+|nos \d+|testé|constaté|observé)\b",
+    experience = len(re.findall(r"\b(nous avons|j'ai|notre expérience|sur \d+|nos \d+|testé|constaté|observé"
+                                r"|we have|we've|in our experience|we tested|we found|we noticed|we observed"
+                                r"|لاحظنا|وجدنا|جربنا|في تجربتنا|من خبرتنا|رأينا)\b",
                                 texte, re.I))
     ajouter("E", "Expérience de première main", 4, VERT if experience >= 3 else JAUNE if experience else ROUGE,
             f"{experience} marqueur(s)")

@@ -1,5 +1,30 @@
 # Journal des versions
 
+## 3.31.0 : remontées du 01/01/2027 (consolidation de master)
+
+- **Notation on-page multilingue complète** (`onpage_score.py`) : transitions anglaises et arabes
+  (normalisées comme le texte), termes Unicode, unités de durée et de monnaie, définitions et
+  marqueurs d'expérience en anglais et en arabe. Complète la 3.30.1. Origine : un site trilingue
+  (pages arabes et anglaises qui perdaient 10 à 20 points de lisibilité et d'entités) ; tant que ce
+  correctif n'était pas dans la méthode, la synchro du site refusait.
+- **Appel à l'action de fin de page vu sur du HTML minifié** (`copywriting.py`) : la position des
+  appels se calculait par ligne, donc tout tombait « en haut » sur une page en une ligne. Origine :
+  un site santé (conversion 79/80, page bloquée à tort par la porte du barème).
+- **Rendu périmé** (`seo-relecteur-bareme`) : avant de compter un tour, le title et la meta du rendu
+  sont comparés au contenu source. Origine : un site santé (un tour noté sur un ancien serveur local
+  encore actif, refait).
+- **Type de journal `conversion`** (`journal.py`, `autopilote.py`, `seo-journal-mesure`) : appel à
+  l'action, formulaire, bouton ; un changement d'hébergement se journalise en `technique`. Origine :
+  deux sites la même semaine avec des types hors liste (clôture en avertissement).
+- **Site hors ligne** (règle commune 38, `routines/autopilote.md` § 1) : 402 ou 5xx au contrôle =
+  aucune mise en ligne ni annonce IndexNow, alerte et action bloquée. Origine : un site coupé par son
+  hébergeur (facture impayée) le jour de la routine.
+- **Chiffre sans source cherché avant d'être retiré** (règle commune 39). Origine : consigne du
+  propriétaire (29/12) sur un site interne ; une statistique « virale » absente de l'étude citée.
+- **Aucune donnée du projet dans une requête sortante** (règle commune 40, limites dures de
+  l'autopilote). Origine : un agent de rédaction qui a mis l'adresse e-mail du projet dans le
+  `User-Agent` d'une requête à une API publique.
+
 ## 3.30.1 : la porte du barème note aussi l'arabe et l'anglais (27/12/2026)
 
 - **Porte multilingue** (`bareme.py`, `copywriting.py`, `onpage_score.py`, `scores_page.py`) : les
